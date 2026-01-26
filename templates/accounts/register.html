@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Register - DaisySites{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="section">
+        <div class="row">
+            <div class="col s12 m8 offset-m2 l6 offset-l3">
+                <div class="card">
+                    <div class="card-content">
+                        <span class="card-title center-align">
+                            <i class="material-icons medium teal-text">person_add</i>
+                            <h5>Create Account</h5>
+                        </span>
+                        
+                        <form method="post">
+                            {% csrf_token %}
+                            
+                            <div class="row">
+                                <div class="input-field col s12 m6">
+                                    <i class="material-icons prefix">person_outline</i>
+                                    <input type="text" name="first_name" id="first_name">
+                                    <label for="first_name">First Name</label>
+                                </div>
+                                <div class="input-field col s12 m6">
+                                    <input type="text" name="last_name" id="last_name">
+                                    <label for="last_name">Last Name</label>
+                                </div>
+                            </div>
+                            
+                            <div class="input-field">
+                                <i class="material-icons prefix">account_circle</i>
+                                <input type="text" name="username" id="username" required>
+                                <label for="username">Username *</label>
+                            </div>
+                            
+                            <div class="input-field">
+                                <i class="material-icons prefix">email</i>
+                                <input type="email" name="email" id="email" class="validate" required>
+                                <label for="email">Email *</label>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="input-field col s12 m8">
+                                    <i class="material-icons prefix">cake</i>
+                                    <input type="text" name="date_of_birth" id="date_of_birth" class="datepicker" required>
+                                    <label for="date_of_birth">Date of Birth *</label>
+                                </div>
+                                <div class="input-field col s12 m4">
+                                    <input type="text" id="calculated_age" readonly disabled>
+                                    <label for="calculated_age" class="active">Age</label>
+                                </div>
+                            </div>
+                            
+                            <div class="input-field">
+                                <i class="material-icons prefix">lock</i>
+                                <input type="password" name="password1" id="password1" required>
+                                <label for="password1">Password *</label>
+                            </div>
+                            
+                            <div class="input-field">
+                                <i class="material-icons prefix">lock_outline</i>
+                                <input type="password" name="password2" id="password2" required>
+                                <label for="password2">Confirm Password *</label>
+                            </div>
+                            
+                            <button type="submit" class="btn waves-effect waves-light teal col s12">
+                                Register <i class="material-icons right">person_add</i>
+                            </button>
+                        </form>
+                    </div>
+                    <div class="card-action center-align">
+                        <p class="grey-text">
+                            Already have an account? 
+                            <a href="{% url 'accounts:login' %}" class="teal-text">Login</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/register.js' %}"></script>
+{% endblock %}

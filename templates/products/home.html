@@ -1,0 +1,445 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home - DaisySites{% endblock %}
+
+{% block content %}
+{% csrf_token %}
+<!-- Hero Carousel/Slider -->
+<div class="carousel carousel-slider hero-carousel" data-indicators="true">
+    <!-- Slide 1: Welcome/Main Offer -->
+    <div class="carousel-item slide-1" href="#one!">
+        <div class="carousel-overlay"></div>
+        <div class="carousel-content">
+            <h2>Welcome to DaisySites</h2>
+            <p>Your one-stop destination for quality products & expert consultations</p>
+            <a href="{% url 'products:product_list' %}" class="btn-large waves-effect waves-light white teal-text">
+                <i class="material-icons left">shopping_cart</i>Shop Now
+            </a>
+        </div>
+    </div>
+    
+    <!-- Slide 2: Special Offer -->
+    <div class="carousel-item slide-2" href="#two!">
+        <div class="carousel-overlay"></div>
+        <div class="carousel-content">
+            <span class="offer-badge">LIMITED TIME</span>
+            <h2>20% Off on First Order</h2>
+            <p>Use code <strong>WELCOME20</strong> at checkout</p>
+            <a href="{% url 'products:product_list' %}" class="btn-large waves-effect waves-light amber darken-2">
+                <i class="material-icons left">local_offer</i>Grab the Deal
+            </a>
+        </div>
+    </div>
+    
+    <!-- Slide 3: New Products -->
+    <div class="carousel-item slide-3" href="#three!">
+        <div class="carousel-overlay"></div>
+        <div class="carousel-content">
+            <span class="new-badge">JUST ARRIVED</span>
+            <h2>New Products Collection</h2>
+            <p>Discover our latest arrivals handpicked just for you</p>
+            <a href="{% url 'products:product_list' %}" class="btn-large waves-effect waves-light teal">
+                <i class="material-icons left">new_releases</i>Explore New
+            </a>
+        </div>
+    </div>
+    
+    <!-- Slide 4: Blog -->
+    <div class="carousel-item slide-4" href="#four!">
+        <div class="carousel-overlay"></div>
+        <div class="carousel-content">
+            <span class="blog-badge">FROM OUR BLOG</span>
+            <h2>Health Tips & Articles</h2>
+            <p>Read expert advice and stay informed with our latest posts</p>
+            <a href="{% url 'blog:blog_list' %}" class="btn-large waves-effect waves-light deep-purple">
+                <i class="material-icons left">article</i>Read Blog
+            </a>
+        </div>
+    </div>
+    
+    <!-- Slide 5: Book Consultation -->
+    <div class="carousel-item slide-5" href="#five!">
+        <div class="carousel-overlay"></div>
+        <div class="carousel-content">
+            <span class="consult-badge">EXPERT ADVICE</span>
+            <h2>Book a Consultation</h2>
+            <p>Get personalized guidance from our healthcare professionals</p>
+            <a href="{% url 'consultations:consultation_home' %}" class="btn-large waves-effect waves-light green darken-1">
+                <i class="material-icons left">event</i>Book Now
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Best Sellers Section -->
+<section class="section best-sellers-section">
+<div class="container">
+        <div class="row">
+            <div class="col s12 center-align">
+                <h4 class="teal-text text-darken-2">
+                    <i class="material-icons">emoji_events</i> Best Sellers
+                </h4>
+                <p class="grey-text">Our most popular products loved by customers</p>
+                <div class="divider" style="margin: 20px auto; width: 100px; height: 3px; background: #00796b;"></div>
+            </div>
+        </div>  
+        
+        <div class="row">
+            {% for product in best_sellers %}
+            <div class="col s6 m6 l3">
+                <div class="card product-card hoverable">
+                    <div class="card-image">
+                        {% if product.images.first %}
+                        <a href="{% url 'products:product_detail' product.slug %}">
+                            <img src="{{ product.images.first.image.url }}" alt="{{ product.name }}" class="responsive-img product-img">
+                        </a>
+                        {% else %}
+                        <a href="{% url 'products:product_detail' product.slug %}">
+                            <img src="https://via.placeholder.com/300x300?text={{ product.name|urlencode }}" alt="{{ product.name }}" class="responsive-img product-img">
+                        </a>
+                        <a href="{% url 'products:product_detail' product.slug %}" class="btn-floating halfway-fab waves-effect waves-light teal">
+                            <i class="material-icons">visibility</i>
+                        </a>
+                        {% endif %}
+                    </div>
+                    <div class="card-content">
+                        <a href="{% url 'products:product_detail' product.slug %}" class="product-title-link">
+                            <span class="card-title truncate" title="{{ product.name }}">{{ product.name }}</span>
+                        </a>
+                        <p class="category-name grey-text text-darken-1">{{ product.category.name }}</p>
+                        <div class="price-section">
+                            {% if product.discount_price %}
+                            <span class="price-original">${{ product.price }}</span>
+                            <span class="price-current teal-text">${{ product.discount_price }}</span>
+                            {% else %}
+                            <span class="price-current teal-text">${{ product.price }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="card-action product-card-actions">
+                        <a href="{% url 'products:product_detail' product.slug %}" class="btn-small waves-effect waves-light teal">
+                            View
+                        </a>
+                        <div class="cart-control" data-product-id="{{ product.id }}">
+                            <button type="button" class="btn-small waves-effect waves-light teal darken-2 add-to-cart-btn">
+                                <i class="material-icons left">add_shopping_cart</i>Add
+                            </button>
+                            <div class="qty-counter" style="display: none;">
+                                <button type="button" class="qty-btn qty-decrease">
+                                    <i class="material-icons">remove</i>
+                                </button>
+                                <span class="qty-value">1</span>
+                                <button type="button" class="qty-btn qty-increase">
+                                    <i class="material-icons">add</i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col s12 center-align">
+                <p class="grey-text">
+                    <i class="material-icons medium">inventory_2</i><br>
+                    No best sellers available at the moment.
+                </p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    </section>
+    
+<!-- Featured Products Section -->
+<section class="section trending-section">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 center-align">
+                <h4 class="teal-text text-darken-2">
+                    <i class="material-icons">star</i> Featured Products
+                </h4>
+                <p class="grey-text">Handpicked products just for you</p>
+                <div class="divider" style="margin: 20px auto; width: 100px; height: 3px; background: #00796b;"></div>
+            </div>
+        </div>
+        
+        <div class="row">
+            {% for product in trending_products %}
+            <div class="col s6 m4 l3">
+                <div class="card product-card hoverable">
+                    {% if product.discount_price %}
+                    <div class="card-badge">
+                        <span class="badge red white-text">SALE</span>
+                    </div>
+                    {% endif %}
+                    <div class="card-image">
+                        {% if product.images.first %}
+                        <a href="{% url 'products:product_detail' product.slug %}">
+                            <img src="{{ product.images.first.image.url }}" alt="{{ product.name }}" class="responsive-img product-img">
+                        </a>
+                        {% else %}
+                        <a href="{% url 'products:product_detail' product.slug %}">
+                            <img src="https://via.placeholder.com/300x300?text={{ product.name|urlencode }}" alt="{{ product.name }}" class="responsive-img product-img">
+                        </a>
+                        <a href="{% url 'products:product_detail' product.slug %}" class="btn-floating halfway-fab waves-effect waves-light teal">
+                            <i class="material-icons">visibility</i>
+                        </a>
+                        {% endif %}
+                    </div>
+                    <div class="card-content">
+                        <a href="{% url 'products:product_detail' product.slug %}" class="product-title-link">
+                            <span class="card-title truncate" title="{{ product.name }}">{{ product.name }}</span>
+                        </a>
+                        <p class="category-name grey-text text-darken-1">{{ product.category.name }}</p>
+                        <div class="price-section">
+                            {% if product.discount_price %}
+                            <span class="price-original">${{ product.price }}</span>
+                            <span class="price-current teal-text">${{ product.discount_price }}</span>
+                            {% else %}
+                            <span class="price-current teal-text">${{ product.price }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="card-action product-card-actions">
+                        <a href="{% url 'products:product_detail' product.slug %}" class="btn-small waves-effect waves-light teal">
+                            View
+                        </a>
+                        <div class="cart-control" data-product-id="{{ product.id }}">
+                            <button type="button" class="btn-small waves-effect waves-light teal darken-2 add-to-cart-btn">
+                                <i class="material-icons left">add_shopping_cart</i>Add
+                            </button>
+                            <div class="qty-counter" style="display: none;">
+                                <button type="button" class="qty-btn qty-decrease">
+                                    <i class="material-icons">remove</i>
+                                </button>
+                                <span class="qty-value">1</span>
+                                <button type="button" class="qty-btn qty-increase">
+                                    <i class="material-icons">add</i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            {% empty %}
+            <div class="col s12 center-align">
+                <p class="grey-text">
+                    <i class="material-icons medium">inventory_2</i><br>
+                    No trending products available at the moment.
+                </p>
+                <a href="{% url 'products:product_list' %}" class="btn waves-effect waves-light teal">
+                    Browse All Products
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+        
+        {% if trending_products %}
+        <div class="row center-align" style="margin-top: 20px;">
+            <a href="{% url 'products:product_list' %}" class="btn-large waves-effect waves-light teal darken-1">
+                <i class="material-icons left">store</i>View All Products
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Why Choose Us - Benefits Section -->
+<section class="benefits-section">
+<div class="container">
+        <div class="row">
+            <!-- Free Delivery Card -->
+            <div class="col s12 m6 l3">
+                <div class="card benefit-card hoverable">
+                    <div class="card-content center-align">
+                        <div class="benefit-icon-circle teal-bg">
+                            <i class="material-icons white-text">local_shipping</i>
+                        </div>
+                        <span class="card-title benefit-title">Free Delivery</span>
+                        <p class="benefit-desc">On all orders above $50. Fast & reliable shipping to your doorstep.</p>
+                    </div>
+                    <div class="card-action center-align teal lighten-5">
+                        <span class="benefit-badge teal-text"><i class="material-icons tiny">check_circle</i> Fast & Free</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quality Products Card -->
+            <div class="col s12 m6 l3">
+                <div class="card benefit-card hoverable">
+                    <div class="card-content center-align">
+                        <div class="benefit-icon-circle blue-bg">
+                            <i class="material-icons white-text">verified</i>
+                        </div>
+                        <span class="card-title benefit-title">Quality Products</span>
+                        <p class="benefit-desc">Handpicked premium products. Only the best quality for our customers.</p>
+                    </div>
+                    <div class="card-action center-align blue lighten-5">
+                        <span class="benefit-badge blue-text"><i class="material-icons tiny">check_circle</i> Top Rated</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Daily Offers Card -->
+            <div class="col s12 m6 l3">
+                <div class="card benefit-card hoverable">
+                    <div class="card-content center-align">
+                        <div class="benefit-icon-circle orange-bg">
+                            <i class="material-icons white-text">local_offer</i>
+                        </div>
+                        <span class="card-title benefit-title">Daily Offers</span>
+                        <p class="benefit-desc">Exciting deals & discounts everyday. Save more on every purchase.</p>
+                    </div>
+                    <div class="card-action center-align orange lighten-5">
+                        <span class="benefit-badge orange-text"><i class="material-icons tiny">check_circle</i> Save More</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 100% Genuine Card -->
+            <div class="col s12 m6 l3">
+                <div class="card benefit-card hoverable">
+                    <div class="card-content center-align">
+                        <div class="benefit-icon-circle green-bg">
+                            <i class="material-icons white-text">workspace_premium</i>
+                        </div>
+                        <span class="card-title benefit-title">100% Genuine</span>
+                        <p class="benefit-desc">Certified authentic products. 100% original with warranty.</p>
+                    </div>
+                    <div class="card-action center-align green lighten-5">
+                        <span class="benefit-badge green-text"><i class="material-icons tiny">check_circle</i> Trusted</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+    
+<!-- Services Section -->
+<section class="section">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 center-align">
+                <h4 class="teal-text text-darken-2">
+                    <i class="material-icons">miscellaneous_services</i> Our Services
+                </h4>
+                <div class="divider" style="margin: 20px auto; width: 100px; height: 3px; background: #00796b;"></div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col s12 m6">
+                <div class="card-panel hoverable center-align">
+                    <i class="material-icons large teal-text">article</i>
+                    <h5>Blog</h5>
+                    <p class="grey-text">Stay updated with our latest articles and news.</p>
+                    <a href="{% url 'blog:blog_list' %}" class="btn waves-effect waves-light teal">Read Blog</a>
+                </div>
+            </div>
+            <div class="col s12 m6">
+                <div class="card-panel hoverable center-align">
+                    <i class="material-icons large teal-text">event</i>
+                    <h5>Book Consultation</h5>
+                    <p class="grey-text">Schedule an appointment with our experts.</p>
+                    <a href="{% url 'consultations:consultation_home' %}" class="btn waves-effect waves-light teal">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="section testimonial-section">
+    <div class="container">
+        <div class="row">
+            <div class="col s12 center-align">
+                <h4 class="teal-text text-darken-2">
+                    <i class="material-icons">format_quote</i> What Our Customers Say
+                </h4>
+                <p class="grey-text">Trusted by thousands of happy customers</p>
+                <div class="divider" style="margin: 20px auto; width: 100px; height: 3px; background: #00796b;"></div>
+            </div>
+        </div>
+        
+        <div class="row testimonial-row">
+            {% for testimonial in testimonials %}
+            <div class="col s12 m6 l4">
+                <div class="card testimonial-card">
+                    <div class="card-content">
+                        <div class="testimonial-quote">
+                            <i class="material-icons quote-icon">format_quote</i>
+                        </div>
+                        <p class="testimonial-text">
+                            "{{ testimonial.content }}"
+                        </p>
+                        <div class="testimonial-rating">
+                            {% for i in "12345" %}
+                                {% if forloop.counter <= testimonial.rating %}
+                                    <i class="material-icons">star</i>
+                                {% else %}
+                                    <i class="material-icons">star_border</i>
+                    {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="card-action testimonial-author">
+                        <div class="author-avatar {{ testimonial.avatar_color }}">
+                            <span>{{ testimonial.initials }}</span>
+                        </div>
+                        <div class="author-info">
+                            <span class="author-name">{{ testimonial.name }}</span>
+                            <span class="author-title">{{ testimonial.designation }}</span>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            {% empty %}
+            <div class="col s12 center-align">
+                <p class="grey-text">No testimonials yet. Be the first to share your experience!</p>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Trust Indicators -->
+        <div class="row center-align" style="margin-top: 30px;">
+            <div class="col s6 m3">
+                <div class="trust-stat">
+                    <span class="stat-number">10K+</span>
+                    <span class="stat-label">Happy Customers</span>
+                </div>
+            </div>
+            <div class="col s6 m3">
+                <div class="trust-stat">
+                    <span class="stat-number">4.8</span>
+                    <span class="stat-label">Average Rating</span>
+                </div>
+            </div>
+            <div class="col s6 m3">
+                <div class="trust-stat">
+                    <span class="stat-number">500+</span>
+                    <span class="stat-label">5-Star Reviews</span>
+                </div>
+            </div>
+            <div class="col s6 m3">
+                <div class="trust-stat">
+                    <span class="stat-number">99%</span>
+                    <span class="stat-label">Satisfaction Rate</span>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/cart-controls.js' %}"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var cartItems = {{ cart_items_json|safe }};
+    initCartControls(cartItems);
+});
+</script>
+{% endblock %}

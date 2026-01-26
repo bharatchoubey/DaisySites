@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ category.name }} - Blog - DaisySites{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="section">
+        <div class="row">
+            <div class="col s12">
+                <h4 class="teal-text text-darken-2">
+                    <i class="material-icons">label</i> {{ category.name }}
+                </h4>
+                {% if category.description %}
+                    <p class="grey-text">{{ category.description }}</p>
+                {% endif %}
+                <div class="divider" style="margin-bottom: 30px;"></div>
+            </div>
+        </div>
+        
+        <div class="row">
+            {% for post in posts %}
+                <div class="col s12 m6 l4">
+                    <div class="card hoverable">
+                        {% if post.featured_image %}
+                            <div class="card-image">
+                                <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" style="height: 200px; object-fit: cover;">
+                            </div>
+                        {% else %}
+                            <div class="card-image grey lighten-3" style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                <i class="material-icons large grey-text">article</i>
+                            </div>
+                        {% endif %}
+                        <div class="card-content">
+                            <span class="card-title truncate" style="font-size: 1.2rem;">{{ post.title }}</span>
+                            <p class="grey-text" style="font-size: 0.9rem;">
+                                <i class="material-icons tiny">calendar_today</i> {{ post.published_at|date:"M d, Y" }}
+                            </p>
+                            <p style="margin-top: 10px;">{{ post.excerpt|truncatewords:15 }}</p>
+                        </div>
+                        <div class="card-action">
+                            <a href="{% url 'blog:blog_detail' post.slug %}" class="teal-text">Read More</a>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col s12">
+                    <div class="card-panel center-align">
+                        <i class="material-icons large grey-text">article</i>
+                        <p class="grey-text">No posts in this category.</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        
+        <div class="row">
+            <div class="col s12">
+                <a href="{% url 'blog:blog_list' %}" class="btn-flat waves-effect">
+                    <i class="material-icons left">arrow_back</i> Back to All Posts
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

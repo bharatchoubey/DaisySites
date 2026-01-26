@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block title %}Blog - DaisySites{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="section">
+        <div class="row">
+            <div class="col s12">
+                <h4 class="teal-text text-darken-2">
+                    <i class="material-icons">article</i> Blog
+                </h4>
+                <div class="divider" style="margin-bottom: 20px;"></div>
+            </div>
+        </div>
+        
+        <!-- Categories Filter -->
+        {% if categories %}
+        <div class="row">
+            <div class="col s12">
+                <a href="{% url 'blog:blog_list' %}" class="btn-small waves-effect {% if not request.GET.category %}teal{% else %}teal lighten-4 teal-text{% endif %}" style="margin: 5px;">
+                    All
+                </a>
+                {% for category in categories %}
+                    <a href="?category={{ category.slug }}" class="btn-small waves-effect {% if request.GET.category == category.slug %}teal{% else %}teal lighten-4 teal-text{% endif %}" style="margin: 5px;">
+                        {{ category.name }}
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        
+        <div class="row" style="margin-top: 20px;">
+            {% for post in posts %}
+                <div class="col s12 m6 l4">
+                    <div class="card hoverable">
+                        {% if post.featured_image %}
+                            <div class="card-image">
+                                <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" style="height: 200px; object-fit: cover;">
+                            </div>
+                        {% else %}
+                            <div class="card-image grey lighten-3" style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                <i class="material-icons large grey-text">article</i>
+                            </div>
+                        {% endif %}
+                        <div class="card-content">
+                            {% if post.category %}
+                                <span class="chip teal white-text" style="margin-bottom: 10px;">{{ post.category.name }}</span>
+                            {% endif %}
+                            <span class="card-title truncate" style="font-size: 1.2rem;">{{ post.title }}</span>
+                            <p class="grey-text" style="font-size: 0.9rem;">
+                                <i class="material-icons tiny">person</i> {{ post.author.get_full_name|default:post.author.username }} | 
+                                <i class="material-icons tiny">calendar_today</i> {{ post.published_at|date:"M d, Y" }}
+                            </p>
+                            <p style="margin-top: 10px;">{{ post.excerpt|truncatewords:15 }}</p>
+                        </div>
+                        <div class="card-action">
+                            <a href="{% url 'blog:blog_detail' post.slug %}" class="teal-text">Read More</a>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col s12">
+                    <div class="card-panel center-align">
+                        <i class="material-icons large grey-text">article</i>
+                        <p class="grey-text">No blog posts yet.</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Pagination -->
+        {% if posts.has_other_pages %}
+        <div class="row">
+            <div class="col s12 center-align">
+                <ul class="pagination">
+                    {% if posts.has_previous %}
+                        <li class="waves-effect">
+                            <a href="?page={{ posts.previous_page_number }}">
+                                <i class="material-icons">chevron_left</i>
+                            </a>
+                        </li>
+                    {% else %}
+                        <li class="disabled"><a href="#!"><i class="material-icons">chevron_left</i></a></li>
+                    {% endif %}
+                    
+                    {% for num in posts.paginator.page_range %}
+                        <li class="{% if posts.number == num %}active teal{% else %}waves-effect{% endif %}">
+                            <a href="?page={{ num }}">{{ num }}</a>
+                        </li>
+                    {% endfor %}
+                    
+                    {% if posts.has_next %}
+                        <li class="waves-effect">
+                            <a href="?page={{ posts.next_page_number }}">
+                                <i class="material-icons">chevron_right</i>
+                            </a>
+                        </li>
+                    {% else %}
+                        <li class="disabled"><a href="#!"><i class="material-icons">chevron_right</i></a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,129 @@
+from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib.auth.decorators import login_required
+from django.contrib import messages
+from django.http import JsonResponse
+from .models import Cart, CartItem
+from apps.products.models import Product
+
+
+@login_required
+def cart_detail(request):
+    """Display cart contents"""
+    cart, created = Cart.objects.get_or_create(user=request.user)
+    return render(request, 'cart/cart_detail.html', {'cart': cart})
+
+
+def add_to_cart(request, product_id):
+    """Add product to cart - supports AJAX and regular requests"""
+    # Check if AJAX request
+    is_ajax = request.headers.get('X-Requested-With') == 'XMLHttpRequest'
+    
+    # Check authentication
+    if not request.user.is_authenticated:
+        if is_ajax:
+            return JsonResponse({
+                'success': False,
+                'error': 'login_required',
+                'message': 'Please login to add items to cart'
+            }, status=401)
+        else:
+            return redirect('accounts:login')
+    
+    try:
+        product = Product.objects.get(id=product_id)
+    except Product.DoesNotExist:
+        if is_ajax:
+            return JsonResponse({
+                'success': False,
+                'error': 'not_found',
+                'message': 'Product not found'
+            }, status=404)
+        else:
+            return redirect('products:product_list')
+    
+    try:
+        cart, created = Cart.objects.get_or_create(user=request.user)
+        
+        # Get quantity from request (can be positive or negative for AJAX)
+        quantity = int(request.POST.get('quantity', 1))
+        
+        cart_item, item_created = CartItem.objects.get_or_create(cart=cart, product=product)
+        
+        if is_ajax:
+            # Handle AJAX request with positive/negative quantity
+            new_quantity = cart_item.quantity + quantity if not item_created else quantity
+            
+            if new_quantity <= 0:
+                # Remove item from cart
+                cart_item.delete()
+                message = f'{product.name} removed from cart'
+            else:
+                # Limit to max 5
+                cart_item.quantity = min(new_quantity, 5)
+                cart_item.save()
+                message = f'{product.name} - Qty: {cart_item.quantity}'
+            
+            cart_count = cart.total_items
+            return JsonResponse({
+                'success': True,
+                'cart_count': cart_count,
+                'message': message
+            })
+        else:
+            # Regular form submission
+            if not item_created:
+                cart_item.quantity += 1
+                cart_item.save()
+            
+            messages.success(request, f'{product.name} added to cart')
+            return redirect('cart:cart_detail')
+    
+    except Exception as e:
+        if is_ajax:
+            return JsonResponse({
+                'success': False,
+                'error': 'server_error',
+                'message': str(e)
+            }, status=500)
+        else:
+            messages.error(request, 'Error adding to cart')
+            return redirect('products:product_list')
+
+
+@login_required
+def update_cart(request, item_id):
+    """Update cart item quantity"""
+    cart_item = get_object_or_404(CartItem, id=item_id, cart__user=request.user)
+    
+    if request.method == 'POST':
+        action = request.POST.get('action')
+        
+        if action == 'increase':
+            if cart_item.quantity < 10:
+                cart_item.quantity += 1
+                cart_item.save()
+        elif action == 'decrease':
+            if cart_item.quantity > 1:
+                cart_item.quantity -= 1
+                cart_item.save()
+            else:
+                cart_item.delete()
+        else:
+            # Direct quantity update
+            quantity = int(request.POST.get('quantity', 1))
+            if quantity > 0:
+                cart_item.quantity = min(quantity, 10)
+                cart_item.save()
+            else:
+                cart_item.delete()
+    
+    return redirect('cart:cart_detail')
+
+
+@login_required
+def remove_from_cart(request, item_id):
+    """Remove item from cart"""
+    cart_item = get_object_or_404(CartItem, id=item_id, cart__user=request.user)
+    cart_item.delete()
+    messages.success(request, 'Item removed from cart')
+    return redirect('cart:cart_detail')

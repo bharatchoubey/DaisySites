@@ -1,0 +1,163 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}DaisySites{% endblock %}</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <!-- Materialize CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="teal darken-2">
+        <div class="nav-wrapper container">
+            <a href="{% url 'products:home' %}" class="brand-logo">
+                <i class="material-icons left">local_florist</i>DaisySites
+            </a>
+            <a href="#" data-target="mobile-nav" class="sidenav-trigger"><i class="material-icons">menu</i></a>
+            
+            <ul id="nav-mobile" class="right hide-on-med-and-down">
+                <li><a href="{% url 'products:home' %}">HOME</a></li>
+                <li><a href="{% url 'products:product_list' %}">PRODUCTS</a></li>
+                <li>
+                    <a class="dropdown-trigger" href="#!" data-target="services-dropdown">
+                        SERVICES<i class="material-icons right">arrow_drop_down</i>
+                    </a>
+                </li>
+                {% if user.is_authenticated %}
+                    <li>
+                        <a href="{% url 'cart:cart_detail' %}">
+                            <i class="material-icons left">shopping_cart</i>CART
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-trigger" href="#!" data-target="user-dropdown">
+                            <i class="material-icons left">account_circle</i>{{ user.get_full_name|default:user.username|upper }}
+                            <i class="material-icons right">arrow_drop_down</i>
+                        </a>
+                    </li>
+                {% else %}
+                    <li><a href="{% url 'accounts:login' %}">LOGIN</a></li>
+                    <li><a href="{% url 'accounts:register' %}" class="btn waves-effect waves-light white teal-text">REGISTER</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Services Dropdown -->
+    <ul id="services-dropdown" class="dropdown-content">
+        <li><a href="{% url 'blog:blog_list' %}"><i class="material-icons">article</i>Blog</a></li>
+        <li><a href="{% url 'consultations:consultation_home' %}"><i class="material-icons">event</i>Book Consultation</a></li>
+    </ul>
+    
+    <!-- User Dropdown -->
+    {% if user.is_authenticated %}
+    <ul id="user-dropdown" class="dropdown-content">
+        <li><a href="{% url 'accounts:profile' %}"><i class="material-icons">person</i>Profile</a></li>
+        <li class="divider"></li>
+        <li><a href="{% url 'orders:order_list' %}"><i class="material-icons">shopping_bag</i>My Orders</a></li>
+        <li><a href="{% url 'consultations:my_consultations' %}"><i class="material-icons">event_available</i>My Appointments</a></li>
+        <li class="divider"></li>
+        <li><a href="{% url 'accounts:logout' %}" class="red-text"><i class="material-icons red-text">exit_to_app</i>Logout</a></li>
+    </ul>
+    {% endif %}
+    
+    <!-- Mobile Sidenav -->
+    <ul class="sidenav" id="mobile-nav">
+        <li>
+            <div class="user-view">
+                <div class="background teal darken-2"></div>
+                {% if user.is_authenticated %}
+                    <span class="white-text name">{{ user.get_full_name|default:user.username }}</span>
+                    <span class="white-text email">{{ user.email }}</span>
+                {% else %}
+                    <span class="white-text name">Welcome to DaisySites</span>
+                {% endif %}
+            </div>
+        </li>
+        <li><a href="{% url 'products:home' %}"><i class="material-icons">home</i>Home</a></li>
+        <li><a href="{% url 'products:product_list' %}"><i class="material-icons">store</i>Products</a></li>
+        <li><div class="divider"></div></li>
+        <li><a class="subheader">Services</a></li>
+        <li><a href="{% url 'blog:blog_list' %}"><i class="material-icons">article</i>Blog</a></li>
+        <li><a href="{% url 'consultations:consultation_home' %}"><i class="material-icons">event</i>Book Consultation</a></li>
+        <li><div class="divider"></div></li>
+        {% if user.is_authenticated %}
+            <li><a href="{% url 'cart:cart_detail' %}"><i class="material-icons">shopping_cart</i>Cart</a></li>
+            <li><a href="{% url 'accounts:profile' %}"><i class="material-icons">person</i>Profile</a></li>
+            <li><a href="{% url 'orders:order_list' %}"><i class="material-icons">shopping_bag</i>My Orders</a></li>
+            <li><a href="{% url 'consultations:my_consultations' %}"><i class="material-icons">event_available</i>My Appointments</a></li>
+            <li><div class="divider"></div></li>
+            <li><a href="{% url 'accounts:logout' %}" class="red-text"><i class="material-icons red-text">exit_to_app</i>Logout</a></li>
+        {% else %}
+            <li><a href="{% url 'accounts:login' %}"><i class="material-icons">login</i>Login</a></li>
+            <li><a href="{% url 'accounts:register' %}"><i class="material-icons">person_add</i>Register</a></li>
+        {% endif %}
+    </ul>
+    
+    <!-- Messages/Toasts -->
+    {% if messages %}
+    <script src="{% static 'js/messages.js' %}"></script>
+    <script>
+        showMessages([{% for message in messages %}{ text: '{{ message|escapejs }}', tags: '{{ message.tags }}' }{% if not forloop.last %}, {% endif %}{% endfor %}]);
+    </script>
+    {% endif %}
+    
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    
+    <!-- Footer -->
+    <footer class="page-footer teal darken-2">
+        <div class="container">
+            <div class="row">
+                <div class="col l6 s12">
+                    <h5 class="white-text">DaisySites</h5>
+                    <p class="grey-text text-lighten-4">Your one-stop shop for quality products and services.</p>
+                </div>
+                <div class="col l4 offset-l2 s12">
+                    <h5 class="white-text">Quick Links</h5>
+                    <ul>
+                        <li><a class="grey-text text-lighten-3" href="{% url 'products:product_list' %}">Products</a></li>
+                        <li><a class="grey-text text-lighten-3" href="{% url 'blog:blog_list' %}">Blog</a></li>
+                        <li><a class="grey-text text-lighten-3" href="{% url 'consultations:consultation_home' %}">Book Consultation</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <div class="container">
+                © 2026 DaisySites. All rights reserved.
+                <a class="grey-text text-lighten-4 right" href="#!">
+                    <i class="fab fa-facebook-f"></i>&nbsp;&nbsp;
+                    <i class="fab fa-twitter"></i>&nbsp;&nbsp;
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Materialize JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    
+    <!-- Main JavaScript -->
+    <script src="{% static 'js/main.js' %}"></script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

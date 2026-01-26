@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block title %}Order {{ order.order_number }} - DaisySites{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="section">
+        <!-- Breadcrumb -->
+        <nav class="teal lighten-5" style="border-radius: 4px; padding: 0 15px;">
+            <div class="nav-wrapper">
+                <div class="col s12">
+                    <a href="{% url 'orders:order_list' %}" class="breadcrumb teal-text">My Orders</a>
+                    <span class="breadcrumb teal-text text-darken-2">{{ order.order_number }}</span>
+                </div>
+            </div>
+        </nav>
+        
+        <div class="row" style="margin-top: 30px;">
+            <div class="col s12 l8">
+                <!-- Order Items -->
+                <div class="card">
+                    <div class="card-content teal white-text">
+                        <span class="card-title">
+                            <i class="material-icons">list</i> Order Items
+                        </span>
+                    </div>
+                    <div class="card-content">
+                        <table class="striped">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Price</th>
+                                    <th>Qty</th>
+                                    <th>Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in order.items.all %}
+                                    <tr>
+                                        <td>{{ item.product.name }}</td>
+                                        <td>${{ item.price }}</td>
+                                        <td>{{ item.quantity }}</td>
+                                        <td class="teal-text">${{ item.subtotal }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Shipping Address -->
+                <div class="card">
+                    <div class="card-content teal white-text">
+                        <span class="card-title">
+                            <i class="material-icons">local_shipping</i> Shipping Address
+                        </span>
+                    </div>
+                    <div class="card-content">
+                        <p>
+                            <strong>{{ order.full_name }}</strong><br>
+                            {{ order.address }}<br>
+                            {{ order.city }}, {{ order.state }} {{ order.postal_code }}<br>
+                            {{ order.country }}<br>
+                            <i class="material-icons tiny">phone</i> {{ order.phone }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col s12 l4">
+                <!-- Order Summary -->
+                <div class="card">
+                    <div class="card-content teal white-text">
+                        <span class="card-title">
+                            <i class="material-icons">receipt</i> Order Summary
+                        </span>
+                    </div>
+                    <div class="card-content">
+                        <p class="valign-wrapper" style="justify-content: space-between;">
+                            <span class="grey-text">Order #</span>
+                            <span><strong>{{ order.order_number }}</strong></span>
+                        </p>
+                        <p class="valign-wrapper" style="justify-content: space-between;">
+                            <span class="grey-text">Date</span>
+                            <span>{{ order.created_at|date:"M d, Y" }}</span>
+                        </p>
+                        <p class="valign-wrapper" style="justify-content: space-between;">
+                            <span class="grey-text">Status</span>
+                            <span class="chip 
+                                {% if order.status == 'pending' %}orange white-text
+                                {% elif order.status == 'processing' %}blue white-text
+                                {% elif order.status == 'shipped' %}purple white-text
+                                {% elif order.status == 'delivered' %}green white-text
+                                {% elif order.status == 'cancelled' %}red white-text
+                                {% else %}grey white-text{% endif %}">
+                                {{ order.get_status_display }}
+                            </span>
+                        </p>
+                        <div class="divider" style="margin: 20px 0;"></div>
+                        <p class="valign-wrapper" style="justify-content: space-between; font-weight: bold; font-size: 1.3rem;">
+                            <span>Total</span>
+                            <span class="teal-text">${{ order.total_amount }}</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

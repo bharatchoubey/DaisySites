@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block title %}Book Doctor's Appointment - DaisySites{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="section">
+        <div class="row">
+            <div class="col s12 m10 offset-m1 l8 offset-l2">
+                <div class="card">
+                    <div class="card-content teal white-text">
+                        <span class="card-title">
+                            <i class="material-icons">event</i> Book Doctor's Appointment
+                        </span>
+                    </div>
+                    <div class="card-content">
+                        <form method="post">
+                            {% csrf_token %}
+                            
+                            <!-- Patient Information Section -->
+                            <h6 class="teal-text">
+                                <i class="material-icons tiny">person</i> Patient Information
+                            </h6>
+                            <div class="divider" style="margin-bottom: 20px;"></div>
+                            
+                            <div class="input-field">
+                                <i class="material-icons prefix">person_outline</i>
+                                <input type="text" name="patient_name" id="patient_name" 
+                                       value="{% if user.is_authenticated %}{{ user.get_full_name }}{% endif %}" required>
+                                <label for="patient_name" class="{% if user.is_authenticated and user.get_full_name %}active{% endif %}">
+                                    Patient Name <span class="red-text">*</span>
+                                </label>
+                            </div>
+                            
+                            <div class="input-field">
+                                <i class="material-icons prefix">home</i>
+                                <textarea name="address" id="address" class="materialize-textarea" required></textarea>
+                                <label for="address">Address <span class="red-text">*</span></label>
+                            </div>
+                            
+                            <div class="input-field">
+                                <i class="material-icons prefix">phone</i>
+                                <input type="tel" name="phone_number" id="phone_number" 
+                                       value="{% if user.is_authenticated %}{{ user.phone_number|default:'' }}{% endif %}" required>
+                                <label for="phone_number" class="{% if user.is_authenticated and user.phone_number %}active{% endif %}">
+                                    Phone Number <span class="red-text">*</span>
+                                </label>
+                            </div>
+                            
+                            <!-- Appointment Details Section -->
+                            <h6 class="teal-text" style="margin-top: 30px;">
+                                <i class="material-icons tiny">schedule</i> Appointment Details
+                            </h6>
+                            <div class="divider" style="margin-bottom: 20px;"></div>
+                            
+                            <div class="row">
+                                <div class="input-field col s12 m6">
+                                    <i class="material-icons prefix">date_range</i>
+                                    <input type="text" name="appointment_date" id="appointment_date" class="datepicker" required>
+                                    <label for="appointment_date">Appointment Date <span class="red-text">*</span></label>
+                                </div>
+                                <div class="input-field col s12 m6">
+                                    <i class="material-icons prefix">access_time</i>
+                                    <select name="appointment_time" id="appointment_time" required>
+                                        <option value="" disabled selected>Select a time slot</option>
+                                        <option value="09:00">9:00 AM</option>
+                                        <option value="09:30">9:30 AM</option>
+                                        <option value="10:00">10:00 AM</option>
+                                        <option value="10:30">10:30 AM</option>
+                                        <option value="11:00">11:00 AM</option>
+                                        <option value="11:30">11:30 AM</option>
+                                        <option value="12:00">12:00 PM</option>
+                                        <option value="14:00">2:00 PM</option>
+                                        <option value="14:30">2:30 PM</option>
+                                        <option value="15:00">3:00 PM</option>
+                                        <option value="15:30">3:30 PM</option>
+                                        <option value="16:00">4:00 PM</option>
+                                        <option value="16:30">4:30 PM</option>
+                                        <option value="17:00">5:00 PM</option>
+                                    </select>
+                                    <label>Appointment Time <span class="red-text">*</span></label>
+                                </div>
+                            </div>
+                            
+                            <div class="center-align" style="margin-top: 30px;">
+                                <button type="submit" class="btn-large waves-effect waves-light teal">
+                                    <i class="material-icons left">check_circle</i> Book Appointment
+                                </button>
+                            </div>
+                            
+                            <p class="grey-text center-align" style="margin-top: 20px;">
+                                <i class="material-icons tiny">info</i>
+                                You will receive a confirmation email with appointment details.
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

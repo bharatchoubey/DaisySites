@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Booking Confirmed - DaisySites{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="section">
+        <div class="row">
+            <div class="col s12 m10 offset-m1 l8 offset-l2">
+                <div class="card">
+                    <div class="card-content center-align">
+                        <div style="margin-bottom: 30px;">
+                            <i class="material-icons large green-text">check_circle</i>
+                        </div>
+                        <h4 class="green-text">Booking Confirmed!</h4>
+                        <p class="grey-text flow-text">
+                            Your consultation has been successfully booked.
+                        </p>
+                        
+                        <div class="card-panel grey lighten-4 left-align" style="margin-top: 30px;">
+                            <h5 class="teal-text">
+                                <i class="material-icons tiny">description</i> Booking Details
+                            </h5>
+                            <div class="divider" style="margin: 15px 0;"></div>
+                            <table class="striped">
+                                <tbody>
+                                    <tr>
+                                        <td class="grey-text">Booking ID:</td>
+                                        <td><strong>{{ consultation.booking_id }}</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="grey-text">Consultation Type:</td>
+                                        <td>{{ consultation.consultation_type.name }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="grey-text">Date:</td>
+                                        <td>{{ consultation.date|date:"l, F d, Y" }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="grey-text">Time:</td>
+                                        <td>{{ consultation.time|time:"g:i A" }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="grey-text">Duration:</td>
+                                        <td>{{ consultation.consultation_type.duration_minutes }} minutes</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="grey-text">Status:</td>
+                                        <td>
+                                            <span class="chip orange white-text">{{ consultation.get_status_display }}</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <p class="grey-text">
+                            <i class="material-icons tiny">email</i>
+                            A confirmation email has been sent to <strong>{{ consultation.email }}</strong>
+                        </p>
+                        
+                        <div style="margin-top: 30px;">
+                            <a href="{% url 'products:home' %}" class="btn waves-effect waves-light teal">
+                                <i class="material-icons left">home</i> Back to Home
+                            </a>
+                            {% if user.is_authenticated %}
+                                <a href="{% url 'consultations:my_consultations' %}" class="btn waves-effect waves-light teal lighten-2">
+                                    <i class="material-icons left">list</i> View My Consultations
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}My Orders - DaisySites{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="section">
+        <div class="row">
+            <div class="col s12">
+                <h4 class="teal-text text-darken-2">
+                    <i class="material-icons">shopping_bag</i> My Orders
+                </h4>
+                <div class="divider" style="margin-bottom: 30px;"></div>
+            </div>
+        </div>
+        
+        {% if orders %}
+            <div class="row">
+                <div class="col s12">
+                    <table class="striped highlight responsive-table">
+                        <thead>
+                            <tr>
+                                <th>Order #</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Total</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for order in orders %}
+                                <tr>
+                                    <td><strong>{{ order.order_number }}</strong></td>
+                                    <td>{{ order.created_at|date:"M d, Y" }}</td>
+                                    <td>
+                                        <span class="chip 
+                                            {% if order.status == 'pending' %}orange white-text
+                                            {% elif order.status == 'processing' %}blue white-text
+                                            {% elif order.status == 'shipped' %}purple white-text
+                                            {% elif order.status == 'delivered' %}green white-text
+                                            {% elif order.status == 'cancelled' %}red white-text
+                                            {% else %}grey white-text{% endif %}">
+                                            {{ order.get_status_display }}
+                                        </span>
+                                    </td>
+                                    <td class="teal-text" style="font-weight: 600;">${{ order.total_amount }}</td>
+                                    <td>
+                                        <a href="{% url 'orders:order_detail' order.order_number %}" class="btn-small waves-effect waves-light teal">
+                                            <i class="material-icons">visibility</i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        {% else %}
+            <div class="row">
+                <div class="col s12">
+                    <div class="card-panel center-align">
+                        <i class="material-icons large grey-text">inventory_2</i>
+                        <p class="grey-text">No orders yet.</p>
+                        <a href="{% url 'products:product_list' %}" class="btn waves-effect waves-light teal">
+                            <i class="material-icons left">store</i> Start Shopping
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
