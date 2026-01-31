@@ -410,8 +410,8 @@ a.btn-small.teal {
 
 .best-sellers-section h4 {
     display: flex;
-  align-items: center;
-    justify-content: center;
+    align-items: center;
+    justify-content: flex-start;
     gap: 10px;
 }
 
@@ -428,7 +428,7 @@ a.btn-small.teal {
 .trending-section h4 {
   display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 10px;
 }
 
@@ -439,10 +439,10 @@ a.btn-small.teal {
 /* Product Card */
 .product-card {
     border-radius: 12px;
-  overflow: hidden;
+    overflow: hidden;
     transition: all 0.3s ease;
     height: 100%;
-  display: flex;
+    display: flex;
     flex-direction: column;
     position: relative;
 }

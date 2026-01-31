@@ -1,18 +1,20 @@
 /* Home Page Styles - DaisySites */
 
-/* Benefits Section Styles */
+/* ========================================
+   BENEFITS SECTION
+   ======================================== */
 .benefits-section {
     background: linear-gradient(180deg, #f8fffe 0%, #ffffff 100%);
     padding: 50px 0 30px;
 }
 
 .benefits-section .row {
-    display: flex;
-    flex-wrap: wrap;
+    margin-bottom: 0;
 }
 
 .benefits-section .row > .col {
-    display: flex;
+    margin-bottom: 1.5rem;
+    box-sizing: border-box;
 }
 
 .benefit-card.card {
@@ -24,6 +26,10 @@
     width: 100%;
     display: flex;
     flex-direction: column;
+    margin: 0;
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
 }
 
 .benefit-card .card-content {
@@ -32,23 +38,20 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-}
-
-.benefit-card .benefit-desc {
-    flex: 1;
-    display: flex;
-    align-items: center;
+    text-align: center;
 }
 
 .benefit-card.card:hover {
     transform: translateY(-12px);
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
     border-color: transparent;
+    z-index: 10;
 }
 
 .benefit-card .card-action {
     padding: 15px;
     border-top: none !important;
+    text-align: center;
 }
 
 .benefit-icon-circle {
@@ -61,6 +64,7 @@
     margin: 0 auto 20px;
     transition: all 0.4s ease;
     position: relative;
+    flex-shrink: 0;
 }
 
 .benefit-icon-circle::after {
@@ -112,6 +116,7 @@
     font-weight: 700 !important;
     color: #2d3748 !important;
     margin-bottom: 12px;
+    line-height: 1.3;
 }
 
 .benefit-desc {
@@ -119,6 +124,7 @@
     color: #718096;
     line-height: 1.6;
     margin: 0;
+    width: 100%;
 }
 
 .benefit-badge {
@@ -129,13 +135,16 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
+    white-space: nowrap;
 }
 
 .benefit-badge i {
     font-size: 16px;
 }
 
-/* Testimonial Section Styles */
+/* ========================================
+   TESTIMONIAL SECTION
+   ======================================== */
 .testimonial-section {
     background: linear-gradient(135deg, #f5f7fa 0%, #e8f5e9 100%);
     padding: 60px 0;
@@ -250,7 +259,9 @@
     color: #718096;
 }
 
-/* Trust Stats */
+/* ========================================
+   TRUST STATS
+   ======================================== */
 .trust-stat {
     padding: 20px 10px;
 }
@@ -270,7 +281,9 @@
     margin-top: 8px;
 }
 
-/* Hero Carousel Styles */
+/* ========================================
+   HERO CAROUSEL
+   ======================================== */
 .hero-carousel {
     height: 450px !important;
 }
@@ -283,34 +296,14 @@
     background-repeat: no-repeat;
 }
 
-/* Slide Backgrounds */
-.slide-1 {
-    background: linear-gradient(135deg, #00796b 0%, #004d40 100%);
-}
-
-.slide-2 {
-    background: linear-gradient(135deg, #ff8f00 0%, #ff6f00 100%);
-}
-
-.slide-3 {
-    background: linear-gradient(135deg, #1976d2 0%, #0d47a1 100%);
-}
-
-.slide-4 {
-    background: linear-gradient(135deg, #7b1fa2 0%, #4a148c 100%);
-}
-
-.slide-5 {
-    background: linear-gradient(135deg, #388e3c 0%, #1b5e20 100%);
-}
-
 .carousel-overlay {
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(0, 0, 0, 0.2);
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1;
 }
 
 .carousel-content {
@@ -323,30 +316,38 @@
     z-index: 10;
     width: 80%;
     max-width: 700px;
+    padding: 30px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    backdrop-filter: blur(2px);
 }
 
 .carousel-content h2 {
     font-size: 2.8rem;
     font-weight: 700;
     margin-bottom: 15px;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.8), 0 0 20px rgba(0,0,0,0.5);
     color: #ffffff !important;
+    line-height: 1.2;
 }
 
 .carousel-content p {
     font-size: 1.2rem;
     margin-bottom: 25px;
-    opacity: 0.95;
+    text-shadow: 1px 1px 6px rgba(0,0,0,0.8), 0 0 15px rgba(0,0,0,0.5);
     color: #ffffff !important;
+    line-height: 1.6;
+    font-weight: 400;
 }
 
 .carousel-content p strong {
-    background: rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.25);
     padding: 3px 10px;
     border-radius: 4px;
+    text-shadow: none;
+    font-weight: 600;
 }
 
-/* Badges */
 .offer-badge, .new-badge, .blog-badge, .consult-badge {
     display: inline-block;
     padding: 8px 20px;
@@ -355,6 +356,8 @@
     font-weight: 600;
     letter-spacing: 1px;
     margin-bottom: 15px;
+    text-shadow: none !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
 }
 
 .offer-badge {
@@ -377,7 +380,6 @@
     color: #388e3c;
 }
 
-/* Carousel Indicators */
 .hero-carousel .indicators {
     bottom: 20px;
 }
@@ -393,10 +395,56 @@
     background-color: #ffffff;
 }
 
-/* Responsive - Tablet */
-@media only screen and (max-width: 992px) {
-    .benefit-card.card {
-        margin-bottom: 20px;
+/* ========================================
+   RESPONSIVE STYLES
+   ======================================== */
+
+/* Tablet (601px to 992px) */
+@media only screen and (min-width: 601px) and (max-width: 992px) {
+    .benefits-section {
+        padding: 40px 0 25px;
+    }
+    
+    .benefits-section .row > .col {
+        margin-bottom: 2rem;
+        width: 50% !important;
+        float: left;
+        box-sizing: border-box;
+    }
+    
+    .benefits-section .row > .col:nth-child(2n+1) {
+        clear: left;
+    }
+    
+    .benefit-card .card-content {
+        padding: 25px 18px 18px;
+    }
+    
+    .benefit-icon-circle {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 18px;
+    }
+    
+    .benefit-icon-circle i {
+        font-size: 36px;
+    }
+    
+    .benefit-title {
+        font-size: 1.2rem !important;
+        margin-bottom: 10px;
+    }
+    
+    .benefit-desc {
+        font-size: 0.9rem;
+    }
+    
+    .benefit-badge {
+        font-size: 0.8rem;
+    }
+    
+    .benefit-card.card:hover {
+        transform: translateY(-8px);
     }
     
     .testimonial-card {
@@ -404,36 +452,145 @@
     }
 }
 
-/* Responsive - Mobile */
+/* Mobile (max-width: 600px) */
 @media only screen and (max-width: 600px) {
     .benefits-section {
-        padding: 30px 0 15px;
+        padding: 20px 0 15px;
+        background: #f8f9fa;
+    }
+    
+    .benefits-section .container {
+        width: 100%;
+        max-width: 100%;
+        padding-left: 16px;
+        padding-right: 16px;
+        box-sizing: border-box;
+    }
+    
+    .benefits-section .row {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .benefits-section .row > .col {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        left: 0 !important;
+        right: auto !important;
+        padding-left: 0;
+        padding-right: 0;
+        margin-bottom: 12px;
+        float: none !important;
+        clear: both !important;
+        box-sizing: border-box;
+    }
+    
+    .benefits-section .row > .col:last-child {
+        margin-bottom: 0;
+    }
+    
+    .benefit-card.card {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0;
+        box-sizing: border-box;
+        border-radius: 14px;
+        border: 1px solid #e0e0e0;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+        transition: all 0.25s ease;
+        background: #ffffff;
+    }
+    
+    .benefit-card.card:active {
+        transform: scale(0.98);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+    
+    .benefit-card.card:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(0, 121, 107, 0.15);
+        border-color: #00796b;
     }
     
     .benefit-card .card-content {
-        padding: 25px 15px 15px;
+        padding: 16px !important;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        width: 100%;
+        text-align: left !important;
     }
     
     .benefit-icon-circle {
-        width: 70px;
-        height: 70px;
-        margin-bottom: 15px;
+        width: 56px !important;
+        height: 56px !important;
+        margin: 0 14px 0 0 !important;
+        flex-shrink: 0;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+    
+    .benefit-icon-circle::after {
+        display: none;
     }
     
     .benefit-icon-circle i {
-        font-size: 32px;
+        font-size: 26px !important;
+    }
+    
+    .benefit-icon-circle.teal-bg {
+        box-shadow: 0 2px 8px rgba(0, 137, 123, 0.25);
+    }
+    
+    .benefit-icon-circle.blue-bg {
+        box-shadow: 0 2px 8px rgba(30, 136, 229, 0.25);
+    }
+    
+    .benefit-icon-circle.orange-bg {
+        box-shadow: 0 2px 8px rgba(251, 140, 0, 0.25);
+    }
+    
+    .benefit-icon-circle.green-bg {
+        box-shadow: 0 2px 8px rgba(67, 160, 71, 0.25);
+    }
+    
+    .benefit-card .card-content > *:not(.benefit-icon-circle) {
+        flex: 1;
+        min-width: 0;
     }
     
     .benefit-title {
-        font-size: 1.1rem !important;
+        font-size: 1rem !important;
+        font-weight: 700 !important;
+        color: #2d3748 !important;
+        margin-bottom: 6px !important;
+        line-height: 1.3 !important;
+        text-align: left !important;
+        display: block;
     }
     
     .benefit-desc {
-        font-size: 0.85rem;
+        font-size: 0.85rem !important;
+        color: #718096 !important;
+        line-height: 1.5 !important;
+        margin: 0 !important;
+        text-align: left !important;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
     
-    .benefit-badge {
-        font-size: 0.75rem;
+    .benefit-card .card-action {
+        display: none !important;
+    }
+    
+    .benefit-card .card-content.center-align {
+        text-align: left !important;
+        justify-content: flex-start !important;
     }
     
     .testimonial-section {
@@ -464,15 +621,54 @@
         height: 380px !important;
     }
     
+    .carousel-content {
+        width: 90%;
+        padding: 20px;
+        background: rgba(0, 0, 0, 0.4);
+    }
+    
     .carousel-content h2 {
         font-size: 1.8rem;
+        text-shadow: 2px 2px 6px rgba(0,0,0,0.9), 0 0 15px rgba(0,0,0,0.6);
     }
     
     .carousel-content p {
         font-size: 1rem;
+        text-shadow: 1px 1px 4px rgba(0,0,0,0.9), 0 0 12px rgba(0,0,0,0.6);
+    }
+}
+
+/* Small Mobile (max-width: 400px) */
+@media only screen and (max-width: 400px) {
+    .benefits-section {
+        padding: 20px 0 12px;
     }
     
-    .carousel-content {
-        width: 90%;
+    .benefits-section .container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+    
+    .benefit-card .card-content {
+        padding: 14px !important;
+    }
+    
+    .benefit-icon-circle {
+        width: 50px !important;
+        height: 50px !important;
+        margin-right: 12px !important;
+    }
+    
+    .benefit-icon-circle i {
+        font-size: 24px !important;
+    }
+    
+    .benefit-title {
+        font-size: 0.95rem !important;
+        margin-bottom: 5px !important;
+    }
+    
+    .benefit-desc {
+        font-size: 0.8rem !important;
     }
 }

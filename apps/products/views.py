@@ -4,6 +4,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.db.models import Q
 from .models import Product, Category, Review, Testimonial
+from apps.carousel.models import CarouselSlide
 
 
 def get_cart_items_json(user):
@@ -22,6 +23,8 @@ def get_cart_items_json(user):
 
 def home(request):
     """Homepage view with best sellers, trending products, and testimonials"""
+    # Carousel slides - latest 5 active slides
+    carousel_slides = CarouselSlide.objects.filter(is_active=True).order_by('display_order', '-created_at')[:5]
     # Best sellers - top 4 products with highest stock (popular items kept in stock)
     best_sellers = Product.objects.filter(is_active=True).order_by('-stock', '-created_at')[:4]
     # Trending products - featured or discounted products, latest first
@@ -36,6 +39,7 @@ def home(request):
     cart_items_json = get_cart_items_json(request.user)
     
     context = {
+        'carousel_slides': carousel_slides,
         'best_sellers': best_sellers,
         'trending_products': trending_products,
         'testimonials': testimonials,
