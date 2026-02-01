@@ -37,8 +37,18 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         
         var ageField = document.getElementById('calculated_age');
+        var ageLabel = document.querySelector('label[for="calculated_age"]');
+        
         if (ageField) {
             ageField.value = age + ' years';
+            
+            // Move the label to the top (active state) when age is calculated
+            if (ageLabel) {
+                ageLabel.classList.add('active');
+            }
+            
+            // Update Materialize text fields to ensure proper label positioning
+            M.updateTextFields();
         }
     }
 });

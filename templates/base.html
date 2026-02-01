@@ -81,11 +81,16 @@
         <li>
             <div class="user-view">
                 <div class="background teal darken-2"></div>
+                <a href="javascript:void(0)" class="sidenav-close-btn">
+                    <i class="material-icons">close</i>
+                </a>
+                <div class="sidenav-logo">
+                    <i class="material-icons">local_florist</i>
+                    <span class="sidenav-logo-text">DaisySites</span>
+                </div>
                 {% if user.is_authenticated %}
                     <span class="white-text name">{{ user.get_full_name|default:user.username }}</span>
                     <span class="white-text email">{{ user.email }}</span>
-                {% else %}
-                    <span class="white-text name">Welcome to DaisySites</span>
                 {% endif %}
             </div>
         </li>

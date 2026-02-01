@@ -7,7 +7,27 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Sidenav (Mobile Navigation)
     var sidenavElems = document.querySelectorAll('.sidenav');
-    M.Sidenav.init(sidenavElems);
+    var sidenavInstances = M.Sidenav.init(sidenavElems);
+    
+    // Close button functionality for sidenav
+    var closeButtons = document.querySelectorAll('.sidenav-close-btn');
+    closeButtons.forEach(function(btn) {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            // Get the sidenav instance
+            var mobileNav = document.getElementById('mobile-nav');
+            if (mobileNav) {
+                var sidenavInstance = M.Sidenav.getInstance(mobileNav);
+                if (sidenavInstance) {
+                    sidenavInstance.close();
+                }
+            }
+            
+            return false;
+        });
+    });
     
     // Dropdowns
     var dropdownElems = document.querySelectorAll('.dropdown-trigger');

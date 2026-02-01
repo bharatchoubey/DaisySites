@@ -3,7 +3,7 @@
 /* ========================================
    COLOR PALETTE
    ======================================== */
-/* Primary Text: #4a5568, Headings: #2d3748, Links: #00796b */
+/* Primary Text: #4a5568, Headings: #2d3748, Links: #388e3c (Organic Green) */
 
 /* Google Fonts & Base */
 body {
@@ -53,7 +53,6 @@ p {
     color: #fbfbfb !important;
 }
 
-
 .card .card-content p {
     color: #4a5568;
 }
@@ -75,8 +74,8 @@ p {
 .input-field input[type=number]:focus,
 .input-field input[type=date]:focus,
 .input-field textarea:focus {
-    border-bottom: 1px solid #00796b;
-    box-shadow: 0 1px 0 0 #00796b;
+    border-bottom: 1px solid #388e3c;
+    box-shadow: 0 1px 0 0 #388e3c;
 }
 
 .input-field input[type=text]:focus + label,
@@ -86,11 +85,11 @@ p {
 .input-field input[type=number]:focus + label,
 .input-field input[type=date]:focus + label,
 .input-field textarea:focus + label {
-    color: #00796b;
+    color: #388e3c;
 }
 
 .input-field .prefix.active {
-    color: #00796b;
+    color: #388e3c;
 }
 
 /* Navigation */
@@ -122,12 +121,12 @@ nav ul a {
 }
 
 .dropdown-content li > a:hover {
-    color: #00897b !important;
+    color: #4caf50 !important;
     background-color: #f7fafc;
 }
 
 .dropdown-content li > a > i {
-    color: #00897b;
+    color: #4caf50;
 }
 
 /* Sidenav */
@@ -137,6 +136,29 @@ nav ul a {
 
 .sidenav .user-view {
     padding: 32px 32px 16px;
+    position: relative;
+}
+
+.sidenav-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    padding-top: 10px;
+}
+
+.sidenav-logo i {
+    font-size: 2.5rem;
+    color: white;
+}
+
+.sidenav-logo-text {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 .sidenav li > a {
@@ -146,11 +168,38 @@ nav ul a {
 
 .sidenav li > a:hover {
     background-color: #f7fafc;
-    color: #00897b !important;
+    color: #4caf50 !important;
 }
 
 .sidenav li > a > i {
     color: #718096;
+}
+
+.sidenav-close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: white !important;
+    cursor: pointer;
+    z-index: 1000;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+}
+
+.sidenav-close-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+}
+
+.sidenav-close-btn i {
+    color: white !important;
+    font-size: 24px;
 }
 
 /* Cards */
@@ -247,22 +296,73 @@ footer.page-footer h5 {
     font-weight: 400;
 }
 
-/* Teal Theme */
-.teal-text.text-darken-2 {
-    color: #00897b !important;
+/* Green Theme (Organic Green) - Override Materialize Teal */
+.teal-text,
+.teal-text.text-darken-2,
+.green-text.text-darken-2 {
+    color: #388e3c !important;
+}
+
+.teal,
+.teal.darken-1,
+.teal.darken-2,
+.green.darken-2 {
+    background-color: #4caf50 !important;
 }
 
 .teal.darken-2 {
-    background-color: #00897b !important;
+    background-color: #388e3c !important;
+}
+
+.teal.lighten-5 {
+    background-color: #e8f5e9 !important;
+}
+
+.btn.teal,
+.btn-small.teal,
+.btn-large.teal {
+    background-color: #4caf50 !important;
+}
+
+.btn.teal:hover,
+.btn-small.teal:hover,
+.btn-large.teal:hover {
+    background-color: #388e3c !important;
+}
+
+.btn.teal.darken-1,
+.btn-small.teal.darken-1,
+.btn-large.teal.darken-1 {
+    background-color: #388e3c !important;
+}
+
+.btn.teal.darken-1:hover,
+.btn-small.teal.darken-1:hover,
+.btn-large.teal.darken-1:hover {
+    background-color: #2e7d32 !important;
+}
+
+.btn.teal.darken-2,
+.btn-small.teal.darken-2,
+.btn-large.teal.darken-2 {
+    background-color: #2e7d32 !important;
+}
+
+.btn-floating.teal {
+    background-color: #4caf50 !important;
+}
+
+.btn-floating.teal:hover {
+    background-color: #388e3c !important;
 }
 
 /* Card Action Links */
 .card-action a {
-    color: #00897b !important;
+    color: #4caf50 !important;
 }
 
 .card-action a:hover {
-    color: #00695c !important;
+    color: #2e7d32 !important;
 }
 
 /* Product Title Link */
@@ -272,7 +372,7 @@ footer.page-footer h5 {
 }
 
 .product-title-link:hover .card-title {
-    color: #00897b !important;
+    color: #4caf50 !important;
 }
 
 .product-title-link .card-title {
@@ -321,7 +421,7 @@ footer.page-footer h5 {
 .qty-counter {
     display: flex;
     align-items: center;
-    background: #00897b;
+    background: #4caf50;
     border-radius: 4px;
   overflow: hidden;
     height: 24px;
@@ -373,34 +473,6 @@ a.btn-small.teal {
     color: #fbfbfb !important;
 }
 
-/* Quick Links Profile */
-.quick-link-card {
-    text-decoration: none;
-    display: block;
-}
-
-.quick-link-card .card-panel {
-    transition: all 0.3s ease;
-    padding: 15px 20px;
-  margin: 0;
-}
-
-.quick-link-card:hover .card-panel {
-    transform: translateX(5px);
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-}
-
-.quick-link-icon {
-    transition: transform 0.3s ease;
-}
-
-.quick-link-card:hover .quick-link-icon {
-  transform: scale(1.1);
-}
-
-.quick-link-card:hover i.grey-text {
-    color: #00796b !important;
-}
 
 /* Best Sellers Section */
 .best-sellers-section {
@@ -408,32 +480,10 @@ a.btn-small.teal {
     background: #ffffff;
 }
 
-.best-sellers-section h4 {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 10px;
-}
-
-.best-sellers-section h4 i {
-    font-size: 2rem;
-}
-
 /* Trending/Featured Products Section */
 .trending-section {
     padding: 60px 0;
     background: #ffffff;
-}
-
-.trending-section h4 {
-  display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 10px;
-}
-
-.trending-section h4 i {
-    font-size: 2rem;
 }
 
 /* Product Card */
@@ -531,10 +581,6 @@ a.btn-small.teal {
     padding: 10px 15px;
     border-top: 1px solid #eee;
 }
-
-.product-card .full-width {
-    width: 100%;
-  }
 
 /* Responsive */
 @media only screen and (max-width: 600px) {
