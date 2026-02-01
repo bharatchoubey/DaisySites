@@ -35,7 +35,7 @@
 .step span {
     font-size: 0.9rem;
     color: #9e9e9e;
-    font-weight: 500;
+    font-weight: 400;
 }
 
 .step.active .step-icon,
@@ -94,7 +94,7 @@
 .section-title h5 {
     margin: 0 0 5px 0;
     font-size: 1.3rem;
-    font-weight: 600;
+    font-weight: 400;
 }
 
 .section-title p {
@@ -169,7 +169,7 @@
 
 .order-item .item-name {
     margin: 0;
-    font-weight: 500;
+    font-weight: 400;
     font-size: 0.9rem;
     color: #2d3748;
     display: -webkit-box;
@@ -184,7 +184,7 @@
 }
 
 .order-item .item-price {
-    font-weight: 600;
+    font-weight: 500;
     color: #00897b;
 }
 
@@ -199,7 +199,7 @@
     display: flex;
     justify-content: space-between;
     font-size: 1.4rem;
-    font-weight: 700;
+    font-weight: 500;
 }
 
 .place-order-btn {

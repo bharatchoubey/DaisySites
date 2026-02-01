@@ -34,7 +34,7 @@
 
 .benefit-card .card-content {
     flex: 1;
-    padding: 30px 20px 20px;
+    padding: 10px 10px 10px 10px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -113,7 +113,7 @@
 
 .benefit-title {
     font-size: 1.3rem !important;
-    font-weight: 700 !important;
+    font-weight: 500 !important;
     color: #2d3748 !important;
     margin-bottom: 12px;
     line-height: 1.3;
@@ -132,7 +132,7 @@
     align-items: center;
     gap: 5px;
     font-size: 0.85rem;
-    font-weight: 600;
+    font-weight: 400;
     text-transform: uppercase;
     letter-spacing: 0.5px;
     white-space: nowrap;
@@ -231,7 +231,7 @@
     align-items: center;
     justify-content: center;
     color: white;
-    font-weight: 700;
+    font-weight: 500;
     font-size: 1.1rem;
 }
 
@@ -249,7 +249,7 @@
 }
 
 .author-name {
-    font-weight: 600;
+    font-weight: 400;
     color: #2d3748;
     font-size: 1rem;
 }
@@ -269,7 +269,7 @@
 .stat-number {
     display: block;
     font-size: 2.5rem;
-    font-weight: 700;
+    font-weight: 500;
     color: #00897b;
     line-height: 1;
 }
@@ -324,7 +324,7 @@
 
 .carousel-content h2 {
     font-size: 2.8rem;
-    font-weight: 700;
+    font-weight: 500;
     margin-bottom: 15px;
     text-shadow: 2px 2px 8px rgba(0,0,0,0.8), 0 0 20px rgba(0,0,0,0.5);
     color: #ffffff !important;
@@ -345,7 +345,7 @@
     padding: 3px 10px;
     border-radius: 4px;
     text-shadow: none;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .offer-badge, .new-badge, .blog-badge, .consult-badge {
@@ -353,7 +353,7 @@
     padding: 8px 20px;
     border-radius: 25px;
     font-size: 0.85rem;
-    font-weight: 600;
+    font-weight: 400;
     letter-spacing: 1px;
     margin-bottom: 15px;
     text-shadow: none !important;
@@ -563,7 +563,7 @@
     
     .benefit-title {
         font-size: 1rem !important;
-        font-weight: 700 !important;
+        font-weight: 500 !important;
         color: #2d3748 !important;
         margin-bottom: 6px !important;
         line-height: 1.3 !important;

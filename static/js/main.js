@@ -56,9 +56,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (heroCarouselElems.length > 0) {
         M.Carousel.init(heroCarouselElems, {
             fullWidth: true,
-            indicators: true,
-            duration: 300,
-            numVisible: 1
+            indicators: true
         });
         
         // Auto-slide every 5 seconds

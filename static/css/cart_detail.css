@@ -38,14 +38,14 @@
 }
 
 .cart-item-name {
-    font-weight: 600;
+    font-weight: 400;
     color: #2d3748;
     margin-bottom: 5px;
 }
 
 .cart-item-subtotal {
     font-size: 1.3rem;
-    font-weight: 700;
+    font-weight: 500;
     color: #00897b;
     margin: 0;
 }
@@ -91,7 +91,7 @@
     text-align: center;
     border: none !important;
     background: transparent !important;
-    font-weight: 600;
+    font-weight: 400;
     font-size: 1rem;
     margin: 0 5px;
     box-shadow: none !important;
@@ -133,7 +133,7 @@
 
 .total-row {
     font-size: 1.3rem;
-    font-weight: 700;
+    font-weight: 500;
     border-bottom: none;
     padding-top: 15px;
 }
