@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}{{ product.name }} - DaisySites{% endblock %}
 
@@ -60,20 +61,22 @@
                 <p class="flow-text" style="font-size: 1.1rem;">{{ product.description }}</p>
                 
                 {% if user.is_authenticated and product.stock > 0 %}
-                    <form method="post" action="{% url 'cart:add_to_cart' product.id %}" style="margin-top: 30px;">
-                        {% csrf_token %}
-                        <div class="row valign-wrapper">
-                            <div class="input-field col s4 m3">
-                                <input type="number" name="quantity" id="quantity" value="1" min="1" max="{{ product.stock }}" class="validate">
-                                <label for="quantity">Qty</label>
-                            </div>
-                            <div class="col s8 m9">
-                                <button type="submit" class="btn-large waves-effect waves-light teal">
-                                    <i class="material-icons left">add_shopping_cart</i>Add to Cart
+                    <div style="margin-top: 30px;">
+                        <div class="cart-control" data-product-id="{{ product.id }}">
+                            <button type="button" class="btn-large waves-effect waves-light teal add-to-cart-btn">
+                                <i class="material-icons left">add_shopping_cart</i>Add to Cart
+                            </button>
+                            <div class="qty-counter">
+                                <button type="button" class="qty-btn qty-decrease">
+                                    <i class="material-icons">remove</i>
+                                </button>
+                                <span class="qty-value">1</span>
+                                <button type="button" class="qty-btn qty-increase">
+                                    <i class="material-icons">add</i>
                                 </button>
                             </div>
                         </div>
-                    </form>
+                    </div>
                 {% elif not user.is_authenticated %}
                     <div class="card-panel amber lighten-4" style="margin-top: 30px;">
                         <p>
@@ -86,5 +89,15 @@
         </div>
     </div>
 </div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/cart-controls.js' %}"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var cartItems = {{ cart_items_json|safe }};
+    initCartControls(cartItems);
+});
+</script>
 {% endblock %}
 

@@ -52,18 +52,12 @@ function initCartControls(cartItems) {
         
         // If product is already in cart, show the counter
         if (currentQty > 0) {
-            qtyValue.textContent = currentQty;
-            if (addBtn) addBtn.style.display = 'none';
-            if (counter) {
-                counter.style.display = 'flex';
-                counter.classList.add('show');
-            }
+            if (qtyValue) qtyValue.textContent = currentQty;
+            if (addBtn) addBtn.classList.add('hidden');
+            if (counter) counter.classList.add('show');
         } else {
-            if (counter) {
-                counter.style.display = 'none';
-                counter.classList.remove('show');
-            }
-            if (addBtn) addBtn.style.display = 'inline-flex';
+            if (counter) counter.classList.remove('show');
+            if (addBtn) addBtn.classList.remove('hidden');
         }
         
         if (addBtn) {
@@ -73,10 +67,14 @@ function initCartControls(cartItems) {
                 
                 var csrfValue = getCSRFToken();
                 if (!csrfValue) {
-                    console.error('CSRF token not found');
                     alert('Please refresh the page and try again.');
-                    return;
+                    return false;
                 }
+                
+                // Disable button during request
+                addBtn.disabled = true;
+                addBtn.style.opacity = '0.6';
+                addBtn.style.cursor = 'wait';
                 
                 fetch('/cart/add/' + productId + '/', {
                     method: 'POST',
@@ -89,42 +87,42 @@ function initCartControls(cartItems) {
                     credentials: 'same-origin'
                 })
                 .then(function(response) {
-                    var contentType = response.headers.get('content-type');
-                    if (contentType && contentType.includes('application/json')) {
-                        return response.json();
-                    } else {
-                        throw new Error('Server error');
-                    }
-                })
-                .then(function(response) {
                     if (response.status === 401 || response.status === 403) {
                         window.location.href = '/accounts/login/';
-                        return;
+                        return null;
+                    }
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
                     }
                     return response.json();
                 })
                 .then(function(data) {
                     if (!data) return;
                     
+                    addBtn.disabled = false;
+                    addBtn.style.opacity = '1';
+                    addBtn.style.cursor = 'pointer';
+                    
                     if (data.success) {
                         currentQty = 1;
                         if (qtyValue) qtyValue.textContent = currentQty;
-                        if (addBtn) addBtn.style.display = 'none';
-                        if (counter) {
-                            counter.style.display = 'flex';
-                            counter.classList.add('show');
-                        }
+                        if (addBtn) addBtn.classList.add('hidden');
+                        if (counter) counter.classList.add('show');
                     } else if (data.error === 'login_required') {
                         window.location.href = '/accounts/login/';
                     } else {
-                        console.error('Error:', data.message || 'Unknown error');
                         alert(data.message || 'Failed to add product to cart. Please try again.');
                     }
                 })
                 .catch(function(error) {
                     console.error('Error:', error);
-                    alert('An error occurred. Please refresh the page and try again.');
+                    addBtn.disabled = false;
+                    addBtn.style.opacity = '1';
+                    addBtn.style.cursor = 'pointer';
+                    alert('An error occurred. Please try again.');
                 });
+                
+                return false;
             };
         }
         
@@ -134,10 +132,7 @@ function initCartControls(cartItems) {
                 e.stopPropagation();
                 
                 var csrfValue = getCSRFToken();
-                if (!csrfValue) {
-                    console.error('CSRF token not found');
-                    return;
-                }
+                if (!csrfValue) return;
                 
                 fetch('/cart/add/' + productId + '/', {
                     method: 'POST',
@@ -160,19 +155,10 @@ function initCartControls(cartItems) {
                         currentQty--;
                         if (currentQty <= 0) {
                             currentQty = 0;
-                            if (counter) {
-                                counter.style.display = 'none';
-                                counter.classList.remove('show');
-                            }
-                            if (addBtn) {
-                                addBtn.style.display = 'inline-flex';
-                            }
+                            if (counter) counter.classList.remove('show');
+                            if (addBtn) addBtn.classList.remove('hidden');
                         } else {
                             if (qtyValue) qtyValue.textContent = currentQty;
-                            if (counter && !counter.classList.contains('show')) {
-                                counter.style.display = 'flex';
-                                counter.classList.add('show');
-                            }
                         }
                     }
                 })
@@ -192,10 +178,7 @@ function initCartControls(cartItems) {
                 }
                 
                 var csrfValue = getCSRFToken();
-                if (!csrfValue) {
-                    console.error('CSRF token not found');
-                    return;
-                }
+                if (!csrfValue) return;
                 
                 fetch('/cart/add/' + productId + '/', {
                     method: 'POST',

@@ -77,9 +77,13 @@ def product_detail(request, slug):
         is_active=True
     ).exclude(id=product.id)[:4]
     
+    # Get cart items for current user
+    cart_items_json = get_cart_items_json(request.user)
+    
     context = {
         'product': product,
         'related_products': related_products,
+        'cart_items_json': cart_items_json,
     }
     return render(request, 'products/product_detail.html', context)
 

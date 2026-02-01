@@ -1,8 +1,9 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from decimal import Decimal
 from .models import Order, OrderItem
-from apps.cart.models import Cart
+from apps.cart.models import Cart, SiteSettings
 
 
 @login_required
@@ -29,6 +30,23 @@ def create_order(request):
         return redirect('cart:cart_detail')
     
     if request.method == 'POST':
+        # Get delivery option
+        delivery_option = request.POST.get('delivery', 'standard')
+        site_settings = SiteSettings.get_settings()
+        
+        # Calculate shipping fee based on delivery option
+        if delivery_option == 'express':
+            # For express delivery: ALWAYS charge flat express_delivery_fee (NO threshold check)
+            # Express delivery fee is charged regardless of order amount
+            shipping_fee = site_settings.express_delivery_fee if site_settings.express_delivery_fee else Decimal('0.00')
+        else:
+            # For standard delivery: Use threshold logic
+            # Free if order >= threshold, otherwise charge standard shipping_fee
+            shipping_fee = cart.shipping_fee
+        
+        # Calculate grand total with appropriate shipping
+        grand_total = cart.total_price + shipping_fee
+        
         # Create order
         order = Order.objects.create(
             user=request.user,
@@ -39,8 +57,11 @@ def create_order(request):
             city=request.POST.get('city'),
             state=request.POST.get('state'),
             postal_code=request.POST.get('postal_code'),
-            country=request.POST.get('country'),
-            total_amount=cart.total_price,
+            country=request.POST.get('country', 'India'),  # Default to India if not provided
+            subtotal=cart.total_price,  # Subtotal before shipping
+            shipping_fee=shipping_fee,  # Shipping/delivery charges
+            delivery_type=delivery_option,  # 'standard' or 'express'
+            total_amount=grand_total,  # Include shipping fee (standard or express)
             notes=request.POST.get('notes', ''),
         )
         
@@ -59,4 +80,9 @@ def create_order(request):
         messages.success(request, f'Order {order.order_number} created successfully')
         return redirect('orders:order_detail', order_number=order.order_number)
     
-    return render(request, 'orders/create_order.html', {'cart': cart})
+    # Get site settings for express delivery fee
+    site_settings = SiteSettings.get_settings()
+    return render(request, 'orders/create_order.html', {
+        'cart': cart,
+        'site_settings': site_settings
+    })

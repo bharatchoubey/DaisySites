@@ -29,8 +29,18 @@ class Order(models.Model):
     
     # Order details
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='pending')
+    subtotal = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True, help_text="Subtotal before shipping")
+    shipping_fee = models.DecimalField(max_digits=10, decimal_places=2, default=0.00, help_text="Shipping/delivery charges")
+    delivery_type = models.CharField(max_length=20, choices=[('standard', 'Standard Delivery'), ('express', 'Express Delivery')], default='standard')
     total_amount = models.DecimalField(max_digits=10, decimal_places=2)
     notes = models.TextField(blank=True)
+    
+    @property
+    def calculated_subtotal(self):
+        """Calculate subtotal from order items if not stored"""
+        if self.subtotal is not None:
+            return self.subtotal
+        return sum(item.subtotal for item in self.items.all())
     
     # Timestamps
     created_at = models.DateTimeField(auto_now_add=True)

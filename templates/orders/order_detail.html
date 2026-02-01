@@ -97,6 +97,24 @@
                             </span>
                         </p>
                         <div class="divider" style="margin: 20px 0;"></div>
+                        <div class="summary-breakdown">
+                            <p class="valign-wrapper" style="justify-content: space-between;">
+                                <span class="grey-text">Subtotal</span>
+                                <span>{% if order.items.first.product %}{{ order.items.first.product.currency }}{% else %}₹{% endif %}{{ order.calculated_subtotal }}</span>
+                            </p>
+                            <p class="valign-wrapper" style="justify-content: space-between;">
+                                <span class="grey-text">Delivery Charges</span>
+                                <span>
+                                    {% if order.shipping_fee == 0 %}
+                                        <span class="green-text">FREE</span>
+                                    {% else %}
+                                        {% if order.items.first.product %}{{ order.items.first.product.currency }}{% else %}₹{% endif %}{{ order.shipping_fee }}
+                                        <small class="grey-text">({{ order.get_delivery_type_display }})</small>
+                                    {% endif %}
+                                </span>
+                            </p>
+                        </div>
+                        <div class="divider" style="margin: 20px 0;"></div>
                         <p class="valign-wrapper" style="justify-content: space-between; font-weight: bold; font-size: 1.3rem;">
                             <span>Total</span>
                             <span class="teal-text">{% if order.items.first.product %}{{ order.items.first.product.currency }}{% else %}₹{% endif %}{{ order.total_amount }}</span>

@@ -109,8 +109,9 @@
                                 </div>
                                 <div class="input-field col s12 m4">
                                     <i class="material-icons prefix">public</i>
-                                    <input type="text" name="country" id="country" value="{{ user.country|default:'India' }}" required disabled>
-                                    <label for="country" class="{% if user.country %}active{% endif %}">Country *</label>
+                                    <input type="text" id="country_display" value="{{ user.country|default:'India' }}" readonly>
+                                    <input type="hidden" name="country" id="country" value="{{ user.country|default:'India' }}" required>
+                                    <label for="country_display" class="active">Country *</label>
                                 </div>
                             </div>
                         </div>
@@ -133,13 +134,25 @@
                                 <p>
                                     <label>
                                         <input name="delivery" type="radio" value="standard" checked />
-                                        <span>Standard Delivery (5-7 days) — <span class="green-text text-darken-1">FREE</span></span>
+                                        <span>Standard Delivery (5-7 days) — 
+                                            {% if cart.shipping_fee == 0 %}
+                                                <span class="green-text text-darken-1">FREE</span>
+                                            {% else %}
+                                                <span class="teal-text">{% if cart.items.first %}{{ cart.items.first.product.currency }}{% else %}₹{% endif %}{{ cart.shipping_fee }}</span>
+                                            {% endif %}
+                                        </span>
                                     </label>
                                 </p>
                                 <p>
                                     <label>
                                         <input name="delivery" type="radio" value="express" />
-                                        <span>Express Delivery (2-3 days) — <span class="teal-text">₹100</span></span>
+                                        <span>Express Delivery (2-3 days) — 
+                                            {% if site_settings.express_delivery_fee == 0 %}
+                                                <span class="green-text text-darken-1">FREE</span>
+                                            {% else %}
+                                                <span class="teal-text">{% if cart.items.first %}{{ cart.items.first.product.currency }}{% else %}₹{% endif %}{{ site_settings.express_delivery_fee }}</span>
+                                            {% endif %}
+                                        </span>
                                     </label>
                                 </p>
                             </div>
@@ -187,11 +200,17 @@
                                 <div class="summary-details">
                                     <div class="summary-row">
                                         <span>Subtotal</span>
-                                        <span>{% if cart.items.first %}{{ cart.items.first.product.currency }}{% else %}₹{% endif %}{{ cart.total_price }}</span>
+                                        <span id="subtotal-display">{% if cart.items.first %}{{ cart.items.first.product.currency }}{% else %}₹{% endif %}{{ cart.total_price }}</span>
                                     </div>
                                     <div class="summary-row">
                                         <span>Shipping</span>
-                                        <span class="green-text">FREE</span>
+                                        <span id="shipping-display">
+                                            {% if cart.shipping_fee == 0 %}
+                                                <span class="green-text">FREE</span>
+                                            {% else %}
+                                                {% if cart.items.first %}{{ cart.items.first.product.currency }}{% else %}₹{% endif %}{{ cart.shipping_fee }}
+                                            {% endif %}
+                                        </span>
                                     </div>
                                 </div>
                                 
@@ -199,7 +218,7 @@
                                 
                                 <div class="total-row">
                                     <span>Total</span>
-                                    <span class="teal-text text-darken-2">${{ cart.total_price }}</span>
+                                    <span class="teal-text text-darken-2" id="total-display">{% if cart.items.first %}{{ cart.items.first.product.currency }}{% else %}₹{% endif %}{{ cart.grand_total }}</span>
                                 </div>
                                 
                                 <button type="submit" class="btn-large waves-effect waves-light teal darken-1 place-order-btn">
@@ -241,4 +260,46 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/create_order.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var deliveryRadios = document.querySelectorAll('input[name="delivery"]');
+    var shippingDisplay = document.getElementById('shipping-display');
+    var totalDisplay = document.getElementById('total-display');
+    
+    // Store values from server
+    var subtotal = {{ cart.total_price }};
+    // Standard shipping: Already calculated with threshold logic (free if >= threshold)
+    var standardShipping = {{ cart.shipping_fee }};
+    // Express shipping: Flat fee from database (NO threshold check - always charged)
+    var expressShipping = {{ site_settings.express_delivery_fee }};
+    var currency = '{% if cart.items.first %}{{ cart.items.first.product.currency }}{% else %}₹{% endif %}';
+    
+    function updateShippingDisplay(deliveryType) {
+        // Express delivery: Always charge flat expressShipping (no threshold)
+        // Standard delivery: Use standardShipping (already includes threshold logic)
+        var shippingFee = deliveryType === 'express' ? expressShipping : standardShipping;
+        var grandTotal = subtotal + shippingFee;
+        
+        // Update shipping display
+        if (shippingFee == 0) {
+            shippingDisplay.innerHTML = '<span class="green-text">FREE</span>';
+        } else {
+            shippingDisplay.innerHTML = '<span class="teal-text">' + currency + shippingFee.toFixed(2) + '</span>';
+        }
+        
+        // Update total display
+        totalDisplay.textContent = currency + grandTotal.toFixed(2);
+    }
+    
+    // Add event listeners
+    deliveryRadios.forEach(function(radio) {
+        radio.addEventListener('change', function() {
+            updateShippingDisplay(this.value);
+        });
+    });
+});
+</script>
 {% endblock %}
