@@ -39,7 +39,7 @@
                                 <i class="material-icons tiny">label</i> {{ product.category.name }}
                             </p>
                             <p class="teal-text text-darken-2" style="font-size: 1.3rem; font-weight: 600; margin-top: 10px;">
-                                ${{ product.get_price }}
+                                {{ product.currency }}{{ product.get_price }}
                             </p>
                         </div>
                         <div class="card-action product-card-actions">
@@ -47,7 +47,7 @@
                                 View
                             </a>
                             <div class="cart-control" data-product-id="{{ product.id }}">
-                                <button type="button" class="btn-small waves-effect waves-light teal darken-2 add-to-cart-btn">
+                                <button type="button" class="btn-small waves-effect waves-light teal add-to-cart-btn">
                                     <i class="material-icons left">add_shopping_cart</i>Add
                                 </button>
                                 <div class="qty-counter" style="display: none;">

@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% csrf_token %}
     <title>{% block title %}DaisySites{% endblock %}</title>
     
     <!-- Google Fonts -->
@@ -121,6 +122,11 @@
         showMessages([{% for message in messages %}{ text: '{{ message|escapejs }}', tags: '{{ message.tags }}' }{% if not forloop.last %}, {% endif %}{% endfor %}]);
     </script>
     {% endif %}
+    
+    <!-- Hidden CSRF Token for AJAX requests -->
+    <div style="display: none;">
+        {% csrf_token %}
+    </div>
     
     <!-- Main Content -->
     <main>

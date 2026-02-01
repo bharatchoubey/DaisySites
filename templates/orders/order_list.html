@@ -43,7 +43,7 @@
                                             {{ order.get_status_display }}
                                         </span>
                                     </td>
-                                    <td class="teal-text" style="font-weight: 600;">${{ order.total_amount }}</td>
+                                    <td class="teal-text" style="font-weight: 600;">{% if order.items.first.product %}{{ order.items.first.product.currency }}{% else %}₹{% endif %}{{ order.total_amount }}</td>
                                     <td>
                                         <a href="{% url 'orders:order_detail' order.order_number %}" class="btn-small waves-effect waves-light teal">
                                             <i class="material-icons">visibility</i>

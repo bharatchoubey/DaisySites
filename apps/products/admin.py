@@ -16,8 +16,8 @@ class ProductImageInline(admin.TabularInline):
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ['name', 'category', 'price', 'stock', 'is_active', 'created_at']
-    list_filter = ['is_active', 'category', 'created_at']
+    list_display = ['name', 'category', 'currency', 'price', 'stock', 'is_active', 'created_at']
+    list_filter = ['is_active', 'category', 'created_at', 'currency']
     search_fields = ['name', 'description']
     prepopulated_fields = {'slug': ('name',)}
     inlines = [ProductImageInline]

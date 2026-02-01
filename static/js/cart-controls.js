@@ -3,6 +3,39 @@
  * Handles Add to Cart functionality with quantity controls
  */
 
+// Get CSRF token from cookies (Django's default method)
+function getCookie(name) {
+    var cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+
+function getCSRFToken() {
+    // Try to get from meta tag first
+    var metaToken = document.querySelector('meta[name=csrf-token]');
+    if (metaToken) {
+        return metaToken.getAttribute('content');
+    }
+    
+    // Try to get from hidden input
+    var inputToken = document.querySelector('[name=csrfmiddlewaretoken]');
+    if (inputToken) {
+        return inputToken.value;
+    }
+    
+    // Get from cookie (Django's default)
+    return getCookie('csrftoken');
+}
+
 function initCartControls(cartItems) {
     var controls = document.querySelectorAll('.cart-control');
     
@@ -20,8 +53,17 @@ function initCartControls(cartItems) {
         // If product is already in cart, show the counter
         if (currentQty > 0) {
             qtyValue.textContent = currentQty;
-            addBtn.style.display = 'none';
-            counter.style.display = 'flex';
+            if (addBtn) addBtn.style.display = 'none';
+            if (counter) {
+                counter.style.display = 'flex';
+                counter.classList.add('show');
+            }
+        } else {
+            if (counter) {
+                counter.style.display = 'none';
+                counter.classList.remove('show');
+            }
+            if (addBtn) addBtn.style.display = 'inline-flex';
         }
         
         if (addBtn) {
@@ -29,8 +71,12 @@ function initCartControls(cartItems) {
                 e.preventDefault();
                 e.stopPropagation();
                 
-                var token = document.querySelector('[name=csrfmiddlewaretoken]');
-                var csrfValue = token ? token.value : '';
+                var csrfValue = getCSRFToken();
+                if (!csrfValue) {
+                    console.error('CSRF token not found');
+                    alert('Please refresh the page and try again.');
+                    return;
+                }
                 
                 fetch('/cart/add/' + productId + '/', {
                     method: 'POST',
@@ -39,7 +85,8 @@ function initCartControls(cartItems) {
                         'X-Requested-With': 'XMLHttpRequest',
                         'X-CSRFToken': csrfValue
                     },
-                    body: 'quantity=1&csrfmiddlewaretoken=' + csrfValue
+                    body: 'quantity=1&csrfmiddlewaretoken=' + csrfValue,
+                    credentials: 'same-origin'
                 })
                 .then(function(response) {
                     var contentType = response.headers.get('content-type');
@@ -49,18 +96,34 @@ function initCartControls(cartItems) {
                         throw new Error('Server error');
                     }
                 })
+                .then(function(response) {
+                    if (response.status === 401 || response.status === 403) {
+                        window.location.href = '/accounts/login/';
+                        return;
+                    }
+                    return response.json();
+                })
                 .then(function(data) {
+                    if (!data) return;
+                    
                     if (data.success) {
                         currentQty = 1;
-                        qtyValue.textContent = currentQty;
-                        addBtn.style.display = 'none';
-                        counter.style.display = 'flex';
+                        if (qtyValue) qtyValue.textContent = currentQty;
+                        if (addBtn) addBtn.style.display = 'none';
+                        if (counter) {
+                            counter.style.display = 'flex';
+                            counter.classList.add('show');
+                        }
                     } else if (data.error === 'login_required') {
                         window.location.href = '/accounts/login/';
+                    } else {
+                        console.error('Error:', data.message || 'Unknown error');
+                        alert(data.message || 'Failed to add product to cart. Please try again.');
                     }
                 })
                 .catch(function(error) {
                     console.error('Error:', error);
+                    alert('An error occurred. Please refresh the page and try again.');
                 });
             };
         }
@@ -70,8 +133,11 @@ function initCartControls(cartItems) {
                 e.preventDefault();
                 e.stopPropagation();
                 
-                var token = document.querySelector('[name=csrfmiddlewaretoken]');
-                var csrfValue = token ? token.value : '';
+                var csrfValue = getCSRFToken();
+                if (!csrfValue) {
+                    console.error('CSRF token not found');
+                    return;
+                }
                 
                 fetch('/cart/add/' + productId + '/', {
                     method: 'POST',
@@ -80,20 +146,38 @@ function initCartControls(cartItems) {
                         'X-Requested-With': 'XMLHttpRequest',
                         'X-CSRFToken': csrfValue
                     },
-                    body: 'quantity=-1&csrfmiddlewaretoken=' + csrfValue
+                    body: 'quantity=-1&csrfmiddlewaretoken=' + csrfValue,
+                    credentials: 'same-origin'
                 })
-                .then(function(response) { return response.json(); })
+                .then(function(response) {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
                 .then(function(data) {
                     if (data.success) {
                         currentQty--;
                         if (currentQty <= 0) {
                             currentQty = 0;
-                            counter.style.display = 'none';
-                            addBtn.style.display = 'inline-flex';
+                            if (counter) {
+                                counter.style.display = 'none';
+                                counter.classList.remove('show');
+                            }
+                            if (addBtn) {
+                                addBtn.style.display = 'inline-flex';
+                            }
                         } else {
-                            qtyValue.textContent = currentQty;
+                            if (qtyValue) qtyValue.textContent = currentQty;
+                            if (counter && !counter.classList.contains('show')) {
+                                counter.style.display = 'flex';
+                                counter.classList.add('show');
+                            }
                         }
                     }
+                })
+                .catch(function(error) {
+                    console.error('Error:', error);
                 });
             };
         }
@@ -107,8 +191,11 @@ function initCartControls(cartItems) {
                     return;
                 }
                 
-                var token = document.querySelector('[name=csrfmiddlewaretoken]');
-                var csrfValue = token ? token.value : '';
+                var csrfValue = getCSRFToken();
+                if (!csrfValue) {
+                    console.error('CSRF token not found');
+                    return;
+                }
                 
                 fetch('/cart/add/' + productId + '/', {
                     method: 'POST',
@@ -117,14 +204,23 @@ function initCartControls(cartItems) {
                         'X-Requested-With': 'XMLHttpRequest',
                         'X-CSRFToken': csrfValue
                     },
-                    body: 'quantity=1&csrfmiddlewaretoken=' + csrfValue
+                    body: 'quantity=1&csrfmiddlewaretoken=' + csrfValue,
+                    credentials: 'same-origin'
                 })
-                .then(function(response) { return response.json(); })
+                .then(function(response) {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
                 .then(function(data) {
                     if (data.success) {
                         currentQty++;
-                        qtyValue.textContent = currentQty;
+                        if (qtyValue) qtyValue.textContent = currentQty;
                     }
+                })
+                .catch(function(error) {
+                    console.error('Error:', error);
                 });
             };
         }

@@ -46,7 +46,7 @@
                                             <i class="material-icons tiny">label</i> {{ item.product.category.name }}
                                         </p>
                                         <p class="teal-text" style="font-weight: 600;">
-                                            ${{ item.product.get_price }} each
+                                            {{ item.product.currency }}{{ item.product.get_price }} each
                                         </p>
                                     </div>
                                     
@@ -68,7 +68,7 @@
                                     
                                     <!-- Subtotal & Remove -->
                                     <div class="col s6 m2 right-align">
-                                        <p class="cart-item-subtotal">${{ item.subtotal }}</p>
+                                        <p class="cart-item-subtotal">{{ item.product.currency }}{{ item.subtotal }}</p>
                                         <form method="post" action="{% url 'cart:remove_from_cart' item.id %}" style="display: inline;">
                                             {% csrf_token %}
                                             <button type="submit" class="btn-flat waves-effect remove-btn">
@@ -101,7 +101,7 @@
                         <div class="card-content">
                             <div class="summary-row">
                                 <span class="grey-text">Subtotal ({{ cart.total_items }} items)</span>
-                                <span>${{ cart.total_price }}</span>
+                                <span>{% if cart.items.first %}{{ cart.items.first.product.currency }}{% else %}₹{% endif %}{{ cart.total_price }}</span>
                             </div>
                             <div class="summary-row">
                                 <span class="grey-text">Shipping</span>

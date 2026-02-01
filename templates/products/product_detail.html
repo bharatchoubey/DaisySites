@@ -40,7 +40,7 @@
                 </div>
                 
                 <h4 class="teal-text text-darken-2" style="margin-top: 20px;">
-                    ${{ product.get_price }}
+                    {{ product.currency }}{{ product.get_price }}
                 </h4>
                 
                 {% if product.stock > 0 %}

@@ -38,9 +38,9 @@
                                 {% for item in order.items.all %}
                                     <tr>
                                         <td>{{ item.product.name }}</td>
-                                        <td>${{ item.price }}</td>
+                                        <td>{% if item.product %}{{ item.product.currency }}{% else %}₹{% endif %}{{ item.price }}</td>
                                         <td>{{ item.quantity }}</td>
-                                        <td class="teal-text">${{ item.subtotal }}</td>
+                                        <td class="teal-text">{% if item.product %}{{ item.product.currency }}{% else %}₹{% endif %}{{ item.subtotal }}</td>
                                     </tr>
                                 {% endfor %}
                             </tbody>
@@ -99,7 +99,7 @@
                         <div class="divider" style="margin: 20px 0;"></div>
                         <p class="valign-wrapper" style="justify-content: space-between; font-weight: bold; font-size: 1.3rem;">
                             <span>Total</span>
-                            <span class="teal-text">${{ order.total_amount }}</span>
+                            <span class="teal-text">{% if order.items.first.product %}{{ order.items.first.product.currency }}{% else %}₹{% endif %}{{ order.total_amount }}</span>
                         </p>
                     </div>
                 </div>

@@ -111,10 +111,10 @@
                         <p class="category-name grey-text text-darken-1">{{ product.category.name }}</p>
                         <div class="price-section">
                             {% if product.discount_price %}
-                            <span class="price-original">${{ product.price }}</span>
-                            <span class="price-current teal-text">${{ product.discount_price }}</span>
+                            <span class="price-original">{{ product.currency }}{{ product.price }}</span>
+                            <span class="price-current teal-text">{{ product.currency }}{{ product.discount_price }}</span>
                             {% else %}
-                            <span class="price-current teal-text">${{ product.price }}</span>
+                            <span class="price-current teal-text">{{ product.currency }}{{ product.price }}</span>
                             {% endif %}
                         </div>
                     </div>
@@ -123,10 +123,10 @@
                             View
                         </a>
                         <div class="cart-control" data-product-id="{{ product.id }}">
-                            <button type="button" class="btn-small waves-effect waves-light teal darken-2 add-to-cart-btn">
+                            <button type="button" class="btn-small waves-effect waves-light teal add-to-cart-btn">
                                 <i class="material-icons left">add_shopping_cart</i>Add
                             </button>
-                            <div class="qty-counter">
+                            <div class="qty-counter" style="display: none;">
                                 <button type="button" class="qty-btn qty-decrease">
                                     <i class="material-icons">remove</i>
                                 </button>
@@ -193,10 +193,10 @@
                         <p class="category-name grey-text text-darken-1">{{ product.category.name }}</p>
                         <div class="price-section">
                             {% if product.discount_price %}
-                            <span class="price-original">${{ product.price }}</span>
-                            <span class="price-current teal-text">${{ product.discount_price }}</span>
+                            <span class="price-original">{{ product.currency }}{{ product.price }}</span>
+                            <span class="price-current teal-text">{{ product.currency }}{{ product.discount_price }}</span>
                             {% else %}
-                            <span class="price-current teal-text">${{ product.price }}</span>
+                            <span class="price-current teal-text">{{ product.currency }}{{ product.price }}</span>
                             {% endif %}
                         </div>
                     </div>
@@ -205,10 +205,10 @@
                             View
                         </a>
                         <div class="cart-control" data-product-id="{{ product.id }}">
-                            <button type="button" class="btn-small waves-effect waves-light teal darken-2 add-to-cart-btn">
+                            <button type="button" class="btn-small waves-effect waves-light teal add-to-cart-btn">
                                 <i class="material-icons left">add_shopping_cart</i>Add
                             </button>
-                            <div class="qty-counter">
+                            <div class="qty-counter" style="display: none;">
                                 <button type="button" class="qty-btn qty-decrease">
                                     <i class="material-icons">remove</i>
                                 </button>

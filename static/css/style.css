@@ -381,11 +381,12 @@ footer.page-footer h5 {
 
 /* Product Card Actions */
 .product-card-actions {
-  display: flex;
+    display: flex;
     gap: 8px;
     align-items: center;
     justify-content: space-between;
     min-height: 36px;
+    flex-wrap: nowrap;
 }
 
 .product-card-actions .btn-small {
@@ -405,12 +406,17 @@ footer.page-footer h5 {
     align-items: center;
     min-width: 80px;
     justify-content: flex-end;
+    height: 24px;
+    flex-shrink: 0;
 }
 
 .cart-control .add-to-cart-btn {
     height: 24px;
     line-height: 24px;
     padding: 0 8px;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
 }
 
 .cart-control .add-to-cart-btn i.left {
@@ -419,12 +425,18 @@ footer.page-footer h5 {
 }
 
 .qty-counter {
-    display: flex;
+    display: none !important;
     align-items: center;
     background: #4caf50;
     border-radius: 4px;
-  overflow: hidden;
+    overflow: hidden;
     height: 24px;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.qty-counter.show {
+    display: flex !important;
 }
 
 .qty-counter .qty-btn {
@@ -454,14 +466,17 @@ footer.page-footer h5 {
 
 .qty-counter .qty-value {
     min-width: 20px;
+    width: auto;
     height: 24px;
     line-height: 24px;
     text-align: center;
     font-weight: 500;
     font-size: 12px;
-  color: #fff;
+    color: #fff;
     background: rgba(0, 0, 0, 0.1);
-    padding: 0 2px;
+    padding: 0 6px;
+    display: inline-block;
+    flex-shrink: 0;
 }
 
 /* Card Action Buttons */
