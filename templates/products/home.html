@@ -4,12 +4,11 @@
 {% block title %}Home - DaisySites{% endblock %}
 
 {% block content %}
-{% csrf_token %}
 <!-- Hero Carousel/Slider -->
 {% if carousel_slides %}
 <div class="carousel carousel-slider hero-carousel" data-indicators="true">
     {% for slide in carousel_slides %}
-    <div class="carousel-item slide-{{ forloop.counter }}" href="#slide-{{ forloop.counter }}!" 
+    <div class="carousel-item" href="#slide-{{ forloop.counter }}!" 
          style="background-image: url('{{ slide.image.url }}');">
         <div class="carousel-overlay" style="background: rgba(0, 0, 0, {{ slide.overlay_opacity|default:0.7 }});"></div>
         <div class="carousel-content">
@@ -32,7 +31,7 @@
 {% else %}
 <!-- Default carousel if no slides in database -->
 <div class="carousel carousel-slider hero-carousel" data-indicators="true">
-    <div class="carousel-item slide-1" href="#one!">
+    <div class="carousel-item" href="#one!">
         <div class="carousel-overlay"></div>
         <div class="carousel-content">
             <h2>Welcome to DaisySites</h2>
@@ -49,12 +48,12 @@
 <section class="section best-sellers-section">
 <div class="container">
         <div class="row">
-            <div class="col s12">
-                <h4 class="teal-text text-darken-2 section-title">
+            <div class="col s12 center-align">
+                <h4 class="teal-text text-darken-2">
                     <i class="material-icons">emoji_events</i> Best Sellers
                 </h4>
-                <p class="grey-text section-subtitle">Our most popular products loved by customers</p>
-                <div class="section-divider"></div>
+                <p class="grey-text">Our most popular products loved by customers</p>
+                <div class="divider" style="margin: 20px auto; width: 100px; height: 3px; background: #00796b;"></div>
             </div>
         </div>  
         
@@ -98,7 +97,7 @@
                             <button type="button" class="btn-small waves-effect waves-light teal darken-2 add-to-cart-btn">
                                 <i class="material-icons left">add_shopping_cart</i>Add
                             </button>
-                            <div class="qty-counter" style="display: none;">
+                            <div class="qty-counter">
                                 <button type="button" class="qty-btn qty-decrease">
                                     <i class="material-icons">remove</i>
                                 </button>
@@ -121,18 +120,18 @@
             {% endfor %}
         </div>
     </div>
-    </section>
+</section>
     
 <!-- Featured Products Section -->
 <section class="section trending-section">
     <div class="container">
         <div class="row">
-            <div class="col s12">
-                <h4 class="teal-text text-darken-2 section-title">
+            <div class="col s12 center-align">
+                <h4 class="teal-text text-darken-2">
                     <i class="material-icons">star</i> Featured Products
                 </h4>
-                <p class="grey-text section-subtitle">Handpicked products just for you</p>
-                <div class="section-divider"></div>
+                <p class="grey-text">Handpicked products just for you</p>
+                <div class="divider" style="margin: 20px auto; width: 100px; height: 3px; background: #00796b;"></div>
             </div>
         </div>
         
@@ -181,7 +180,7 @@
                             <button type="button" class="btn-small waves-effect waves-light teal darken-2 add-to-cart-btn">
                                 <i class="material-icons left">add_shopping_cart</i>Add
                             </button>
-                            <div class="qty-counter" style="display: none;">
+                            <div class="qty-counter">
                                 <button type="button" class="qty-btn qty-decrease">
                                     <i class="material-icons">remove</i>
                                 </button>
@@ -208,7 +207,7 @@
         </div>
         
         {% if trending_products %}
-        <div class="row center-align" style="margin-top: 20px;">
+        <div class="row center-align view-all-products">
             <a href="{% url 'products:product_list' %}" class="btn-large waves-effect waves-light teal darken-1">
                 <i class="material-icons left">store</i>View All Products
             </a>
@@ -285,18 +284,18 @@
                 </div>
             </div>
         </div>
-        </div>
-    </section>
-    
+    </div>
+</section>
+
 <!-- Services Section -->
 <section class="section">
     <div class="container">
         <div class="row">
-            <div class="col s12">
-                <h4 class="teal-text text-darken-2 section-title">
+            <div class="col s12 center-align">
+                <h4 class="teal-text text-darken-2">
                     <i class="material-icons">miscellaneous_services</i> Our Services
                 </h4>
-                <div class="section-divider"></div>
+                <div class="divider" style="margin: 20px auto; width: 100px; height: 3px; background: #00796b;"></div>
             </div>
         </div>
         <div class="row">
@@ -324,12 +323,12 @@
 <section class="section testimonial-section">
     <div class="container">
         <div class="row">
-            <div class="col s12">
-                <h4 class="teal-text text-darken-2 section-title">
+            <div class="col s12 center-align">
+                <h4 class="teal-text text-darken-2">
                     <i class="material-icons">format_quote</i> What Our Customers Say
                 </h4>
-                <p class="grey-text section-subtitle">Trusted by thousands of happy customers</p>
-                <div class="section-divider"></div>
+                <p class="grey-text">Trusted by thousands of happy customers</p>
+                <div class="divider" style="margin: 20px auto; width: 100px; height: 3px; background: #00796b;"></div>
             </div>
         </div>
         
@@ -364,7 +363,6 @@
                         </div>
                     </div>
                 </div>
-                </div>
             {% empty %}
             <div class="col s12 center-align">
                 <p class="grey-text">No testimonials yet. Be the first to share your experience!</p>
@@ -373,7 +371,7 @@
         </div>
         
         <!-- Trust Indicators -->
-        <div class="row center-align" style="margin-top: 30px;">
+        <div class="row center-align trust-stats-row">
             <div class="col s6 m3">
                 <div class="trust-stat">
                     <span class="stat-number">10K+</span>
@@ -399,8 +397,8 @@
                 </div>
             </div>
         </div>
-        </div>
-    </section>
+    </div>
+</section>
 {% endblock %}
 
 {% block extra_css %}

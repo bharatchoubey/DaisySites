@@ -1,5 +1,13 @@
 /* Home Page Styles - DaisySites */
 
+.view-all-products {
+    margin-top: 20px;
+}
+
+.trust-stats-row {
+    margin-top: 30px;
+}
+
 /* ========================================
    BENEFITS SECTION
    ======================================== */
@@ -10,11 +18,22 @@
 
 .benefits-section .row {
     margin-bottom: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+}
+
+.benefits-section .row::after {
+    display: none;
 }
 
 .benefits-section .row > .col {
     margin-bottom: 1.5rem;
     box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    float: none;
+    flex: 0 0 auto;
 }
 
 .benefit-card.card {
@@ -22,7 +41,6 @@
     overflow: hidden;
     transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     border: 1px solid #e2e8f0;
-    height: 100%;
     width: 100%;
     display: flex;
     flex-direction: column;
@@ -30,6 +48,8 @@
     position: relative;
     z-index: 1;
     box-sizing: border-box;
+    flex: 1;
+    min-height: 100%;
 }
 
 .benefit-card .card-content {
@@ -39,6 +59,15 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
+    min-height: 0;
+}
+
+.benefit-card .benefit-desc {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
 }
 
 .benefit-card.card:hover {
@@ -52,6 +81,8 @@
     padding: 15px;
     border-top: none !important;
     text-align: center;
+    flex-shrink: 0;
+    margin-top: auto;
 }
 
 .benefit-icon-circle {
@@ -125,6 +156,7 @@
     line-height: 1.6;
     margin: 0;
     width: 100%;
+    text-align: center;
 }
 
 .benefit-badge {
@@ -405,11 +437,24 @@
         padding: 40px 0 25px;
     }
     
+    .benefits-section .row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: stretch;
+    }
+    
     .benefits-section .row > .col {
         margin-bottom: 2rem;
         width: 50% !important;
-        float: left;
         box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        float: none;
+        flex: 0 0 50%;
+    }
+    
+    .benefit-card.card {
+        flex: 1;
     }
     
     .benefits-section .row > .col:nth-child(2n+1) {
@@ -470,6 +515,9 @@
     .benefits-section .row {
         margin-left: 0;
         margin-right: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
     }
     
     .benefits-section .row > .col {
@@ -484,6 +532,13 @@
         float: none !important;
         clear: both !important;
         box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .benefit-card.card {
+        min-height: auto;
     }
     
     .benefits-section .row > .col:last-child {
@@ -521,6 +576,17 @@
         align-items: center !important;
         width: 100%;
         text-align: left !important;
+        flex: 1;
+        min-height: 0;
+    }
+    
+    .benefit-card .benefit-desc {
+        flex: 0 1 auto;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
     
     .benefit-icon-circle {
