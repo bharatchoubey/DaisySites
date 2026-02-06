@@ -10,21 +10,21 @@ class SiteSettings(models.Model):
     shipping_fee = models.DecimalField(
         max_digits=10, 
         decimal_places=2, 
-        default=0.00,
+        default=Decimal('0.00'),
         validators=[MinValueValidator(Decimal('0.00'))],
         help_text="Standard shipping fee amount (set to 0 for free shipping)"
     )
     free_shipping_threshold = models.DecimalField(
         max_digits=10,
         decimal_places=2,
-        default=900.00,
+        default=Decimal('900.00'),
         validators=[MinValueValidator(Decimal('0.00'))],
         help_text="Order amount above which shipping is free (in ₹)"
     )
     express_delivery_fee = models.DecimalField(
         max_digits=10,
         decimal_places=2,
-        default=100.00,
+        default=Decimal('100.00'),
         validators=[MinValueValidator(Decimal('0.00'))],
         help_text="Express delivery fee amount (set to 0 for free express delivery)"
     )
@@ -62,7 +62,7 @@ class Cart(models.Model):
     @property
     def total_price(self):
         """Calculate total cart price"""
-        return sum(item.subtotal for item in self.items.all())
+        return sum((item.subtotal for item in self.items.all()), Decimal('0.00'))
     
     @property
     def total_items(self):

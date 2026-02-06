@@ -1,5 +1,7 @@
 from django.db import models
 from django.conf import settings
+from django.core.validators import MinValueValidator
+from decimal import Decimal
 from apps.products.models import Product
 import uuid
 
@@ -29,10 +31,25 @@ class Order(models.Model):
     
     # Order details
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='pending')
-    subtotal = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True, help_text="Subtotal before shipping")
-    shipping_fee = models.DecimalField(max_digits=10, decimal_places=2, default=0.00, help_text="Shipping/delivery charges")
-    delivery_type = models.CharField(max_length=20, choices=[('standard', 'Standard Delivery'), ('express', 'Express Delivery')], default='standard')
-    total_amount = models.DecimalField(max_digits=10, decimal_places=2)
+    subtotal = models.DecimalField(
+        max_digits=10, decimal_places=2, null=True, blank=True,
+        validators=[MinValueValidator(Decimal('0.00'))],
+        help_text="Subtotal before shipping"
+    )
+    shipping_fee = models.DecimalField(
+        max_digits=10, decimal_places=2, default=Decimal('0.00'),
+        validators=[MinValueValidator(Decimal('0.00'))],
+        help_text="Shipping/delivery charges"
+    )
+    delivery_type = models.CharField(
+        max_length=20,
+        choices=[('standard', 'Standard Delivery'), ('express', 'Express Delivery')],
+        default='standard'
+    )
+    total_amount = models.DecimalField(
+        max_digits=10, decimal_places=2,
+        validators=[MinValueValidator(Decimal('0.01'))],
+    )
     notes = models.TextField(blank=True)
     
     @property
@@ -48,7 +65,7 @@ class Order(models.Model):
     
     def save(self, *args, **kwargs):
         if not self.order_number:
-            self.order_number = f"ORD-{uuid.uuid4().hex[:10].upper()}"
+            self.order_number = f"ORD-{uuid.uuid4().hex[:16].upper()}"
         super().save(*args, **kwargs)
     
     def __str__(self):
@@ -64,7 +81,10 @@ class OrderItem(models.Model):
     order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name='items')
     product = models.ForeignKey(Product, on_delete=models.PROTECT)
     quantity = models.PositiveIntegerField()
-    price = models.DecimalField(max_digits=10, decimal_places=2)
+    price = models.DecimalField(
+        max_digits=10, decimal_places=2,
+        validators=[MinValueValidator(Decimal('0.01'))],
+    )
     
     def __str__(self):
         return f"{self.order.order_number} - {self.product.name}"

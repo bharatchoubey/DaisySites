@@ -70,11 +70,13 @@
                             </div>
                             {% if upcoming_appointment.status in 'pending,confirmed' %}
                             <div class="col s12 m6 right-align">
-                                <a href="{% url 'consultations:cancel_consultation' upcoming_appointment.booking_id %}" 
-                                   class="btn waves-effect waves-light red"
-                                   onclick="return confirm('Are you sure you want to cancel this appointment?');">
-                                    <i class="material-icons left">cancel</i> Cancel Appointment
-                                </a>
+                                <form method="post" action="{% url 'consultations:cancel_consultation' upcoming_appointment.booking_id %}" style="display: inline;">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn waves-effect waves-light red"
+                                       onclick="return confirm('Are you sure you want to cancel this appointment?');">
+                                        <i class="material-icons left">cancel</i> Cancel Appointment
+                                    </button>
+                                </form>
                             </div>
                             {% endif %}
                         </div>

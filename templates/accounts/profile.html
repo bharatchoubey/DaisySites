@@ -113,7 +113,9 @@
                 </a>
                 
                 <!-- Logout Card -->
-                <a href="{% url 'accounts:logout' %}" class="quick-link-card">
+                <form method="post" action="{% url 'accounts:logout' %}" style="margin: 0;">
+                    {% csrf_token %}
+                    <a href="#" onclick="this.closest('form').submit(); return false;" class="quick-link-card">
                     <div class="card-panel hoverable quick-link-item" style="margin-bottom: 15px; border-left: 4px solid #e53935;">
                         <div class="valign-wrapper">
                             <div class="quick-link-icon red lighten-5" style="width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
@@ -127,6 +129,7 @@
                         </div>
                     </div>
                 </a>
+                </form>
             </div>
         </div>
     </div>

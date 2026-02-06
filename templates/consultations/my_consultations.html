@@ -47,11 +47,13 @@
                                     </td>
                                     <td>
                                         {% if consultation.status in 'pending,confirmed' %}
-                                            <a href="{% url 'consultations:cancel_consultation' consultation.booking_id %}" 
-                                               class="btn-small waves-effect waves-light red"
-                                               onclick="return confirm('Are you sure you want to cancel this consultation?');">
-                                                <i class="material-icons">cancel</i>
-                                            </a>
+                                            <form method="post" action="{% url 'consultations:cancel_consultation' consultation.booking_id %}" style="display: inline;">
+                                                {% csrf_token %}
+                                                <button type="submit" class="btn-small waves-effect waves-light red"
+                                                   onclick="return confirm('Are you sure you want to cancel this consultation?');">
+                                                    <i class="material-icons">cancel</i>
+                                                </button>
+                                            </form>
                                         {% else %}
                                             <span class="grey-text">-</span>
                                         {% endif %}

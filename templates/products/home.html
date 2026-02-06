@@ -20,7 +20,7 @@
                 {% endif %}
                 <h2 class="slide-title">{{ slide.title }}</h2>
                 {% if slide.subtitle %}
-                <p class="slide-subtitle">{{ slide.subtitle|safe }}</p>
+                <p class="slide-subtitle">{{ slide.subtitle }}</p>
                 {% endif %}
                 <a href="{{ slide.button_url }}" class="slide-btn waves-effect waves-light {% if slide.badge_color == 'teal' %}white teal-text{% elif slide.badge_color == 'amber' %}amber darken-2{% elif slide.badge_color == 'blue' %}teal{% elif slide.badge_color == 'purple' %}deep-purple{% elif slide.badge_color == 'green' %}green darken-1{% else %}white teal-text{% endif %}">
                     <span>{{ slide.button_text }}</span>

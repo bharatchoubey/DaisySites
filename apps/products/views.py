@@ -1,6 +1,7 @@
 import json
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
+from django.views.decorators.http import require_POST
 from django.contrib import messages
 from django.db.models import Q
 from .models import Product, Category, Review, Testimonial
@@ -101,31 +102,46 @@ def category_products(request, slug):
 
 
 @login_required
+@require_POST
 def add_review(request, slug):
-    """Add a review to a product"""
+    """Add a review to a product - POST only"""
     product = get_object_or_404(Product, slug=slug, is_active=True)
     
-    if request.method == 'POST':
-        rating = request.POST.get('rating')
-        comment = request.POST.get('comment')
-        
-        if rating and comment:
-            # Check if user already reviewed this product
-            existing_review = Review.objects.filter(product=product, user=request.user).first()
-            if existing_review:
-                existing_review.rating = rating
-                existing_review.comment = comment
-                existing_review.save()
-                messages.success(request, 'Your review has been updated!')
-            else:
-                Review.objects.create(
-                    product=product,
-                    user=request.user,
-                    rating=rating,
-                    comment=comment
-                )
-                messages.success(request, 'Thank you for your review!')
-        else:
-            messages.error(request, 'Please provide both rating and comment.')
+    rating = request.POST.get('rating')
+    comment = (request.POST.get('comment') or '').strip()
+    
+    # Validate rating is an integer between 1-5
+    try:
+        rating = int(rating)
+        if rating < 1 or rating > 5:
+            raise ValueError
+    except (ValueError, TypeError):
+        messages.error(request, 'Rating must be between 1 and 5.')
+        return redirect('products:product_detail', slug=slug)
+    
+    # Validate comment
+    if not comment:
+        messages.error(request, 'Please provide a comment with your review.')
+        return redirect('products:product_detail', slug=slug)
+    
+    if len(comment) > 2000:
+        messages.error(request, 'Comment is too long. Please keep it under 2000 characters.')
+        return redirect('products:product_detail', slug=slug)
+    
+    # Check if user already reviewed this product
+    existing_review = Review.objects.filter(product=product, user=request.user).first()
+    if existing_review:
+        existing_review.rating = rating
+        existing_review.comment = comment
+        existing_review.save()
+        messages.success(request, 'Your review has been updated!')
+    else:
+        Review.objects.create(
+            product=product,
+            user=request.user,
+            rating=rating,
+            comment=comment
+        )
+        messages.success(request, 'Thank you for your review!')
     
     return redirect('products:product_detail', slug=slug)
