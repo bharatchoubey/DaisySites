@@ -119,6 +119,17 @@
                             <span>Total</span>
                             <span class="teal-text">{% if order.items.first.product %}{{ order.items.first.product.currency }}{% else %}₹{% endif %}{{ order.total_amount }}</span>
                         </p>
+                        
+                        {% if order.status == 'pending' %}
+                        <div class="divider" style="margin: 20px 0;"></div>
+                        <form method="post" action="{% url 'orders:cancel_order' order.order_number %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn waves-effect waves-light red" style="width: 100%;"
+                                onclick="return confirm('Are you sure you want to cancel this order? This action cannot be undone.');">
+                                <i class="material-icons left">cancel</i> Cancel Order
+                            </button>
+                        </form>
+                        {% endif %}
                     </div>
                 </div>
             </div>

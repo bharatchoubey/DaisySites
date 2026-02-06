@@ -45,10 +45,13 @@ def process_payment(request, order_number):
         # Atomic transaction: payment creation + order status update
         try:
             with transaction.atomic():
-                # Double-check no payment was created (race-safe inside transaction)
-                if Payment.objects.filter(order=order).exists():
+                # Double-check no active payment exists (exclude failed — allow retry)
+                if Payment.objects.filter(order=order).exclude(status='failed').exists():
                     messages.error(request, 'Payment already exists for this order.')
                     return redirect('orders:order_detail', order_number=order.order_number)
+                
+                # Delete any previous failed payment to allow fresh retry
+                Payment.objects.filter(order=order, status='failed').delete()
                 
                 # Create payment record
                 payment = Payment.objects.create(

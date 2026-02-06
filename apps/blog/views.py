@@ -1,5 +1,6 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
+from django.views.decorators.http import require_POST
 from django.contrib import messages
 from django.core.paginator import Paginator
 from .models import BlogPost, BlogCategory, BlogComment
@@ -45,21 +46,24 @@ def blog_detail(request, slug):
 
 
 @login_required
+@require_POST
 def add_comment(request, slug):
-    """Add a comment to a blog post"""
+    """Add a comment to a blog post - POST only"""
     post = get_object_or_404(BlogPost, slug=slug, status='published')
     
-    if request.method == 'POST':
-        content = request.POST.get('content')
-        if content:
-            BlogComment.objects.create(
-                post=post,
-                user=request.user,
-                content=content
-            )
-            messages.success(request, 'Your comment has been added!')
-        else:
-            messages.error(request, 'Please enter a comment.')
+    content = (request.POST.get('content') or '').strip()
+    
+    if not content:
+        messages.error(request, 'Please enter a comment.')
+    elif len(content) > 5000:
+        messages.error(request, 'Comment is too long. Please keep it under 5000 characters.')
+    else:
+        BlogComment.objects.create(
+            post=post,
+            user=request.user,
+            content=content
+        )
+        messages.success(request, 'Your comment has been added!')
     
     return redirect('blog:blog_detail', slug=slug)
 

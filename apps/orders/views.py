@@ -1,7 +1,7 @@
 import logging
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
-from django.views.decorators.http import require_http_methods
+from django.views.decorators.http import require_http_methods, require_POST
 from django.contrib import messages
 from django.db import transaction, IntegrityError
 from django.db.models import F
@@ -12,6 +12,9 @@ from apps.cart.models import Cart, SiteSettings
 from apps.products.models import Product
 
 logger = logging.getLogger(__name__)
+
+# Order statuses that allow cancellation
+CANCELLABLE_STATUSES = {'pending'}
 
 
 @login_required
@@ -154,3 +157,38 @@ def create_order(request):
         'cart': cart,
         'site_settings': site_settings
     })
+
+
+@login_required
+@require_POST
+def cancel_order(request, order_number):
+    """Cancel a pending order and restore stock. POST only."""
+    order = get_object_or_404(Order, order_number=order_number, user=request.user)
+    
+    if order.status not in CANCELLABLE_STATUSES:
+        messages.error(request, f'This order cannot be cancelled. Current status: {order.get_status_display()}.')
+        return redirect('orders:order_detail', order_number=order.order_number)
+    
+    try:
+        with transaction.atomic():
+            # Restore stock for each order item
+            for item in order.items.select_related('product').all():
+                Product.objects.filter(pk=item.product.pk).update(
+                    stock=F('stock') + item.quantity
+                )
+            
+            # Mark order as cancelled
+            order.status = 'cancelled'
+            order.save(update_fields=['status'])
+            
+            # Also cancel any pending payment
+            if hasattr(order, 'payment') and order.payment and order.payment.status == 'pending':
+                order.payment.status = 'failed'
+                order.payment.save(update_fields=['status'])
+        
+        messages.success(request, f'Order {order.order_number} has been cancelled. Stock has been restored.')
+    except Exception as e:
+        logger.exception('Order cancellation failed for %s: %s', order.order_number, str(e))
+        messages.error(request, 'An error occurred while cancelling the order. Please try again.')
+    
+    return redirect('orders:order_detail', order_number=order.order_number)

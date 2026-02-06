@@ -1,3 +1,4 @@
+import logging
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
@@ -5,6 +6,8 @@ from django.contrib import messages
 from django.http import JsonResponse
 from .models import Cart, CartItem
 from apps.products.models import Product
+
+logger = logging.getLogger(__name__)
 
 # Max quantity per item in cart
 MAX_QTY = 10
@@ -99,7 +102,8 @@ def add_to_cart(request, product_id):
             messages.success(request, f'{product.name} added to cart')
             return redirect('cart:cart_detail')
     
-    except Exception:
+    except Exception as e:
+        logger.exception('Error adding product %s to cart for user %s: %s', product_id, request.user, str(e))
         if is_ajax:
             return JsonResponse({
                 'success': False,
