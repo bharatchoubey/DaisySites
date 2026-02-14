@@ -1,106 +1,103 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Blog - DaisySites{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/blog.css' %}">
+{% endblock %}
 
 {% block content %}
 <div class="container">
     <div class="section">
-        <div class="row">
-            <div class="col s12">
-                <h4 class="teal-text text-darken-2">
-                    <i class="material-icons">article</i> Blog
-                </h4>
-                <div class="divider" style="margin-bottom: 20px;"></div>
-            </div>
+        <!-- Header -->
+        <div class="blog-page-header">
+            <h4 class="blog-page-title"><i class="material-icons">article</i> Blog</h4>
+            <p class="blog-page-subtitle">Insights, tips, and stories from our team</p>
         </div>
-        
-        <!-- Categories Filter -->
+
+        <!-- Search Bar -->
+        <div class="blog-search">
+            <form method="get" action="{% url 'blog:blog_list' %}" class="blog-search-form">
+                <i class="material-icons blog-search-icon">search</i>
+                <input type="text" name="q" value="{{ search_query }}" placeholder="Search articles..." class="blog-search-input" />
+                {% if search_query %}
+                    <a href="{% url 'blog:blog_list' %}" class="blog-search-clear"><i class="material-icons">close</i></a>
+                {% endif %}
+            </form>
+        </div>
+
+        {% if search_query %}
+            <p class="blog-search-result">Showing results for "<strong>{{ search_query }}</strong>"</p>
+        {% endif %}
+
+        <!-- Category Filters -->
         {% if categories %}
-        <div class="row">
-            <div class="col s12">
-                <a href="{% url 'blog:blog_list' %}" class="btn-small waves-effect {% if not request.GET.category %}teal{% else %}teal lighten-4 teal-text{% endif %}" style="margin: 5px;">
-                    All
-                </a>
-                {% for category in categories %}
-                    <a href="?category={{ category.slug }}" class="btn-small waves-effect {% if request.GET.category == category.slug %}teal{% else %}teal lighten-4 teal-text{% endif %}" style="margin: 5px;">
-                        {{ category.name }}
-                    </a>
-                {% endfor %}
-            </div>
+        <div class="blog-categories">
+            <a href="{% url 'blog:blog_list' %}" class="blog-cat-chip {% if not request.GET.category %}active{% endif %}">All</a>
+            {% for category in categories %}
+                <a href="?category={{ category.slug }}" class="blog-cat-chip {% if request.GET.category == category.slug %}active{% endif %}">{{ category.name }}</a>
+            {% endfor %}
         </div>
         {% endif %}
-        
-        <div class="row" style="margin-top: 20px;">
+
+        <!-- Posts Grid -->
+        <div class="row blog-grid">
             {% for post in posts %}
                 <div class="col s12 m6 l4">
-                    <div class="card hoverable">
-                        {% if post.featured_image %}
-                            <div class="card-image">
-                                <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" style="height: 200px; object-fit: cover;">
+                    <a href="{% url 'blog:blog_detail' post.slug %}" class="blog-card-link">
+                        <div class="blog-card">
+                            <div class="blog-card-img">
+                                {% if post.featured_image %}
+                                    <img src="{{ post.featured_image.url }}" alt="{{ post.title }}">
+                                {% else %}
+                                    <div class="blog-card-img-placeholder"><i class="material-icons">article</i></div>
+                                {% endif %}
+                                {% if post.category %}
+                                    <span class="blog-card-category">{{ post.category.name }}</span>
+                                {% endif %}
                             </div>
-                        {% else %}
-                            <div class="card-image grey lighten-3" style="height: 200px; display: flex; align-items: center; justify-content: center;">
-                                <i class="material-icons large grey-text">article</i>
+                            <div class="blog-card-body">
+                                <h3 class="blog-card-title">{{ post.title }}</h3>
+                                <p class="blog-card-excerpt">{{ post.excerpt|truncatewords:18 }}</p>
+                                <div class="blog-card-meta">
+                                    <span><i class="material-icons">person</i> {{ post.author.get_full_name|default:post.author.username }}</span>
+                                    <span><i class="material-icons">schedule</i> {{ post.reading_time }} min read</span>
+                                </div>
+                                <div class="blog-card-date">{{ post.published_at|date:"M d, Y" }}</div>
                             </div>
-                        {% endif %}
-                        <div class="card-content">
-                            {% if post.category %}
-                                <span class="chip teal white-text" style="margin-bottom: 10px;">{{ post.category.name }}</span>
-                            {% endif %}
-                            <span class="card-title truncate" style="font-size: 1.2rem;">{{ post.title }}</span>
-                            <p class="grey-text" style="font-size: 0.9rem;">
-                                <i class="material-icons tiny">person</i> {{ post.author.get_full_name|default:post.author.username }} | 
-                                <i class="material-icons tiny">calendar_today</i> {{ post.published_at|date:"M d, Y" }}
-                            </p>
-                            <p style="margin-top: 10px;">{{ post.excerpt|truncatewords:15 }}</p>
                         </div>
-                        <div class="card-action">
-                            <a href="{% url 'blog:blog_detail' post.slug %}" class="teal-text">Read More</a>
-                        </div>
-                    </div>
+                    </a>
                 </div>
             {% empty %}
                 <div class="col s12">
-                    <div class="card-panel center-align">
-                        <i class="material-icons large grey-text">article</i>
-                        <p class="grey-text">No blog posts yet.</p>
+                    <div class="blog-empty">
+                        <i class="material-icons">article</i>
+                        <p>{% if search_query %}No articles match your search.{% else %}No blog posts yet.{% endif %}</p>
                     </div>
                 </div>
             {% endfor %}
         </div>
-        
+
         <!-- Pagination -->
         {% if posts.has_other_pages %}
-        <div class="row">
-            <div class="col s12 center-align">
-                <ul class="pagination">
-                    {% if posts.has_previous %}
-                        <li class="waves-effect">
-                            <a href="?page={{ posts.previous_page_number }}">
-                                <i class="material-icons">chevron_left</i>
-                            </a>
-                        </li>
-                    {% else %}
-                        <li class="disabled"><a href="#!"><i class="material-icons">chevron_left</i></a></li>
-                    {% endif %}
-                    
-                    {% for num in posts.paginator.page_range %}
-                        <li class="{% if posts.number == num %}active teal{% else %}waves-effect{% endif %}">
-                            <a href="?page={{ num }}">{{ num }}</a>
-                        </li>
-                    {% endfor %}
-                    
-                    {% if posts.has_next %}
-                        <li class="waves-effect">
-                            <a href="?page={{ posts.next_page_number }}">
-                                <i class="material-icons">chevron_right</i>
-                            </a>
-                        </li>
-                    {% else %}
-                        <li class="disabled"><a href="#!"><i class="material-icons">chevron_right</i></a></li>
-                    {% endif %}
-                </ul>
-            </div>
+        <div class="blog-pagination">
+            {% if posts.has_previous %}
+                <a href="?{% if search_query %}q={{ search_query }}&{% endif %}{% if request.GET.category %}category={{ request.GET.category }}&{% endif %}page={{ posts.previous_page_number }}" class="blog-page-btn">
+                    <i class="material-icons">chevron_left</i>
+                </a>
+            {% endif %}
+
+            {% for num in posts.paginator.page_range %}
+                <a href="?{% if search_query %}q={{ search_query }}&{% endif %}{% if request.GET.category %}category={{ request.GET.category }}&{% endif %}page={{ num }}"
+                   class="blog-page-btn {% if posts.number == num %}active{% endif %}">{{ num }}</a>
+            {% endfor %}
+
+            {% if posts.has_next %}
+                <a href="?{% if search_query %}q={{ search_query }}&{% endif %}{% if request.GET.category %}category={{ request.GET.category }}&{% endif %}page={{ posts.next_page_number }}" class="blog-page-btn">
+                    <i class="material-icons">chevron_right</i>
+                </a>
+            {% endif %}
         </div>
         {% endif %}
     </div>

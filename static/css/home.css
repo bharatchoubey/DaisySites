@@ -267,10 +267,10 @@
     border-top: 1px solid #f1f5f9 !important;
 }
 
-/* Buttons used in cards & services */
+/* Buttons used in cards & services — matches .btn.teal theme */
 .view-btn,
 .add-cart-btn {
-    background: #2563eb !important;
+    background: #1a1a2e !important;
     border-radius: 6px;
     font-weight: 600;
     font-size: 0.8rem;
@@ -282,7 +282,7 @@
 
 .view-btn:hover,
 .add-cart-btn:hover {
-    background: #1d4ed8 !important;
+    background: #2563eb !important;
 }
 
 /* Sale badge */

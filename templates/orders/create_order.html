@@ -3,66 +3,53 @@
 
 {% block title %}Checkout - DaisySites{% endblock %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/orders.css' %}">
+{% endblock %}
+
 {% block content %}
 <div class="container">
     <div class="section">
         <!-- Header -->
-        <div class="row">
-            <div class="col s12">
-                <h4 class="teal-text text-darken-2">
-                    <i class="material-icons">payment</i> Secure Checkout
-                </h4>
-                <p class="grey-text">Complete your order in just a few steps</p>
-            </div>
+        <div class="checkout-header">
+            <h4 class="checkout-title"><i class="material-icons">lock</i> Secure Checkout</h4>
+            <p class="checkout-subtitle">Complete your order in just a few steps</p>
         </div>
-        
+
         <!-- Progress Steps -->
-        <div class="row">
-            <div class="col s12">
-                <div class="checkout-steps">
-                    <div class="step completed">
-                        <div class="step-icon">
-                            <i class="material-icons">shopping_cart</i>
-                        </div>
-                        <span>Cart</span>
-                    </div>
-                    <div class="step-line completed"></div>
-                    <div class="step active">
-                        <div class="step-icon">
-                            <i class="material-icons">local_shipping</i>
-                        </div>
-                        <span>Shipping</span>
-                    </div>
-                    <div class="step-line"></div>
-                    <div class="step">
-                        <div class="step-icon">
-                            <i class="material-icons">check_circle</i>
-                        </div>
-                        <span>Complete</span>
-                    </div>
-                </div>
+        <div class="checkout-steps">
+            <div class="step completed">
+                <div class="step-icon"><i class="material-icons">shopping_cart</i></div>
+                <span>Cart</span>
+            </div>
+            <div class="step-line completed"></div>
+            <div class="step active">
+                <div class="step-icon"><i class="material-icons">local_shipping</i></div>
+                <span>Shipping</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step">
+                <div class="step-icon"><i class="material-icons">check_circle</i></div>
+                <span>Complete</span>
             </div>
         </div>
-        
+
         <form method="post">
             {% csrf_token %}
             <div class="row">
                 <!-- Shipping Form -->
                 <div class="col s12 l8">
                     <!-- Shipping Information Card -->
-                    <div class="card checkout-card">
-                        <div class="card-content">
-                            <div class="section-header">
-                                <div class="section-icon teal">
-                                    <i class="material-icons white-text">local_shipping</i>
-                                </div>
-                                <div class="section-title">
-                                    <h5>Shipping Information</h5>
-                                    <p class="grey-text">Where should we deliver your order?</p>
-                                </div>
+                    <div class="checkout-card">
+                        <div class="checkout-card-header">
+                            <div class="checkout-card-icon"><i class="material-icons">local_shipping</i></div>
+                            <div>
+                                <h5 class="checkout-card-title">Shipping Information</h5>
+                                <p class="checkout-card-desc">Where should we deliver your order?</p>
                             </div>
-                            
-                            <div class="row" style="margin-top: 25px;">
+                        </div>
+                        <div class="checkout-card-body">
+                            <div class="row">
                                 <div class="input-field col s12 m6">
                                     <i class="material-icons prefix">person</i>
                                     <input type="text" name="full_name" id="full_name" value="{{ user.get_full_name }}" required>
@@ -74,7 +61,6 @@
                                     <label for="email" class="{% if user.email %}active{% endif %}">Email Address *</label>
                                 </div>
                             </div>
-                            
                             <div class="row">
                                 <div class="input-field col s12 m6">
                                     <i class="material-icons prefix">phone</i>
@@ -87,7 +73,6 @@
                                     <label for="city" class="{% if user.city %}active{% endif %}">City *</label>
                                 </div>
                             </div>
-                            
                             <div class="row">
                                 <div class="input-field col s12">
                                     <i class="material-icons prefix">home</i>
@@ -95,7 +80,6 @@
                                     <label for="address" class="{% if user.address %}active{% endif %}">Street Address *</label>
                                 </div>
                             </div>
-                            
                             <div class="row">
                                 <div class="input-field col s12 m4">
                                     <i class="material-icons prefix">map</i>
@@ -116,137 +100,127 @@
                             </div>
                         </div>
                     </div>
-                    
+
                     <!-- Delivery Options Card -->
-                    <div class="card checkout-card">
-                        <div class="card-content">
-                            <div class="section-header">
-                                <div class="section-icon teal">
-                                    <i class="material-icons white-text">schedule</i>
-                                </div>
-                                <div class="section-title">
-                                    <h5>Delivery Options</h5>
-                                    <p class="grey-text">Choose your preferred delivery method</p>
-                                </div>
+                    <div class="checkout-card">
+                        <div class="checkout-card-header">
+                            <div class="checkout-card-icon"><i class="material-icons">schedule</i></div>
+                            <div>
+                                <h5 class="checkout-card-title">Delivery Options</h5>
+                                <p class="checkout-card-desc">Choose your preferred delivery method</p>
                             </div>
-                            
-                            <div class="delivery-options" style="margin-top: 20px;">
-                                <p>
-                                    <label>
-                                        <input name="delivery" type="radio" value="standard" checked />
-                                        <span>Standard Delivery (5-7 days) — 
-                                            {% if cart.shipping_fee == 0 %}
-                                                <span class="green-text text-darken-1">FREE</span>
-                                            {% else %}
-                                                <span class="teal-text">{% if cart.items.first %}{{ cart.items.first.product.currency }}{% else %}₹{% endif %}{{ cart.shipping_fee }}</span>
-                                            {% endif %}
-                                        </span>
-                                    </label>
-                                </p>
-                                <p>
-                                    <label>
-                                        <input name="delivery" type="radio" value="express" />
-                                        <span>Express Delivery (2-3 days) — 
-                                            {% if site_settings.express_delivery_fee == 0 %}
-                                                <span class="green-text text-darken-1">FREE</span>
-                                            {% else %}
-                                                <span class="teal-text">{% if cart.items.first %}{{ cart.items.first.product.currency }}{% else %}₹{% endif %}{{ site_settings.express_delivery_fee }}</span>
-                                            {% endif %}
-                                        </span>
-                                    </label>
-                                </p>
+                        </div>
+                        <div class="checkout-card-body">
+                            <div class="delivery-options">
+                                <label class="delivery-option">
+                                    <input name="delivery" type="radio" value="standard" checked />
+                                    <span class="delivery-label">
+                                        <span class="delivery-name">Standard Delivery</span>
+                                        <span class="delivery-time">5-7 business days</span>
+                                    </span>
+                                    <span class="delivery-price">
+                                        {% if cart.shipping_fee == 0 %}
+                                            <span class="free-tag">FREE</span>
+                                        {% else %}
+                                            ₹{{ cart.shipping_fee }}
+                                        {% endif %}
+                                    </span>
+                                </label>
+                                <label class="delivery-option">
+                                    <input name="delivery" type="radio" value="express" />
+                                    <span class="delivery-label">
+                                        <span class="delivery-name">Express Delivery</span>
+                                        <span class="delivery-time">2-3 business days</span>
+                                    </span>
+                                    <span class="delivery-price">
+                                        {% if site_settings.express_delivery_fee == 0 %}
+                                            <span class="free-tag">FREE</span>
+                                        {% else %}
+                                            ₹{{ site_settings.express_delivery_fee }}
+                                        {% endif %}
+                                    </span>
+                                </label>
                             </div>
                         </div>
                     </div>
                 </div>
-                
+
                 <!-- Order Summary -->
                 <div class="col s12 l4">
-                    <div class="card order-summary-card">
-                        <div class="card-content teal darken-1 white-text">
-                            <span class="card-title" style="margin-bottom: 0; display: flex; align-items: center; gap: 10px;">
-                                <i class="material-icons">receipt_long</i> Order Summary
-                            </span>
+                    <div class="summary-card">
+                        <div class="summary-card-header">
+                            <i class="material-icons">receipt_long</i> Order Summary
                         </div>
-                        <div class="card-content">
+                        <div class="summary-card-body">
                             {% if cart %}
-                                <!-- Cart Items -->
                                 <div class="order-items">
                                     {% for item in cart.items.all %}
                                     <div class="order-item">
-                                        <div class="item-image">
+                                        <div class="order-item-img">
                                             {% if item.product.images.first %}
                                                 <img src="{{ item.product.images.first.image.url }}" alt="{{ item.product.name }}">
                                             {% else %}
-                                                <div class="placeholder">
-                                                    <i class="material-icons">image</i>
-                                                </div>
+                                                <div class="order-item-img-placeholder"><i class="material-icons">image</i></div>
                                             {% endif %}
                                         </div>
-                                        <div class="item-details">
-                                            <p class="item-name">{{ item.product.name }}</p>
-                                            <p class="item-qty grey-text">Qty: {{ item.quantity }}</p>
+                                        <div class="order-item-info">
+                                            <p class="order-item-name">{{ item.product.name }}</p>
+                                            <p class="order-item-qty">Qty: {{ item.quantity }}</p>
                                         </div>
-                                        <div class="item-price">
-                                            {{ item.product.currency }}{{ item.subtotal }}
-                                        </div>
+                                        <div class="order-item-price">₹{{ item.subtotal }}</div>
                                     </div>
                                     {% endfor %}
                                 </div>
-                                
-                                <div class="divider" style="margin: 20px 0;"></div>
-                                
-                                <!-- Summary -->
-                                <div class="summary-details">
+
+                                <div class="summary-divider"></div>
+
+                                <div class="summary-rows">
                                     <div class="summary-row">
                                         <span>Subtotal</span>
-                                        <span id="subtotal-display">{% if cart.items.first %}{{ cart.items.first.product.currency }}{% else %}₹{% endif %}{{ cart.total_price }}</span>
+                                        <span id="subtotal-display">₹{{ cart.total_price }}</span>
                                     </div>
                                     <div class="summary-row">
                                         <span>Shipping</span>
                                         <span id="shipping-display">
                                             {% if cart.shipping_fee == 0 %}
-                                                <span class="green-text">FREE</span>
+                                                <span class="free-tag">FREE</span>
                                             {% else %}
-                                                {% if cart.items.first %}{{ cart.items.first.product.currency }}{% else %}₹{% endif %}{{ cart.shipping_fee }}
+                                                ₹{{ cart.shipping_fee }}
                                             {% endif %}
                                         </span>
                                     </div>
                                 </div>
-                                
-                                <div class="divider" style="margin: 20px 0;"></div>
-                                
-                                <div class="total-row">
+
+                                <div class="summary-divider"></div>
+
+                                <div class="summary-total">
                                     <span>Total</span>
-                                    <span class="teal-text text-darken-2" id="total-display">{% if cart.items.first %}{{ cart.items.first.product.currency }}{% else %}₹{% endif %}{{ cart.grand_total }}</span>
+                                    <span id="total-display">₹{{ cart.grand_total }}</span>
                                 </div>
-                                
-                                <button type="submit" class="btn-large waves-effect waves-light teal darken-1 place-order-btn">
+
+                                <button type="submit" class="place-order-btn waves-effect waves-light">
                                     <i class="material-icons left">lock</i> Place Order
                                 </button>
-                                
-                                <!-- Trust Badges -->
-                                <div class="trust-section">
-                                    <div class="trust-item">
+
+                                <div class="trust-badges">
+                                    <div class="trust-badge">
                                         <i class="material-icons">verified_user</i>
                                         <span>Secure Payment</span>
                                     </div>
-                                    <div class="trust-item">
+                                    <div class="trust-badge">
                                         <i class="material-icons">replay</i>
                                         <span>Easy Returns</span>
                                     </div>
-                                    <div class="trust-item">
+                                    <div class="trust-badge">
                                         <i class="material-icons">support_agent</i>
                                         <span>24/7 Support</span>
                                     </div>
                                 </div>
                             {% else %}
-                                <div class="center-align" style="padding: 40px 0;">
-                                    <i class="material-icons large grey-text">remove_shopping_cart</i>
-                                    <p class="grey-text">Your cart is empty</p>
-                                    <a href="{% url 'products:product_list' %}" class="btn waves-effect waves-light teal">
-                                        Shop Now
-                                    </a>
+                                <div class="empty-cart">
+                                    <i class="material-icons">remove_shopping_cart</i>
+                                    <p>Your cart is empty</p>
+                                    <a href="{% url 'products:product_list' %}" class="shop-now-btn">Shop Now</a>
                                 </div>
                             {% endif %}
                         </div>
@@ -258,43 +232,30 @@
 </div>
 {% endblock %}
 
-{% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/create_order.css' %}">
-{% endblock %}
-
 {% block extra_js %}
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     var deliveryRadios = document.querySelectorAll('input[name="delivery"]');
     var shippingDisplay = document.getElementById('shipping-display');
     var totalDisplay = document.getElementById('total-display');
-    
-    // Store values from server
+
     var subtotal = {{ cart.total_price }};
-    // Standard shipping: Already calculated with threshold logic (free if >= threshold)
     var standardShipping = {{ cart.shipping_fee }};
-    // Express shipping: Flat fee from database (NO threshold check - always charged)
     var expressShipping = {{ site_settings.express_delivery_fee }};
-    var currency = '{% if cart.items.first %}{{ cart.items.first.product.currency }}{% else %}₹{% endif %}';
-    
+    var currency = '₹';
+
     function updateShippingDisplay(deliveryType) {
-        // Express delivery: Always charge flat expressShipping (no threshold)
-        // Standard delivery: Use standardShipping (already includes threshold logic)
         var shippingFee = deliveryType === 'express' ? expressShipping : standardShipping;
         var grandTotal = subtotal + shippingFee;
-        
-        // Update shipping display
+
         if (shippingFee == 0) {
-            shippingDisplay.innerHTML = '<span class="green-text">FREE</span>';
+            shippingDisplay.innerHTML = '<span class="free-tag">FREE</span>';
         } else {
-            shippingDisplay.innerHTML = '<span class="teal-text">' + currency + shippingFee.toFixed(2) + '</span>';
+            shippingDisplay.textContent = currency + shippingFee.toFixed(2);
         }
-        
-        // Update total display
         totalDisplay.textContent = currency + grandTotal.toFixed(2);
     }
-    
-    // Add event listeners
+
     deliveryRadios.forEach(function(radio) {
         radio.addEventListener('change', function() {
             updateShippingDisplay(this.value);

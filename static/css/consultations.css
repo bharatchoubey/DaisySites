@@ -1,0 +1,451 @@
+/* ========================================
+   CONSULTATIONS — DaisySites
+   Palette:  #1a1a2e  #2563eb  #0f172a  #f8fafc
+   ======================================== */
+
+/* ========================================
+   PAGE HEADER (reusable)
+   ======================================== */
+.page-header {
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.page-title {
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.page-title i {
+    font-size: 1.7rem;
+    color: #2563eb;
+}
+
+.page-subtitle {
+    font-size: 0.92rem;
+    color: #94a3b8;
+    margin: 0;
+}
+
+/* ========================================
+   CONSULT CARD
+   ======================================== */
+.consult-card {
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+.consult-card-header {
+    background: #1a1a2e;
+    color: #f8fafc;
+    padding: 20px 28px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.consult-card-header i {
+    font-size: 1.3rem;
+}
+
+.consult-card-body {
+    padding: 28px;
+}
+
+/* ========================================
+   FORM STYLES
+   ======================================== */
+.consult-form .input-field {
+    margin-bottom: 8px;
+}
+
+.consult-form .input-field .prefix {
+    color: #94a3b8;
+    font-size: 1.4rem;
+    top: 0.7rem;
+}
+
+.consult-form .input-field .prefix.active {
+    color: #2563eb;
+}
+
+.consult-form .input-field input,
+.consult-form .input-field textarea {
+    font-size: 0.95rem;
+    color: #334155 !important;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.consult-form .input-field input:focus,
+.consult-form .input-field textarea:focus {
+    border-bottom: 2px solid #2563eb !important;
+    box-shadow: none !important;
+}
+
+.consult-form .input-field input:focus + label,
+.consult-form .input-field textarea:focus + label {
+    color: #2563eb !important;
+}
+
+.consult-form .input-field label {
+    color: #94a3b8;
+    font-size: 0.92rem;
+}
+
+.req {
+    color: #dc2626;
+}
+
+.form-note {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 0.85rem;
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.form-note i {
+    color: #94a3b8;
+}
+
+/* ========================================
+   SECTION LABELS & DETAILS
+   ======================================== */
+.section-label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.section-label i {
+    color: #2563eb;
+}
+
+.detail-list p {
+    font-size: 0.92rem;
+    color: #475569;
+    margin: 6px 0;
+}
+
+.detail-list p strong {
+    color: #1e293b;
+    font-weight: 600;
+}
+
+.notes-text {
+    font-size: 0.92rem;
+    color: #64748b;
+    line-height: 1.6;
+    background: #f8fafc;
+    padding: 14px 16px;
+    border-radius: 8px;
+    border: 1px solid #f1f5f9;
+}
+
+/* Info banner */
+.info-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 24px;
+}
+
+.info-banner i {
+    color: #2563eb;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.info-banner p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #1e40af;
+}
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+.consult-btn-primary {
+    background: #1a1a2e !important;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    letter-spacing: 0.04em;
+    box-shadow: 0 2px 10px rgba(26, 26, 46, 0.15);
+    transition: all 0.3s ease;
+}
+
+.consult-btn-primary:hover {
+    background: #2563eb !important;
+    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.3);
+}
+
+.consult-btn-outline {
+    background: transparent !important;
+    color: #1a1a2e !important;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    letter-spacing: 0.04em;
+    box-shadow: none;
+}
+
+.consult-btn-outline:hover {
+    background: #f1f5f9 !important;
+    border-color: #94a3b8;
+}
+
+.consult-btn-danger {
+    background: #dc2626 !important;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.88rem;
+}
+
+.consult-btn-danger:hover {
+    background: #b91c1c !important;
+}
+
+.consult-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* ========================================
+   STATUS CHIPS
+   ======================================== */
+.status-chip {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: capitalize;
+}
+
+.status-chip.pending {
+    background: #fff7ed;
+    color: #c2410c;
+}
+
+.status-chip.confirmed {
+    background: #f0fdf4;
+    color: #15803d;
+}
+
+.status-chip.completed {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.status-chip.cancelled {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.status-chip.default {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+/* ========================================
+   CONSULTATIONS TABLE
+   ======================================== */
+.consult-table-wrap {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.consult-table {
+    margin: 0;
+}
+
+.consult-table thead {
+    background: #f8fafc;
+}
+
+.consult-table th {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 14px 18px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.consult-table td {
+    font-size: 0.9rem;
+    color: #334155;
+    padding: 14px 18px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.consult-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.consult-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* ========================================
+   CONFIRMATION PAGE
+   ======================================== */
+.success-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #f0fdf4;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.success-icon i {
+    font-size: 36px;
+    color: #16a34a;
+}
+
+.success-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 6px;
+}
+
+.confirm-details {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-top: 24px;
+    text-align: left;
+}
+
+.confirm-details table {
+    margin: 0;
+}
+
+.confirm-details td {
+    padding: 8px 0;
+    font-size: 0.92rem;
+    color: #334155;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.confirm-details tr:last-child td {
+    border-bottom: none;
+}
+
+.detail-label {
+    color: #94a3b8 !important;
+    font-weight: 500;
+    width: 40%;
+}
+
+/* ========================================
+   EMPTY STATE
+   ======================================== */
+.empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+.empty-state i {
+    font-size: 4rem;
+    color: #cbd5e1;
+    margin-bottom: 12px;
+}
+
+.empty-state p {
+    color: #94a3b8;
+    font-size: 0.95rem;
+}
+
+/* Helpers */
+.muted-text {
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media only screen and (max-width: 600px) {
+    .consult-card-header {
+        padding: 16px 20px;
+        font-size: 0.95rem;
+    }
+
+    .consult-card-body {
+        padding: 20px;
+    }
+
+    .consult-actions {
+        flex-direction: column;
+    }
+
+    .consult-actions .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .consult-table th,
+    .consult-table td {
+        padding: 10px 12px;
+        font-size: 0.82rem;
+    }
+
+    .page-title {
+        font-size: 1.35rem;
+    }
+
+    .page-title i {
+        font-size: 1.35rem;
+    }
+
+    .confirm-details {
+        padding: 16px 18px;
+    }
+
+    .success-title {
+        font-size: 1.25rem;
+    }
+}

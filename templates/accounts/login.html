@@ -1,45 +1,51 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Login - DaisySites{% endblock %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
+{% endblock %}
+
 {% block content %}
-<div class="container">
-    <div class="section">
+<div class="auth-page">
+    <div class="container">
         <div class="row">
-            <div class="col s12 m6 offset-m3 l4 offset-l4">
-                <div class="card">
-                    <div class="card-content">
-                        <span class="card-title center-align">
-                            <i class="material-icons medium teal-text">account_circle</i>
-                            <h5>Sign In to Your Account</h5>
-                            <p class="grey-text" style="font-size: 0.9rem; margin-top: -5px;">Access your dashboard</p>
-                        </span>
-                        
-                        <form method="post">
-                            {% csrf_token %}
-                            
-                            <div class="input-field">
-                                <i class="material-icons prefix">person</i>
-                                <input type="text" name="username" id="username" required>
-                                <label for="username">Username</label>
-                            </div>
-                            
-                            <div class="input-field">
-                                <i class="material-icons prefix">lock</i>
-                                <input type="password" name="password" id="password" required>
-                                <label for="password">Password</label>
-                            </div>
-                            
-                            <button type="submit" class="btn waves-effect waves-light teal col s12">
-                                Login <i class="material-icons right">login</i>
-                            </button>
-                        </form>
+            <div class="col s12 m8 offset-m2 l5 offset-l3-half">
+                <div class="auth-card">
+                    <!-- Header -->
+                    <div class="auth-header">
+                        <div class="auth-icon">
+                            <i class="material-icons">lock_open</i>
+                        </div>
+                        <h5 class="auth-title">Welcome back</h5>
+                        <p class="auth-subtitle">Sign in to your DaisySites account</p>
                     </div>
-                    <div class="card-action center-align">
-                        <p class="grey-text">
-                            Don't have an account? 
-                            <a href="{% url 'accounts:register' %}" class="teal-text">Register</a>
-                        </p>
+
+                    <!-- Form -->
+                    <form method="post" class="auth-form">
+                        {% csrf_token %}
+
+                        <div class="input-field">
+                            <i class="material-icons prefix">person</i>
+                            <input type="text" name="username" id="username" required>
+                            <label for="username">Username</label>
+                        </div>
+
+                        <div class="input-field">
+                            <i class="material-icons prefix">lock</i>
+                            <input type="password" name="password" id="password" required>
+                            <label for="password">Password</label>
+                        </div>
+
+                        <button type="submit" class="btn-large waves-effect waves-light auth-submit-btn">
+                            Sign In <i class="material-icons right">arrow_forward</i>
+                        </button>
+                    </form>
+
+                    <!-- Footer -->
+                    <div class="auth-footer">
+                        <p>Don't have an account? <a href="{% url 'accounts:register' %}">Create one</a></p>
                     </div>
                 </div>
             </div>

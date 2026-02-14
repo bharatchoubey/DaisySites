@@ -36,6 +36,43 @@ function getCSRFToken() {
     return getCookie('csrftoken');
 }
 
+/**
+ * Update the cart badge in navbar (desktop + mobile)
+ */
+function updateCartBadge(count) {
+    // Desktop badge
+    var desktopBadge = document.getElementById('cart-badge');
+    var desktopLink = document.querySelector('.nav-cart-link');
+    // Mobile badge
+    var mobileBadge = document.querySelector('.sidenav-badge');
+    var mobileLink = document.querySelector('.sidenav .cart-badge') ?
+        document.querySelector('.sidenav .cart-badge').parentElement : null;
+
+    if (count > 0) {
+        // Desktop
+        if (desktopBadge) {
+            desktopBadge.textContent = count;
+            desktopBadge.style.animation = 'none';
+            desktopBadge.offsetHeight; // trigger reflow
+            desktopBadge.style.animation = '';
+        } else if (desktopLink) {
+            var badge = document.createElement('span');
+            badge.className = 'cart-badge';
+            badge.id = 'cart-badge';
+            badge.textContent = count;
+            desktopLink.appendChild(badge);
+        }
+        // Mobile
+        if (mobileBadge) {
+            mobileBadge.textContent = count;
+        }
+    } else {
+        // Remove badges when cart is empty
+        if (desktopBadge) desktopBadge.remove();
+        if (mobileBadge) mobileBadge.remove();
+    }
+}
+
 function initCartControls(cartItems) {
     var controls = document.querySelectorAll('.cart-control');
     
@@ -119,6 +156,7 @@ function initCartControls(cartItems) {
                         currentQty = 1;
                         if (qtyValue) qtyValue.textContent = currentQty;
                         showCounter();
+                        if (data.cart_count !== undefined) updateCartBadge(data.cart_count);
                     } else if (data.error === 'login_required') {
                         window.location.href = '/accounts/login/';
                     } else {
@@ -170,6 +208,7 @@ function initCartControls(cartItems) {
                         } else {
                             if (qtyValue) qtyValue.textContent = currentQty;
                         }
+                        if (data.cart_count !== undefined) updateCartBadge(data.cart_count);
                     }
                 })
                 .catch(function(error) {
@@ -210,6 +249,7 @@ function initCartControls(cartItems) {
                     if (data.success) {
                         currentQty++;
                         if (qtyValue) qtyValue.textContent = currentQty;
+                        if (data.cart_count !== undefined) updateCartBadge(data.cart_count);
                     }
                 })
                 .catch(function(error) {

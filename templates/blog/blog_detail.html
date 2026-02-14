@@ -1,119 +1,172 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}{{ post.title }} - DaisySites{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/blog.css' %}">
+{% endblock %}
 
 {% block content %}
 <div class="container">
     <div class="section">
         <!-- Breadcrumb -->
-        <nav class="teal lighten-5" style="border-radius: 4px; padding: 0 15px;">
-            <div class="nav-wrapper">
-                <div class="col s12">
-                    <a href="{% url 'products:home' %}" class="breadcrumb teal-text">Home</a>
-                    <a href="{% url 'blog:blog_list' %}" class="breadcrumb teal-text">Blog</a>
-                    <span class="breadcrumb teal-text text-darken-2">{{ post.title|truncatewords:5 }}</span>
-                </div>
-            </div>
-        </nav>
-        
-        <div class="row" style="margin-top: 30px;">
+        <div class="blog-breadcrumb">
+            <a href="{% url 'products:home' %}">Home</a>
+            <span class="sep">/</span>
+            <a href="{% url 'blog:blog_list' %}">Blog</a>
+            <span class="sep">/</span>
+            <span class="current">{{ post.title|truncatewords:5 }}</span>
+        </div>
+
+        <div class="row">
             <!-- Post Content -->
             <div class="col s12 l8">
-                <article>
+                <article class="blog-article">
+                    <!-- Featured Image -->
                     {% if post.featured_image %}
-                        <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="responsive-img materialboxed" style="width: 100%; border-radius: 8px; margin-bottom: 20px;">
+                    <div class="blog-featured-img">
+                        <img src="{{ post.featured_image.url }}" alt="{{ post.title }}">
+                    </div>
                     {% endif %}
-                    
-                    {% if post.category %}
-                        <span class="chip teal white-text">{{ post.category.name }}</span>
-                    {% endif %}
-                    
-                    <h3>{{ post.title }}</h3>
-                    
-                    <p class="grey-text">
-                        <i class="material-icons tiny">person</i> {{ post.author.get_full_name|default:post.author.username }} | 
-                        <i class="material-icons tiny">calendar_today</i> {{ post.published_at|date:"F d, Y" }}
-                    </p>
-                    
-                    <div class="divider"></div>
-                    
-                    <div class="post-content flow-text" style="margin-top: 20px; font-size: 1.1rem;">
+
+                    <!-- Meta Row -->
+                    <div class="blog-article-meta">
+                        {% if post.category %}
+                            <a href="{% url 'blog:category_posts' post.category.slug %}" class="blog-article-category">{{ post.category.name }}</a>
+                        {% endif %}
+                        <span class="blog-article-date"><i class="material-icons">calendar_today</i> {{ post.published_at|date:"F d, Y" }}</span>
+                        <span class="blog-article-read"><i class="material-icons">schedule</i> {{ post.reading_time }} min read</span>
+                    </div>
+
+                    <h1 class="blog-article-title">{{ post.title }}</h1>
+
+                    <div class="blog-article-author">
+                        <div class="blog-author-avatar">{{ post.author.first_name|first|default:"A" }}</div>
+                        <div>
+                            <span class="blog-author-name">{{ post.author.get_full_name|default:post.author.username }}</span>
+                            <span class="blog-author-role">Author</span>
+                        </div>
+                    </div>
+
+                    <div class="blog-article-divider"></div>
+
+                    <!-- Post Content -->
+                    <div class="blog-article-content">
                         {{ post.content|linebreaks }}
                     </div>
-                </article>
-                
-                <div class="divider" style="margin: 40px 0;"></div>
-                
-                <!-- Comments Section -->
-                <section>
-                    <h5 class="teal-text">
-                        <i class="material-icons tiny">comment</i> Comments ({{ comments.count }})
-                    </h5>
-                    
-                    {% if user.is_authenticated %}
-                        <div class="card-panel">
-                            <form method="post" action="{% url 'blog:add_comment' post.slug %}">
-                                {% csrf_token %}
-                                <div class="input-field">
-                                    <i class="material-icons prefix">mode_edit</i>
-                                    <textarea name="content" id="comment" class="materialize-textarea" required></textarea>
-                                    <label for="comment">Write a comment...</label>
-                                </div>
-                                <button type="submit" class="btn waves-effect waves-light teal">
-                                    <i class="material-icons left">send</i> Post Comment
-                                </button>
-                            </form>
-                        </div>
-                    {% else %}
-                        <div class="card-panel amber lighten-4">
-                            <p>
-                                <i class="material-icons tiny">info</i>
-                                <a href="{% url 'accounts:login' %}" class="teal-text">Login</a> to leave a comment.
-                            </p>
-                        </div>
-                    {% endif %}
-                    
-                    {% for comment in comments %}
-                        <div class="card">
-                            <div class="card-content">
-                                <p class="card-title" style="font-size: 1rem;">
-                                    <i class="material-icons tiny">person</i>
-                                    <strong>{{ comment.user.get_full_name|default:comment.user.username }}</strong>
-                                </p>
-                                <p class="grey-text" style="font-size: 0.85rem;">
-                                    <i class="material-icons tiny">access_time</i>
-                                    {{ comment.created_at|date:"M d, Y H:i" }}
-                                </p>
-                                <p style="margin-top: 10px;">{{ comment.content }}</p>
+
+                    <!-- Gallery Images -->
+                    {% if gallery_images %}
+                    <div class="blog-gallery">
+                        <h5 class="blog-gallery-title"><i class="material-icons">photo_library</i> Gallery</h5>
+                        <div class="blog-gallery-grid">
+                            {% for img in gallery_images %}
+                            <div class="blog-gallery-item">
+                                <img src="{{ img.image.url }}" alt="{{ img.caption|default:post.title }}" class="materialboxed">
+                                {% if img.caption %}
+                                    <span class="blog-gallery-caption">{{ img.caption }}</span>
+                                {% endif %}
                             </div>
+                            {% endfor %}
                         </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Tags -->
+                    {% if post.tag_list %}
+                    <div class="blog-tags">
+                        {% for tag in post.tag_list %}
+                            <span class="blog-tag"># {{ tag }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <!-- Share Links -->
+                    <div class="blog-share">
+                        <span class="blog-share-label">Share this article</span>
+                        <div class="blog-share-links">
+                            <a href="https://twitter.com/intent/tweet?text={{ post.title|urlencode }}&url={{ request.build_absolute_uri }}" target="_blank" rel="noopener" class="blog-share-btn twitter" aria-label="Share on Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}" target="_blank" rel="noopener" class="blog-share-btn facebook" aria-label="Share on Facebook">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/shareArticle?mini=true&url={{ request.build_absolute_uri }}&title={{ post.title|urlencode }}" target="_blank" rel="noopener" class="blog-share-btn linkedin" aria-label="Share on LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="https://wa.me/?text={{ post.title|urlencode }}%20{{ request.build_absolute_uri }}" target="_blank" rel="noopener" class="blog-share-btn whatsapp" aria-label="Share on WhatsApp">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <div class="blog-article-divider"></div>
+
+                <!-- Comments Section -->
+                <section class="blog-comments">
+                    <h5 class="blog-comments-title"><i class="material-icons">forum</i> Comments ({{ comments.count }})</h5>
+
+                    {% if user.is_authenticated %}
+                    <div class="blog-comment-form-card">
+                        <form method="post" action="{% url 'blog:add_comment' post.slug %}">
+                            {% csrf_token %}
+                            <div class="input-field">
+                                <textarea name="content" id="comment" class="materialize-textarea" placeholder="Write a comment..." required></textarea>
+                            </div>
+                            <button type="submit" class="blog-comment-submit">
+                                <i class="material-icons left">send</i> Post Comment
+                            </button>
+                        </form>
+                    </div>
+                    {% else %}
+                    <div class="blog-login-prompt">
+                        <i class="material-icons">info_outline</i>
+                        <a href="{% url 'accounts:login' %}">Login</a> to leave a comment.
+                    </div>
+                    {% endif %}
+
+                    {% for comment in comments %}
+                    <div class="blog-comment">
+                        <div class="blog-comment-avatar">{{ comment.user.first_name|first|default:"U" }}</div>
+                        <div class="blog-comment-body">
+                            <div class="blog-comment-header">
+                                <strong>{{ comment.user.get_full_name|default:comment.user.username }}</strong>
+                                <span class="blog-comment-time">{{ comment.created_at|date:"M d, Y · H:i" }}</span>
+                            </div>
+                            <p class="blog-comment-text">{{ comment.content }}</p>
+                        </div>
+                    </div>
                     {% empty %}
-                        <div class="card-panel center-align grey lighten-4">
-                            <i class="material-icons grey-text">chat_bubble_outline</i>
-                            <p class="grey-text">No comments yet. Be the first to comment!</p>
-                        </div>
+                    <div class="blog-empty-comments">
+                        <i class="material-icons">chat_bubble_outline</i>
+                        <p>No comments yet. Be the first to comment!</p>
+                    </div>
                     {% endfor %}
                 </section>
             </div>
-            
+
             <!-- Sidebar -->
             <div class="col s12 l4">
-                <!-- Related Posts -->
                 {% if related_posts %}
-                <div class="card">
-                    <div class="card-content teal white-text">
-                        <span class="card-title">
-                            <i class="material-icons">library_books</i> Related Posts
-                        </span>
-                    </div>
-                    <div class="collection">
+                <div class="blog-sidebar-card">
+                    <div class="blog-sidebar-header"><i class="material-icons">library_books</i> Related Posts</div>
+                    <div class="blog-sidebar-body">
                         {% for related in related_posts %}
-                            <a href="{% url 'blog:blog_detail' related.slug %}" class="collection-item">
-                                <span class="title">{{ related.title }}</span>
-                                <p class="grey-text" style="font-size: 0.85rem;">
-                                    {{ related.published_at|date:"M d, Y" }}
-                                </p>
-                            </a>
+                        <a href="{% url 'blog:blog_detail' related.slug %}" class="blog-related-item">
+                            <div class="blog-related-img">
+                                {% if related.featured_image %}
+                                    <img src="{{ related.featured_image.url }}" alt="{{ related.title }}">
+                                {% else %}
+                                    <div class="blog-related-placeholder"><i class="material-icons">article</i></div>
+                                {% endif %}
+                            </div>
+                            <div class="blog-related-info">
+                                <span class="blog-related-title">{{ related.title }}</span>
+                                <span class="blog-related-date">{{ related.published_at|date:"M d, Y" }}</span>
+                            </div>
+                        </a>
                         {% endfor %}
                     </div>
                 </div>
@@ -123,4 +176,3 @@
     </div>
 </div>
 {% endblock %}
-

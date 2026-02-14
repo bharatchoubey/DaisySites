@@ -26,7 +26,7 @@
     <nav class="nav-extended">
         <div class="nav-wrapper">
             <div class="container">
-                <a href="{% url 'products:home' %}" class="brand-logo"><i class="material-icons left">local_florist</i>DaisySites</a>
+                <a href="{% url 'products:home' %}" class="brand-logo">{% if site_logo %}<img src="{{ site_logo.image.url }}" alt="DaisySites" class="nav-logo-img">{% else %}<i class="material-icons left">local_florist</i>{% endif %}</a>
                 <a href="#" data-target="mobile-nav" class="sidenav-trigger"><i class="material-icons">menu</i></a>
                 <ul id="nav-mobile" class="right hide-on-med-and-down">
                     <li><a href="{% url 'products:home' %}">Home</a></li>
@@ -34,7 +34,7 @@
                     <li><a class="dropdown-trigger" href="#!" data-target="services-dropdown">Services<i class="material-icons right">arrow_drop_down</i></a></li>
                     <li><a href="{% url 'blog:blog_list' %}">Blog</a></li>
                     {% if user.is_authenticated %}
-                        <li><a href="{% url 'cart:cart_detail' %}"><i class="material-icons left">shopping_cart</i>Cart</a></li>
+                        <li><a href="{% url 'cart:cart_detail' %}" class="nav-cart-link"><i class="material-icons left">shopping_cart</i>Cart{% if cart_count %}<span class="cart-badge" id="cart-badge">{{ cart_count }}</span>{% endif %}</a></li>
                         <li><a class="dropdown-trigger" href="#!" data-target="user-dropdown"><i class="material-icons left">account_circle</i>{{ user.first_name|default:user.username }}<i class="material-icons right">arrow_drop_down</i></a></li>
                     {% else %}
                         <li><a href="{% url 'accounts:login' %}">Login</a></li>
@@ -60,12 +60,10 @@
         <li><a href="{% url 'consultations:my_consultations' %}"><i class="material-icons">event_available</i>My Appointments</a></li>
         <li class="divider"></li>
         <li>
-            <form method="post" action="{% url 'accounts:logout' %}" style="margin: 0;">
-                {% csrf_token %}
-                <a href="#" onclick="this.closest('form').submit(); return false;" class="red-text"><i class="material-icons red-text">exit_to_app</i>Logout</a>
-            </form>
+            <a href="#" onclick="document.getElementById('logout-form').submit(); return false;"><i class="material-icons">exit_to_app</i>Logout</a>
         </li>
     </ul>
+    <form id="logout-form" method="post" action="{% url 'accounts:logout' %}" style="display:none;">{% csrf_token %}</form>
     {% endif %}
     
     <!-- Mobile Sidenav -->
@@ -74,7 +72,7 @@
             <div class="user-view">
                 <div class="background"></div>
                 <a href="{% url 'products:home' %}" class="sidenav-brand">
-                    <i class="material-icons white-text">local_florist</i>
+                    {% if site_logo %}<img src="{{ site_logo.image.url }}" alt="DaisySites" class="sidenav-logo-img">{% else %}<i class="material-icons white-text">local_florist</i>{% endif %}
                     <span class="white-text name" style="font-size:1.4rem; font-weight:600; letter-spacing:0.1em;">DaisySites</span>
                 </a>
                 {% if user.is_authenticated %}
@@ -91,16 +89,13 @@
         <li><a href="{% url 'consultations:consultation_home' %}" class="sidenav-close"><i class="material-icons">event</i>Consultations</a></li>
         <li><div class="divider"></div></li>
         {% if user.is_authenticated %}
-            <li><a href="{% url 'cart:cart_detail' %}" class="sidenav-close"><i class="material-icons">shopping_cart</i>Cart</a></li>
+            <li><a href="{% url 'cart:cart_detail' %}" class="sidenav-close"><i class="material-icons">shopping_cart</i>Cart{% if cart_count %}<span class="cart-badge sidenav-badge">{{ cart_count }}</span>{% endif %}</a></li>
             <li><a href="{% url 'accounts:profile' %}" class="sidenav-close"><i class="material-icons">person</i>Profile</a></li>
             <li><a href="{% url 'orders:order_list' %}" class="sidenav-close"><i class="material-icons">shopping_bag</i>My Orders</a></li>
             <li><a href="{% url 'consultations:my_consultations' %}" class="sidenav-close"><i class="material-icons">event_available</i>My Appointments</a></li>
             <li><div class="divider"></div></li>
             <li>
-                <form method="post" action="{% url 'accounts:logout' %}" style="margin: 0;">
-                    {% csrf_token %}
-                    <a href="#" onclick="this.closest('form').submit(); return false;" class="red-text"><i class="material-icons red-text">exit_to_app</i>Logout</a>
-                </form>
+                <a href="#" onclick="document.getElementById('logout-form').submit(); return false;" class="sidenav-close"><i class="material-icons">exit_to_app</i>Logout</a>
             </li>
         {% else %}
             <li><a href="{% url 'accounts:login' %}" class="sidenav-close"><i class="material-icons">login</i>Login</a></li>
@@ -133,7 +128,7 @@
                 <!-- Brand -->
                 <div class="col l4 s12 footer-brand">
                     <a href="{% url 'products:home' %}" class="footer-logo">
-                        <i class="material-icons">local_florist</i>
+                        {% if site_logo %}<img src="{{ site_logo.image.url }}" alt="DaisySites" class="footer-logo-img">{% else %}<i class="material-icons">local_florist</i>{% endif %}
                         <span>DaisySites</span>
                     </a>
                     <p class="footer-tagline">Quality products and expert consultations — all in one place.</p>
