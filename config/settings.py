@@ -1,21 +1,45 @@
 """
 Django settings for DaisySites e-commerce project.
+
+Environment variables required:
+  SECRET_KEY, DB_NAME, DB_USER, DB_PASSWORD
+
+Environment variables that change between local and production:
+  SECURE_SSL, ALLOWED_HOSTS, DB_HOST, DB_PORT, DB_PASSWORD, DB_USER, DB_NAME
+
+All other settings are production-ready by default.
+In production, inject ALL env vars (especially SECRET_KEY) from a secret manager.
+Never commit SECRET_KEY or DB credentials to version control.
 """
 
 import os
 from pathlib import Path
-from decouple import config, UndefinedValueError
+from decouple import config
 
 # Build paths inside the project
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Security settings - No insecure defaults. App will crash if SECRET_KEY is missing.
+
+# =============================================================================
+# CORE SETTINGS
+# =============================================================================
+
+# Security - No defaults for secrets. App crashes if missing.
+# PRODUCTION: Retrieve SECRET_KEY from your secrets manager (AWS Secrets Manager,
+# HashiCorp Vault, Google Secret Manager, etc.). Never hardcode or commit.
 SECRET_KEY = config('SECRET_KEY')
+
+# DEBUG is always False. Use runserver for dev convenience, gunicorn for prod testing.
 DEBUG = config('DEBUG', default=False, cast=bool)
+
+# Hosts allowed to serve this site
 ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='localhost,127.0.0.1').split(',')
 
 
-# Application definition
+# =============================================================================
+# APPLICATION DEFINITION
+# =============================================================================
+
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -23,10 +47,10 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    
+
     # Third-party apps
     'rest_framework',
-    
+
     # Local apps
     'apps.accounts',
     'apps.products',
@@ -40,6 +64,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'config.middleware.ContentSecurityPolicyMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -70,7 +95,11 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'config.wsgi.application'
 
-# Database - No default credentials. App will crash if DB settings are missing.
+
+# =============================================================================
+# DATABASE
+# =============================================================================
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
@@ -82,7 +111,13 @@ DATABASES = {
     }
 }
 
-# Password validation
+
+# =============================================================================
+# AUTHENTICATION & PASSWORD VALIDATION
+# =============================================================================
+
+AUTH_USER_MODEL = 'accounts.User'
+
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
     {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
@@ -90,28 +125,45 @@ AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
 ]
 
-# Internationalization
+
+# =============================================================================
+# INTERNATIONALIZATION
+# =============================================================================
+
 LANGUAGE_CODE = 'en-us'
 TIME_ZONE = 'UTC'
 USE_I18N = True
 USE_TZ = True
 
-# Static files (CSS, JavaScript, Images)
+
+# =============================================================================
+# STATIC & MEDIA FILES
+# =============================================================================
+
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 
-# Media files (User uploads)
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
-# Default primary key field type
+# WhiteNoise: compressed + cached static files
+STORAGES = {
+    'default': {
+        'BACKEND': 'django.core.files.storage.FileSystemStorage',
+    },
+    'staticfiles': {
+        'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
+    },
+}
+
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# Custom user model
-AUTH_USER_MODEL = 'accounts.User'
 
-# REST Framework settings
+# =============================================================================
+# REST FRAMEWORK
+# =============================================================================
+
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
         'rest_framework.authentication.SessionAuthentication',
@@ -131,16 +183,26 @@ REST_FRAMEWORK = {
     'PAGE_SIZE': 20,
 }
 
-# Cache backend (used for rate limiting and sessions)
-# In production, replace with Redis: 'django.core.cache.backends.redis.RedisCache'
+
+# =============================================================================
+# CACHE
+# =============================================================================
+
+# In production with multiple workers, use Redis:
+#   CACHE_BACKEND=django.core.cache.backends.redis.RedisCache
+#   CACHE_LOCATION=redis://127.0.0.1:6379/1
 CACHES = {
     'default': {
-        'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
-        'LOCATION': 'daisysites-cache',
+        'BACKEND': config('CACHE_BACKEND', default='django.core.cache.backends.locmem.LocMemCache'),
+        'LOCATION': config('CACHE_LOCATION', default='daisysites-cache'),
     }
 }
 
-# Email settings (for order confirmations, etc.)
+
+# =============================================================================
+# EMAIL
+# =============================================================================
+
 EMAIL_BACKEND = config('EMAIL_BACKEND', default='django.core.mail.backends.console.EmailBackend')
 EMAIL_HOST = config('EMAIL_HOST', default='smtp.gmail.com')
 EMAIL_PORT = config('EMAIL_PORT', default=587, cast=int)
@@ -148,36 +210,43 @@ EMAIL_USE_TLS = config('EMAIL_USE_TLS', default=True, cast=bool)
 EMAIL_HOST_USER = config('EMAIL_HOST_USER', default='')
 EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD', default='')
 
-# Session settings
+
+# =============================================================================
+# SESSION & CSRF
+# =============================================================================
+
 SESSION_COOKIE_AGE = 86400 * 7  # 7 days
-SESSION_SAVE_EVERY_REQUEST = True  # Reset session timer on each request
+SESSION_SAVE_EVERY_REQUEST = True
 
-# CSRF settings
 CSRF_COOKIE_NAME = 'csrftoken'
-CSRF_COOKIE_HTTPONLY = False  # Allow JavaScript to access CSRF token for AJAX
-CSRF_USE_SESSIONS = False  # Use cookies instead of sessions for CSRF
+CSRF_COOKIE_HTTPONLY = False  # Allow JavaScript to read CSRF token for AJAX
+CSRF_USE_SESSIONS = False
 
-# Production security settings (enabled when DEBUG=False)
-if not DEBUG:
-    # HTTPS enforcement
-    SECURE_SSL_REDIRECT = True
-    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
-    # HSTS - Tell browsers to only use HTTPS
+# =============================================================================
+# SECURITY — Production-ready by default
+# =============================================================================
+# Only SECURE_SSL changes between local and production.
+# Local: SECURE_SSL=False  (no HTTPS locally)
+# Prod:  SECURE_SSL=True   (HTTPS via load balancer/Nginx)
+
+SECURE_SSL_REDIRECT = config('SECURE_SSL', default=False, cast=bool)
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
+if SECURE_SSL_REDIRECT:
+    # HTTPS is available — enable all secure cookie/header settings
     SECURE_HSTS_SECONDS = 31536000  # 1 year
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
     SECURE_HSTS_PRELOAD = True
-
-    # Secure cookies
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
-
-    # Security headers
-    SECURE_CONTENT_TYPE_NOSNIFF = True
-    SECURE_BROWSER_XSS_FILTER = True
-    X_FRAME_OPTIONS = 'DENY'
 else:
-    # Development settings
-    CSRF_COOKIE_SECURE = False
+    # No HTTPS — disable secure cookies (local testing)
+    SECURE_HSTS_SECONDS = 0
     SESSION_COOKIE_SECURE = False
-    SECURE_SSL_REDIRECT = False
+    CSRF_COOKIE_SECURE = False
+
+# Security headers — always enabled regardless of SSL
+SECURE_CONTENT_TYPE_NOSNIFF = True
+SECURE_BROWSER_XSS_FILTER = True
+X_FRAME_OPTIONS = 'DENY'

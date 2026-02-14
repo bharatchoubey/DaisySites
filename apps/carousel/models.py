@@ -1,5 +1,6 @@
 from django.db import models
 from django.core.exceptions import ValidationError
+from apps.products.validators import validate_image_file
 
 
 def validate_safe_url(value):
@@ -13,7 +14,11 @@ class CarouselSlide(models.Model):
     """Carousel slide model for homepage slider"""
     title = models.CharField(max_length=200, help_text="Slide title/heading")
     subtitle = models.TextField(blank=True, help_text="Subtitle or description text (plain text only, no HTML)")
-    image = models.ImageField(upload_to='carousel/', help_text="Carousel background image")
+    image = models.ImageField(
+        upload_to='carousel/',
+        validators=[validate_image_file],
+        help_text="Carousel background image (max 5MB, JPG/PNG/WEBP/GIF only)"
+    )
     button_text = models.CharField(max_length=50, default="Learn More", help_text="Button text")
     button_url = models.CharField(max_length=200, validators=[validate_safe_url], help_text="Button link URL (e.g., /products/)")
     badge_text = models.CharField(max_length=50, blank=True, help_text="Optional badge text (e.g., LIMITED TIME)")

@@ -61,23 +61,67 @@ def process_payment(request, order_number):
                     status='pending',
                 )
                 
-                # TODO: Integrate with actual payment gateway (Razorpay, Stripe, etc.)
-                # For now, simulate payment based on method:
-                # - COD: Mark as pending (payment collected on delivery)
-                # - Card/PayPal: In production, redirect to gateway; for now, simulate success
+                # ========================================================================
+                # PAYMENT PROCESSING - SECURITY CRITICAL SECTION
+                # ========================================================================
+                # 
+                # CURRENT STATE: Simulated payment processing for development/testing
+                # PRODUCTION REQUIREMENT: Replace with real payment gateway integration
+                #
+                # SECURITY REQUIREMENTS FOR GATEWAY INTEGRATION:
+                # 1. Never store credit card numbers or sensitive payment data
+                # 2. Use payment gateway's hosted payment pages or secure API
+                # 3. Verify payment signatures/webhooks to prevent tampering
+                # 4. Use HTTPS for all payment-related requests
+                # 5. Implement idempotency keys to prevent duplicate charges
+                # 6. Log all payment attempts for audit trail
+                # 7. Handle payment failures gracefully (don't expose internal errors)
+                #
+                # RECOMMENDED GATEWAYS:
+                # - Razorpay (India): https://razorpay.com/docs/
+                # - Stripe (Global): https://stripe.com/docs
+                # - PayPal: https://developer.paypal.com/docs/
+                #
+                # INTEGRATION PATTERN:
+                # 1. Create payment record with status='pending'
+                # 2. Redirect user to gateway payment page (or use gateway's JS SDK)
+                # 3. Gateway processes payment and redirects to callback URL
+                # 4. Webhook handler verifies signature and updates payment status
+                # 5. Never auto-approve payments in production
+                #
+                # ========================================================================
+                
                 if payment_method == 'cod':
+                    # Cash on Delivery: Payment collected on delivery, order can proceed
                     payment.status = 'pending'
                     payment.save()
                     order.status = 'processing'
                     order.save()
                     messages.success(request, 'Order placed successfully! Payment will be collected on delivery.')
                 else:
-                    # IMPORTANT: In production, replace this with actual gateway integration.
-                    # The gateway callback should update payment status, NOT this view.
-                    payment.status = 'completed'
+                    # ⚠️ DEVELOPMENT ONLY: Auto-approve payment for testing
+                    # ⚠️ REMOVE THIS IN PRODUCTION - Replace with gateway redirect
+                    # 
+                    # In production, this should:
+                    # 1. Redirect to payment gateway (Razorpay/Stripe/PayPal)
+                    # 2. Gateway handles payment securely
+                    # 3. Gateway redirects back to payment_success/failed URLs
+                    # 4. Webhook handler updates payment status atomically
+                    #
+                    # Example (Razorpay):
+                    #   client = razorpay.Client(auth=(settings.RAZORPAY_KEY_ID, settings.RAZORPAY_KEY_SECRET))
+                    #   payment_data = client.order.create({'amount': int(order.total_amount * 100), 'currency': 'INR'})
+                    #   return redirect_to_gateway(payment_data['id'])
+                    #
+                    # Example (Stripe):
+                    #   session = stripe.checkout.Session.create(...)
+                    #   return redirect(session.url)
+                    #
+                    payment.status = 'completed'  # ⚠️ REMOVE IN PRODUCTION
                     payment.save()
                     order.status = 'processing'
                     order.save()
+                    messages.warning(request, '⚠️ Payment simulation active. Replace with real gateway in production.')
             
             return redirect('payments:payment_success', payment_id=payment.payment_id)
         

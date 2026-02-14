@@ -23,45 +23,32 @@
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="teal darken-2">
-        <div class="nav-wrapper container">
-            <a href="{% url 'products:home' %}" class="brand-logo">
-                <i class="material-icons left">local_florist</i>DaisySites
-            </a>
-            <a href="#" data-target="mobile-nav" class="sidenav-trigger"><i class="material-icons">menu</i></a>
-            
-            <ul id="nav-mobile" class="right hide-on-med-and-down">
-                <li><a href="{% url 'products:home' %}">HOME</a></li>
-                <li><a href="{% url 'products:product_list' %}">PRODUCTS</a></li>
-                <li>
-                    <a class="dropdown-trigger" href="#!" data-target="services-dropdown">
-                        SERVICES<i class="material-icons right">arrow_drop_down</i>
-                    </a>
-                </li>
-                {% if user.is_authenticated %}
-                    <li>
-                        <a href="{% url 'cart:cart_detail' %}">
-                            <i class="material-icons left">shopping_cart</i>CART
-                        </a>
-                    </li>
-                    <li>
-                        <a class="dropdown-trigger" href="#!" data-target="user-dropdown">
-                            <i class="material-icons left">account_circle</i>{{ user.get_full_name|default:user.username|upper }}
-                            <i class="material-icons right">arrow_drop_down</i>
-                        </a>
-                    </li>
-                {% else %}
-                    <li><a href="{% url 'accounts:login' %}">LOGIN</a></li>
-                    <li><a href="{% url 'accounts:register' %}" class="btn waves-effect waves-light white teal-text">REGISTER</a></li>
-                {% endif %}
-            </ul>
+    <nav class="nav-extended">
+        <div class="nav-wrapper">
+            <div class="container">
+                <a href="{% url 'products:home' %}" class="brand-logo"><i class="material-icons left">local_florist</i>DaisySites</a>
+                <a href="#" data-target="mobile-nav" class="sidenav-trigger"><i class="material-icons">menu</i></a>
+                <ul id="nav-mobile" class="right hide-on-med-and-down">
+                    <li><a href="{% url 'products:home' %}">Home</a></li>
+                    <li><a href="{% url 'products:product_list' %}">Products</a></li>
+                    <li><a class="dropdown-trigger" href="#!" data-target="services-dropdown">Services<i class="material-icons right">arrow_drop_down</i></a></li>
+                    <li><a href="{% url 'blog:blog_list' %}">Blog</a></li>
+                    {% if user.is_authenticated %}
+                        <li><a href="{% url 'cart:cart_detail' %}"><i class="material-icons left">shopping_cart</i>Cart</a></li>
+                        <li><a class="dropdown-trigger" href="#!" data-target="user-dropdown"><i class="material-icons left">account_circle</i>{{ user.first_name|default:user.username }}<i class="material-icons right">arrow_drop_down</i></a></li>
+                    {% else %}
+                        <li><a href="{% url 'accounts:login' %}">Login</a></li>
+                        <li><a href="{% url 'accounts:register' %}" class="btn waves-effect waves-light white-text nav-register-btn">Register</a></li>
+                    {% endif %}
+                </ul>
+            </div>
         </div>
     </nav>
     
     <!-- Services Dropdown -->
     <ul id="services-dropdown" class="dropdown-content">
+        <li><a href="{% url 'consultations:consultation_home' %}"><i class="material-icons">event</i>Consultations</a></li>
         <li><a href="{% url 'blog:blog_list' %}"><i class="material-icons">article</i>Blog</a></li>
-        <li><a href="{% url 'consultations:consultation_home' %}"><i class="material-icons">event</i>Book Consultation</a></li>
     </ul>
     
     <!-- User Dropdown -->
@@ -85,32 +72,29 @@
     <ul class="sidenav" id="mobile-nav">
         <li>
             <div class="user-view">
-                <div class="background teal darken-2"></div>
-                <a href="javascript:void(0)" class="sidenav-close-btn">
-                    <i class="material-icons">close</i>
+                <div class="background"></div>
+                <a href="{% url 'products:home' %}" class="sidenav-brand">
+                    <i class="material-icons white-text">local_florist</i>
+                    <span class="white-text name" style="font-size:1.4rem; font-weight:600; letter-spacing:0.1em;">DaisySites</span>
                 </a>
-                <div class="sidenav-logo">
-                    <i class="material-icons">local_florist</i>
-                    <span class="sidenav-logo-text">DaisySites</span>
-                </div>
                 {% if user.is_authenticated %}
                     <span class="white-text name">{{ user.get_full_name|default:user.username }}</span>
                     <span class="white-text email">{{ user.email }}</span>
                 {% endif %}
             </div>
         </li>
-        <li><a href="{% url 'products:home' %}"><i class="material-icons">home</i>Home</a></li>
-        <li><a href="{% url 'products:product_list' %}"><i class="material-icons">store</i>Products</a></li>
+        <li><a href="{% url 'products:home' %}" class="sidenav-close"><i class="material-icons">home</i>Home</a></li>
+        <li><a href="{% url 'products:product_list' %}" class="sidenav-close"><i class="material-icons">store</i>Products</a></li>
         <li><div class="divider"></div></li>
         <li><a class="subheader">Services</a></li>
-        <li><a href="{% url 'blog:blog_list' %}"><i class="material-icons">article</i>Blog</a></li>
-        <li><a href="{% url 'consultations:consultation_home' %}"><i class="material-icons">event</i>Book Consultation</a></li>
+        <li><a href="{% url 'blog:blog_list' %}" class="sidenav-close"><i class="material-icons">article</i>Blog</a></li>
+        <li><a href="{% url 'consultations:consultation_home' %}" class="sidenav-close"><i class="material-icons">event</i>Consultations</a></li>
         <li><div class="divider"></div></li>
         {% if user.is_authenticated %}
-            <li><a href="{% url 'cart:cart_detail' %}"><i class="material-icons">shopping_cart</i>Cart</a></li>
-            <li><a href="{% url 'accounts:profile' %}"><i class="material-icons">person</i>Profile</a></li>
-            <li><a href="{% url 'orders:order_list' %}"><i class="material-icons">shopping_bag</i>My Orders</a></li>
-            <li><a href="{% url 'consultations:my_consultations' %}"><i class="material-icons">event_available</i>My Appointments</a></li>
+            <li><a href="{% url 'cart:cart_detail' %}" class="sidenav-close"><i class="material-icons">shopping_cart</i>Cart</a></li>
+            <li><a href="{% url 'accounts:profile' %}" class="sidenav-close"><i class="material-icons">person</i>Profile</a></li>
+            <li><a href="{% url 'orders:order_list' %}" class="sidenav-close"><i class="material-icons">shopping_bag</i>My Orders</a></li>
+            <li><a href="{% url 'consultations:my_consultations' %}" class="sidenav-close"><i class="material-icons">event_available</i>My Appointments</a></li>
             <li><div class="divider"></div></li>
             <li>
                 <form method="post" action="{% url 'accounts:logout' %}" style="margin: 0;">
@@ -119,8 +103,8 @@
                 </form>
             </li>
         {% else %}
-            <li><a href="{% url 'accounts:login' %}"><i class="material-icons">login</i>Login</a></li>
-            <li><a href="{% url 'accounts:register' %}"><i class="material-icons">person_add</i>Register</a></li>
+            <li><a href="{% url 'accounts:login' %}" class="sidenav-close"><i class="material-icons">login</i>Login</a></li>
+            <li><a href="{% url 'accounts:register' %}" class="sidenav-close"><i class="material-icons">person_add</i>Register</a></li>
         {% endif %}
     </ul>
     
@@ -143,19 +127,50 @@
     </main>
     
     <!-- Footer -->
-    <footer class="page-footer teal darken-2">
+    <footer class="page-footer">
         <div class="container">
             <div class="row">
-                <div class="col l6 s12">
-                    <h5 class="white-text">DaisySites</h5>
-                    <p class="grey-text text-lighten-4">Your one-stop shop for quality products and services.</p>
+                <!-- Brand -->
+                <div class="col l4 s12 footer-brand">
+                    <a href="{% url 'products:home' %}" class="footer-logo">
+                        <i class="material-icons">local_florist</i>
+                        <span>DaisySites</span>
+                    </a>
+                    <p class="footer-tagline">Quality products and expert consultations — all in one place.</p>
+                    <div class="footer-social">
+                        <a href="#!" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#!" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#!" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#!" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
                 </div>
-                <div class="col l4 offset-l2 s12">
-                    <h5 class="white-text">Quick Links</h5>
-                    <ul>
-                        <li><a class="grey-text text-lighten-3" href="{% url 'products:product_list' %}">Products</a></li>
-                        <li><a class="grey-text text-lighten-3" href="{% url 'blog:blog_list' %}">Blog</a></li>
-                        <li><a class="grey-text text-lighten-3" href="{% url 'consultations:consultation_home' %}">Book Consultation</a></li>
+                <!-- Quick Links -->
+                <div class="col l2 offset-l2 m6 s6">
+                    <h6 class="footer-heading">Shop</h6>
+                    <ul class="footer-links">
+                        <li><a href="{% url 'products:product_list' %}">All Products</a></li>
+                        <li><a href="{% url 'products:home' %}">Best Sellers</a></li>
+                    </ul>
+                </div>
+                <!-- Services -->
+                <div class="col l2 m6 s6">
+                    <h6 class="footer-heading">Services</h6>
+                    <ul class="footer-links">
+                        <li><a href="{% url 'consultations:consultation_home' %}">Consultations</a></li>
+                        <li><a href="{% url 'blog:blog_list' %}">Blog</a></li>
+                    </ul>
+                </div>
+                <!-- Account -->
+                <div class="col l2 m6 s6">
+                    <h6 class="footer-heading">Account</h6>
+                    <ul class="footer-links">
+                        {% if user.is_authenticated %}
+                        <li><a href="{% url 'accounts:profile' %}">Profile</a></li>
+                        <li><a href="{% url 'orders:order_list' %}">My Orders</a></li>
+                        {% else %}
+                        <li><a href="{% url 'accounts:login' %}">Login</a></li>
+                        <li><a href="{% url 'accounts:register' %}">Register</a></li>
+                        {% endif %}
                     </ul>
                 </div>
             </div>
@@ -163,11 +178,7 @@
         <div class="footer-copyright">
             <div class="container">
                 © 2026 DaisySites. All rights reserved.
-                <a class="grey-text text-lighten-4 right" href="#!">
-                    <i class="fab fa-facebook-f"></i>&nbsp;&nbsp;
-                    <i class="fab fa-twitter"></i>&nbsp;&nbsp;
-                    <i class="fab fa-instagram"></i>
-                </a>
+                <span class="right">Made with <i class="material-icons tiny" style="color:#ef4444; vertical-align:middle;">favorite</i> in India</span>
             </div>
         </div>
     </footer>

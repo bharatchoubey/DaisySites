@@ -4,85 +4,39 @@
 {% block title %}Home - DaisySites{% endblock %}
 
 {% block content %}
-<!-- Hero Carousel/Slider -->
-{% if carousel_slides %}
-<div class="modern-carousel-wrapper">
-    <div class="modern-carousel" id="heroCarousel">
-        {% for slide in carousel_slides %}
-        <div class="carousel-slide {% if forloop.first %}active{% endif %}" 
-             style="background-image: url('{{ slide.image.url }}');">
-            <div class="slide-overlay"></div>
-            <div class="slide-content">
-                {% if slide.badge_text %}
-                <div class="slide-badge" style="background: {% if slide.badge_color == 'teal' %}#fff; color: #388e3c;{% elif slide.badge_color == 'amber' %}#fff; color: #ff6f00;{% elif slide.badge_color == 'blue' %}#fff; color: #1976d2;{% elif slide.badge_color == 'purple' %}#fff; color: #7b1fa2;{% elif slide.badge_color == 'green' %}#fff; color: #388e3c;{% else %}#fff; color: #388e3c;{% endif %}">
-                    {{ slide.badge_text }}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <div class="row valign-wrapper hero-row">
+            <div class="col s12 l7">
+                <p class="hero-eyebrow">Curated for you</p>
+                <h1 class="hero-heading">Premium products.<br>Expert consultations.</h1>
+                <p class="hero-desc">Trusted essentials and personalized care — discover what works for you.</p>
+                <div class="hero-actions">
+                    <a href="{% url 'products:product_list' %}" class="btn-large waves-effect waves-light hero-btn-primary">Shop Now</a>
+                    <a href="{% url 'consultations:consultation_home' %}" class="btn-large waves-effect waves-light hero-btn-outline">Book a Consultation</a>
                 </div>
-                {% endif %}
-                <h2 class="slide-title">{{ slide.title }}</h2>
-                {% if slide.subtitle %}
-                <p class="slide-subtitle">{{ slide.subtitle }}</p>
-                {% endif %}
-                <a href="{{ slide.button_url }}" class="slide-btn waves-effect waves-light {% if slide.badge_color == 'teal' %}white teal-text{% elif slide.badge_color == 'amber' %}amber darken-2{% elif slide.badge_color == 'blue' %}teal{% elif slide.badge_color == 'purple' %}deep-purple{% elif slide.badge_color == 'green' %}green darken-1{% else %}white teal-text{% endif %}">
-                    <span>{{ slide.button_text }}</span>
-                    <i class="material-icons">arrow_forward</i>
-                </a>
             </div>
-        </div>
-        {% endfor %}
-    </div>
-    
-    <!-- Navigation Arrows -->
-    <button class="carousel-nav carousel-prev" aria-label="Previous slide">
-        <i class="material-icons">chevron_left</i>
-    </button>
-    <button class="carousel-nav carousel-next" aria-label="Next slide">
-        <i class="material-icons">chevron_right</i>
-    </button>
-    
-    <!-- Indicators -->
-    <div class="carousel-indicators">
-        {% for slide in carousel_slides %}
-        <button class="indicator {% if forloop.first %}active{% endif %}" data-slide="{{ forloop.counter0 }}" aria-label="Go to slide {{ forloop.counter }}"></button>
-        {% endfor %}
-    </div>
-</div>
-{% else %}
-<!-- Default carousel if no slides in database -->
-<div class="modern-carousel-wrapper">
-    <div class="modern-carousel" id="heroCarousel">
-        <div class="carousel-slide active" style="background-image: url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1920');">
-            <div class="slide-overlay"></div>
-            <div class="slide-content">
-                <h2 class="slide-title">Welcome to DaisySites</h2>
-                <p class="slide-subtitle">Your one-stop destination for quality products & expert consultations</p>
-                <a href="{% url 'products:product_list' %}" class="slide-btn waves-effect waves-light white teal-text">
-                    <span>Shop Now</span>
-                    <i class="material-icons">shopping_cart</i>
-                </a>
+            <div class="col s12 l5 hide-on-med-and-down hero-stats-col">
+                <div class="hero-stats-card">
+                    <div class="hero-stat"><span class="hero-stat-num">500+</span><span class="hero-stat-label">Products</span></div>
+                    <div class="hero-stat"><span class="hero-stat-num">12k+</span><span class="hero-stat-label">Customers</span></div>
+                    <div class="hero-stat"><span class="hero-stat-num">24/7</span><span class="hero-stat-label">Support</span></div>
+                </div>
             </div>
         </div>
     </div>
-    <button class="carousel-nav carousel-prev" aria-label="Previous slide">
-        <i class="material-icons">chevron_left</i>
-    </button>
-    <button class="carousel-nav carousel-next" aria-label="Next slide">
-        <i class="material-icons">chevron_right</i>
-    </button>
-    <div class="carousel-indicators">
-        <button class="indicator active" data-slide="0" aria-label="Go to slide 1"></button>
-    </div>
-</div>
-{% endif %}
+</section>
+
+
 
 <!-- Best Sellers Section -->
 <section class="section best-sellers-section">
 <div class="container">
-        <div class="row section-title-wrapper center-align">
+        <div class="row">
             <div class="col s12">
-                <h4 class="section-title">
-                    <i class="material-icons">emoji_events</i> Best Sellers
-                </h4>
-                <div class="section-divider"></div>
+                <h4 class="home-section-title">Best Sellers</h4>
+                <p class="home-section-subtitle">Our most popular picks, loved by thousands.</p>
             </div>
         </div>  
         
@@ -108,32 +62,26 @@
                         <a href="{% url 'products:product_detail' product.slug %}" class="product-title-link">
                             <span class="card-title truncate" title="{{ product.name }}">{{ product.name }}</span>
                         </a>
-                        <p class="category-name grey-text text-darken-1">{{ product.category.name }}</p>
+                        <p class="category-name">{{ product.category.name }}</p>
                         <div class="price-section">
                             {% if product.discount_price %}
                             <span class="price-original">{{ product.currency }}{{ product.price }}</span>
-                            <span class="price-current teal-text">{{ product.currency }}{{ product.discount_price }}</span>
+                            <span class="price-current">{{ product.currency }}{{ product.discount_price }}</span>
                             {% else %}
-                            <span class="price-current teal-text">{{ product.currency }}{{ product.price }}</span>
+                            <span class="price-current">{{ product.currency }}{{ product.price }}</span>
                             {% endif %}
                         </div>
                     </div>
                     <div class="card-action product-card-actions">
-                        <a href="{% url 'products:product_detail' product.slug %}" class="btn-small waves-effect waves-light teal">
-                            View
-                        </a>
+                        <a href="{% url 'products:product_detail' product.slug %}" class="btn-small waves-effect waves-light view-btn">View</a>
                         <div class="cart-control" data-product-id="{{ product.id }}">
-                            <button type="button" class="btn-small waves-effect waves-light teal add-to-cart-btn">
+                            <button type="button" class="btn-small waves-effect waves-light add-cart-btn add-to-cart-btn">
                                 <i class="material-icons left">add_shopping_cart</i>Add
                             </button>
                             <div class="qty-counter">
-                                <button type="button" class="qty-btn qty-decrease">
-                                    <i class="material-icons">remove</i>
-                                </button>
+                                <button type="button" class="qty-btn qty-decrease"><i class="material-icons">remove</i></button>
                                 <span class="qty-value">1</span>
-                                <button type="button" class="qty-btn qty-increase">
-                                    <i class="material-icons">add</i>
-                                </button>
+                                <button type="button" class="qty-btn qty-increase"><i class="material-icons">add</i></button>
                             </div>
                         </div>
                     </div>
@@ -141,10 +89,7 @@
             </div>
             {% empty %}
             <div class="col s12 center-align">
-                <p class="grey-text">
-                    <i class="material-icons medium">inventory_2</i><br>
-                    No best sellers available at the moment.
-                </p>
+                <p class="empty-msg"><i class="material-icons medium">inventory_2</i><br>No best sellers available at the moment.</p>
             </div>
             {% endfor %}
         </div>
@@ -152,14 +97,12 @@
 </section>
     
 <!-- Featured Products Section -->
-<section class="section trending-section">
+<section class="section featured-section">
     <div class="container">
-        <div class="row section-title-wrapper center-align">
+        <div class="row">
             <div class="col s12">
-                <h4 class="section-title">
-                    <i class="material-icons">star</i> Featured Products
-                </h4>
-                <div class="section-divider"></div>
+                <h4 class="home-section-title">Featured Products</h4>
+                <p class="home-section-subtitle">Hand-picked favourites with great deals.</p>
             </div>
         </div>
         
@@ -190,32 +133,26 @@
                         <a href="{% url 'products:product_detail' product.slug %}" class="product-title-link">
                             <span class="card-title truncate" title="{{ product.name }}">{{ product.name }}</span>
                         </a>
-                        <p class="category-name grey-text text-darken-1">{{ product.category.name }}</p>
+                        <p class="category-name">{{ product.category.name }}</p>
                         <div class="price-section">
                             {% if product.discount_price %}
                             <span class="price-original">{{ product.currency }}{{ product.price }}</span>
-                            <span class="price-current teal-text">{{ product.currency }}{{ product.discount_price }}</span>
+                            <span class="price-current">{{ product.currency }}{{ product.discount_price }}</span>
                             {% else %}
-                            <span class="price-current teal-text">{{ product.currency }}{{ product.price }}</span>
+                            <span class="price-current">{{ product.currency }}{{ product.price }}</span>
                             {% endif %}
                         </div>
                     </div>
                     <div class="card-action product-card-actions">
-                        <a href="{% url 'products:product_detail' product.slug %}" class="btn-small waves-effect waves-light teal">
-                            View
-                        </a>
+                        <a href="{% url 'products:product_detail' product.slug %}" class="btn-small waves-effect waves-light view-btn">View</a>
                         <div class="cart-control" data-product-id="{{ product.id }}">
-                            <button type="button" class="btn-small waves-effect waves-light teal add-to-cart-btn">
+                            <button type="button" class="btn-small waves-effect waves-light add-cart-btn add-to-cart-btn">
                                 <i class="material-icons left">add_shopping_cart</i>Add
                             </button>
                             <div class="qty-counter">
-                                <button type="button" class="qty-btn qty-decrease">
-                                    <i class="material-icons">remove</i>
-                                </button>
+                                <button type="button" class="qty-btn qty-decrease"><i class="material-icons">remove</i></button>
                                 <span class="qty-value">1</span>
-                                <button type="button" class="qty-btn qty-increase">
-                                    <i class="material-icons">add</i>
-                                </button>
+                                <button type="button" class="qty-btn qty-increase"><i class="material-icons">add</i></button>
                             </div>
                         </div>
                     </div>
@@ -223,20 +160,15 @@
                 </div>
             {% empty %}
             <div class="col s12 center-align">
-                <p class="grey-text">
-                    <i class="material-icons medium">inventory_2</i><br>
-                    No trending products available at the moment.
-                </p>
-                <a href="{% url 'products:product_list' %}" class="btn waves-effect waves-light teal">
-                    Browse All Products
-                </a>
+                <p class="empty-msg"><i class="material-icons medium">inventory_2</i><br>No featured products available at the moment.</p>
+                <a href="{% url 'products:product_list' %}" class="btn waves-effect waves-light view-btn">Browse All Products</a>
             </div>
             {% endfor %}
         </div>
         
         {% if trending_products %}
-        <div class="row center-align view-all-products">
-            <a href="{% url 'products:product_list' %}" class="btn-large waves-effect waves-light teal darken-1">
+        <div class="row center-align" style="margin-top:24px;">
+            <a href="{% url 'products:product_list' %}" class="btn-large waves-effect waves-light hero-btn-primary">
                 <i class="material-icons left">store</i>View All Products
             </a>
         </div>
@@ -244,71 +176,42 @@
     </div>
 </section>
 
-<!-- Why Choose Us - Benefits Section -->
-<section class="benefits-section">
-<div class="container">
+<!-- Why Choose Us -->
+<section class="section benefits-section">
+    <div class="container">
         <div class="row">
-            <!-- Free Delivery Card -->
-            <div class="col s12 m6 l3">
-                <div class="card benefit-card hoverable">
-                    <div class="card-content center-align">
-                        <div class="benefit-icon-circle teal-bg">
-                            <i class="material-icons white-text">local_shipping</i>
-                        </div>
-                        <span class="card-title benefit-title">Free Delivery</span>
-                        <p class="benefit-desc">On all orders above $50. Fast & reliable shipping to your doorstep.</p>
-                    </div>
-                    <div class="card-action center-align teal lighten-5">
-                        <span class="benefit-badge teal-text"><i class="material-icons tiny">check_circle</i> Fast & Free</span>
-                    </div>
+            <div class="col s12">
+                <h4 class="home-section-title center-align">Why Choose Us</h4>
+                <p class="home-section-subtitle center-align">Simple reasons customers keep coming back.</p>
+            </div>
+        </div>
+        <div class="row benefits-row">
+            <div class="col s6 m6 l3">
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="material-icons">local_shipping</i></div>
+                    <h6 class="benefit-title">Free Delivery</h6>
+                    <p class="benefit-desc">On all orders above ₹500. Fast & reliable.</p>
                 </div>
             </div>
-            
-            <!-- Quality Products Card -->
-            <div class="col s12 m6 l3">
-                <div class="card benefit-card hoverable">
-                    <div class="card-content center-align">
-                        <div class="benefit-icon-circle blue-bg">
-                            <i class="material-icons white-text">verified</i>
-                        </div>
-                        <span class="card-title benefit-title">Quality Products</span>
-                        <p class="benefit-desc">Handpicked premium products. Only the best quality for our customers.</p>
-                    </div>
-                    <div class="card-action center-align blue lighten-5">
-                        <span class="benefit-badge blue-text"><i class="material-icons tiny">check_circle</i> Top Rated</span>
-                    </div>
+            <div class="col s6 m6 l3">
+                <div class="benefit-card">
+                    <div class="benefit-icon blue"><i class="material-icons">verified</i></div>
+                    <h6 class="benefit-title">Quality Products</h6>
+                    <p class="benefit-desc">Handpicked & premium. Only the best.</p>
                 </div>
             </div>
-            
-            <!-- Daily Offers Card -->
-            <div class="col s12 m6 l3">
-                <div class="card benefit-card hoverable">
-                    <div class="card-content center-align">
-                        <div class="benefit-icon-circle orange-bg">
-                            <i class="material-icons white-text">local_offer</i>
-                        </div>
-                        <span class="card-title benefit-title">Daily Offers</span>
-                        <p class="benefit-desc">Exciting deals & discounts everyday. Save more on every purchase.</p>
-                    </div>
-                    <div class="card-action center-align orange lighten-5">
-                        <span class="benefit-badge orange-text"><i class="material-icons tiny">check_circle</i> Save More</span>
-                    </div>
+            <div class="col s6 m6 l3">
+                <div class="benefit-card">
+                    <div class="benefit-icon orange"><i class="material-icons">local_offer</i></div>
+                    <h6 class="benefit-title">Daily Offers</h6>
+                    <p class="benefit-desc">Exciting deals & discounts every day.</p>
                 </div>
             </div>
-            
-            <!-- 100% Genuine Card -->
-            <div class="col s12 m6 l3">
-                <div class="card benefit-card hoverable">
-                    <div class="card-content center-align">
-                        <div class="benefit-icon-circle green-bg">
-                            <i class="material-icons white-text">workspace_premium</i>
-                        </div>
-                        <span class="card-title benefit-title">100% Genuine</span>
-                        <p class="benefit-desc">Certified authentic products. 100% original with warranty.</p>
-                    </div>
-                    <div class="card-action center-align green lighten-5">
-                        <span class="benefit-badge green-text"><i class="material-icons tiny">check_circle</i> Trusted</span>
-                    </div>
+            <div class="col s6 m6 l3">
+                <div class="benefit-card">
+                    <div class="benefit-icon green"><i class="material-icons">workspace_premium</i></div>
+                    <h6 class="benefit-title">100% Genuine</h6>
+                    <p class="benefit-desc">Certified authentic. Original with warranty.</p>
                 </div>
             </div>
         </div>
@@ -316,31 +219,33 @@
 </section>
 
 <!-- Services Section -->
-<section class="section">
+<section class="section services-section">
     <div class="container">
-        <div class="row section-title-wrapper left-align">
+        <div class="row">
             <div class="col s12">
-                <h4 class="section-title">
-                    <i class="material-icons">miscellaneous_services</i> Our Services
-                </h4>
-                <div class="section-divider"></div>
+                <h4 class="home-section-title">Our Services</h4>
+                <p class="home-section-subtitle">Explore what we offer beyond products.</p>
             </div>
         </div>
         <div class="row">
             <div class="col s12 m6">
-                <div class="card-panel hoverable center-align">
-                    <i class="material-icons large teal-text">article</i>
-                    <h5>Blog</h5>
-                    <p class="grey-text">Stay updated with our latest articles and news.</p>
-                    <a href="{% url 'blog:blog_list' %}" class="btn waves-effect waves-light teal">Read Blog</a>
+                <div class="service-card">
+                    <i class="material-icons">article</i>
+                    <div>
+                        <h6>Blog</h6>
+                        <p>Stay updated with our latest articles and news.</p>
+                        <a href="{% url 'blog:blog_list' %}" class="btn-small waves-effect waves-light view-btn">Read Blog</a>
+                    </div>
                 </div>
             </div>
             <div class="col s12 m6">
-                <div class="card-panel hoverable center-align">
-                    <i class="material-icons large teal-text">event</i>
-                    <h5>Book Consultation</h5>
-                    <p class="grey-text">Schedule an appointment with our experts.</p>
-                    <a href="{% url 'consultations:consultation_home' %}" class="btn waves-effect waves-light teal">Book Now</a>
+                <div class="service-card">
+                    <i class="material-icons">event</i>
+                    <div>
+                        <h6>Book Consultation</h6>
+                        <p>Schedule an appointment with our experts.</p>
+                        <a href="{% url 'consultations:consultation_home' %}" class="btn-small waves-effect waves-light view-btn">Book Now</a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -350,13 +255,10 @@
 <!-- Testimonials Section -->
 <section class="section testimonial-section">
     <div class="container">
-        <div class="row section-title-wrapper center-align">
-            <div class="col s12">
-                <h4 class="section-title">
-                    <i class="material-icons">format_quote</i> What Our Customers Say
-                </h4>
-                <div class="section-divider"></div>
-                <p class="section-subtitle">Trusted by thousands of happy customers</p>
+        <div class="row">
+            <div class="col s12 center-align">
+                <h4 class="home-section-title">What Our Customers Say</h4>
+                <p class="home-section-subtitle">Trusted by thousands of happy customers.</p>
             </div>
         </div>
         
@@ -365,21 +267,16 @@
             <div class="col s12 m6 l4">
                 <div class="card testimonial-card">
                     <div class="card-content">
-                        <div class="testimonial-quote">
-                            <i class="material-icons quote-icon">format_quote</i>
-                        </div>
-                        <p class="testimonial-text">
-                            "{{ testimonial.content }}"
-                        </p>
-                        <div class="testimonial-rating">
+                        <div class="testimonial-stars">
                             {% for i in "12345" %}
                                 {% if forloop.counter <= testimonial.rating %}
                                     <i class="material-icons">star</i>
                                 {% else %}
                                     <i class="material-icons">star_border</i>
-                    {% endif %}
+                                {% endif %}
                             {% endfor %}
                         </div>
+                        <p class="testimonial-text">"{{ testimonial.content }}"</p>
                     </div>
                     <div class="card-action testimonial-author">
                         <div class="author-avatar {{ testimonial.avatar_color }}">
@@ -387,42 +284,34 @@
                         </div>
                         <div class="author-info">
                             <span class="author-name">{{ testimonial.name }}</span>
-                            <span class="author-title">{{ testimonial.designation }}</span>
+                            <span class="author-role">{{ testimonial.designation }}</span>
                         </div>
                     </div>
                 </div>
             {% empty %}
             <div class="col s12 center-align">
-                <p class="grey-text">No testimonials yet. Be the first to share your experience!</p>
+                <p class="empty-msg">No testimonials yet. Be the first to share your experience!</p>
             </div>
             {% endfor %}
         </div>
         
         <!-- Trust Indicators -->
-        <div class="row center-align trust-stats-row">
+        <div class="row center-align trust-numbers">
             <div class="col s6 m3">
-                <div class="trust-stat">
-                    <span class="stat-number">10K+</span>
-                    <span class="stat-label">Happy Customers</span>
-                </div>
+                <span class="tn-number">10K+</span>
+                <span class="tn-label">Happy Customers</span>
             </div>
             <div class="col s6 m3">
-                <div class="trust-stat">
-                    <span class="stat-number">4.9</span>
-                    <span class="stat-label">Average Rating</span>
-                </div>
-            </div>  
-            <div class="col s6 m3">
-                <div class="trust-stat">
-                    <span class="stat-number">500+</span>
-                    <span class="stat-label">5-Star Reviews</span>
-                </div>
+                <span class="tn-number">4.9</span>
+                <span class="tn-label">Average Rating</span>
             </div>
             <div class="col s6 m3">
-                <div class="trust-stat">
-                    <span class="stat-number">99%</span>
-                    <span class="stat-label">Satisfaction Rate</span>
-                </div>
+                <span class="tn-number">500+</span>
+                <span class="tn-label">5-Star Reviews</span>
+            </div>
+            <div class="col s6 m3">
+                <span class="tn-number">99%</span>
+                <span class="tn-label">Satisfaction Rate</span>
             </div>
         </div>
     </div>

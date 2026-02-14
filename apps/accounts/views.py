@@ -127,6 +127,9 @@ def register(request):
         # Increment rate counter
         _increment_rate(rate_key, REGISTER_RATE_WINDOW)
         
+        # Regenerate session ID to prevent session fixation attacks
+        request.session.cycle_key()
+        
         login(request, user)
         messages.success(request, 'Account created successfully! Welcome to DaisySites.')
         return redirect('products:home')
@@ -159,6 +162,11 @@ def login_view(request):
         if user:
             # Reset rate limit on successful login
             cache.delete(rate_key)
+            
+            # Regenerate session ID to prevent session fixation attacks
+            # This ensures the session ID changes after login, preventing attackers
+            # from hijacking sessions by setting a known session ID before login
+            request.session.cycle_key()
             
             login(request, user)
             messages.success(request, f'Welcome back, {user.username}!')

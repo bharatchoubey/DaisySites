@@ -1,6 +1,7 @@
 from django.db import models
 from django.conf import settings
 from django.utils.text import slugify
+from apps.products.validators import validate_image_file
 
 
 class BlogCategory(models.Model):
@@ -43,7 +44,13 @@ class BlogPost(models.Model):
         blank=True,
         related_name='posts'
     )
-    featured_image = models.ImageField(upload_to='blog/', blank=True, null=True)
+    featured_image = models.ImageField(
+        upload_to='blog/',
+        blank=True,
+        null=True,
+        validators=[validate_image_file],
+        help_text="Blog post featured image (max 5MB, JPG/PNG/WEBP/GIF only)"
+    )
     excerpt = models.TextField(max_length=300, help_text='Brief summary of the post')
     content = models.TextField()
     status = models.CharField(max_length=10, choices=STATUS_CHOICES, default='draft')

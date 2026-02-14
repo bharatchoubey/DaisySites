@@ -50,11 +50,23 @@ function initCartControls(cartItems) {
         // Initialize with cart data from server
         var currentQty = cartItems[productId] || 0;
         
+        function showCounter() {
+            if (addBtn) addBtn.classList.add('hidden');
+            if (counter) counter.classList.add('show');
+        }
+        
+        function showAddBtn() {
+            if (counter) counter.classList.remove('show');
+            // Small delay to let counter fade before showing add btn
+            setTimeout(function() {
+                if (addBtn) addBtn.classList.remove('hidden');
+            }, 80);
+        }
+        
         // If product is already in cart, show the counter
         if (currentQty > 0) {
             if (qtyValue) qtyValue.textContent = currentQty;
-            if (addBtn) addBtn.classList.add('hidden');
-            if (counter) counter.classList.add('show');
+            showCounter();
         } else {
             if (counter) counter.classList.remove('show');
             if (addBtn) addBtn.classList.remove('hidden');
@@ -106,8 +118,7 @@ function initCartControls(cartItems) {
                     if (data.success) {
                         currentQty = 1;
                         if (qtyValue) qtyValue.textContent = currentQty;
-                        if (addBtn) addBtn.classList.add('hidden');
-                        if (counter) counter.classList.add('show');
+                        showCounter();
                     } else if (data.error === 'login_required') {
                         window.location.href = '/accounts/login/';
                     } else {
@@ -155,8 +166,7 @@ function initCartControls(cartItems) {
                         currentQty--;
                         if (currentQty <= 0) {
                             currentQty = 0;
-                            if (counter) counter.classList.remove('show');
-                            if (addBtn) addBtn.classList.remove('hidden');
+                            showAddBtn();
                         } else {
                             if (qtyValue) qtyValue.textContent = currentQty;
                         }
