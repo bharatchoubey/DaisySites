@@ -65,6 +65,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
+    'config.middleware.SmartCacheMiddleware',  # Cache HTML for 48 hours
     'config.middleware.ContentSecurityPolicyMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -159,6 +160,17 @@ STORAGES = {
     },
 }
 
+# WhiteNoise cache settings: Cache static files for 48 hours (172800 seconds)
+# Static files have version hashes, so safe to cache aggressively
+WHITENOISE_MAX_AGE = 172800  # 48 hours in seconds
+
+# WhiteNoise manifest error handling
+# If manifest is corrupted, fall back to serving non-hashed files
+WHITENOISE_MANIFEST_STRICT = False  # Don't crash if manifest is missing/corrupted
+
+# WhiteNoise immutable file test - prevents corrupted cache
+WHITENOISE_IMMUTABLE_FILE_TEST = r'^.+\.[0-9a-f]{8,12}\..+$'
+
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
@@ -183,6 +195,7 @@ REST_FRAMEWORK = {
     },
     'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
     'PAGE_SIZE': 20,
+    'EXCEPTION_HANDLER': 'apps.cart.error_handlers.api_exception_handler',
 }
 
 

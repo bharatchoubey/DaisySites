@@ -41,6 +41,19 @@ db.sqlite3-journal
 .env.production
 .env.production.local
 
+# Docker
+docker-compose.override.yml
+.dockerignore.local
+
+# SSL Certificates (NEVER commit these!)
+ssl/
+*.pem
+*.key
+*.crt
+*.csr
+*.p12
+*.pfx
+
 # IDE
 .vscode/
 .idea/

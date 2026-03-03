@@ -4,11 +4,11 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
-from django.core.cache import cache
 from django.views.decorators.http import require_POST
 from django.contrib import messages
 from django.utils.http import url_has_allowed_host_and_scheme
 from .models import User
+from apps.cart.cache_utils import safe_cache_get, safe_cache_set, safe_cache_delete
 
 # Rate limit settings
 LOGIN_RATE_LIMIT = 5  # Max attempts
@@ -26,17 +26,24 @@ def _get_client_ip(request):
 
 
 def _is_rate_limited(key, max_attempts, window_seconds):
-    """Check if the given key has exceeded rate limit. Returns (is_limited, attempts_remaining)"""
-    attempts = cache.get(key, 0)
+    """
+    Check if the given key has exceeded rate limit.
+    Returns (is_limited, attempts_remaining)
+    Safe against cache corruption - defaults to allowing access if cache fails.
+    """
+    attempts = safe_cache_get(key, 0)
     if attempts >= max_attempts:
         return True, 0
     return False, max_attempts - attempts
 
 
 def _increment_rate(key, window_seconds):
-    """Increment the rate counter for the given key"""
-    attempts = cache.get(key, 0)
-    cache.set(key, attempts + 1, window_seconds)
+    """
+    Increment the rate counter for the given key.
+    Safe against cache corruption - fails gracefully if cache unavailable.
+    """
+    attempts = safe_cache_get(key, 0)
+    safe_cache_set(key, attempts + 1, window_seconds)
 
 
 def register(request):
@@ -161,7 +168,7 @@ def login_view(request):
         user = authenticate(request, username=username, password=password)
         if user:
             # Reset rate limit on successful login
-            cache.delete(rate_key)
+            safe_cache_delete(rate_key)
             
             # Regenerate session ID to prevent session fixation attacks
             # This ensures the session ID changes after login, preventing attackers

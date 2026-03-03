@@ -26,3 +26,8 @@ urlpatterns = [
     # In production, use Nginx or cloud storage (S3) for better performance
     re_path(r'^media/(?P<path>.*)$', serve, {'document_root': settings.MEDIA_ROOT}),
 ]
+
+# Custom error handlers (with cache corruption handling)
+handler404 = 'apps.cart.error_handlers.handler404'
+handler403 = 'apps.cart.error_handlers.handler403'
+handler500 = 'apps.cart.error_handlers.handler500'
