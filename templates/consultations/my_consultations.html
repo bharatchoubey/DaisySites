@@ -1,78 +1,70 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}My Consultations - DaisySites{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/consultations.css' %}">
+{% endblock %}
 
 {% block content %}
 <div class="container">
     <div class="section">
-        <div class="row">
-            <div class="col s12">
-                <h4 class="teal-text text-darken-2">
-                    <i class="material-icons">event_note</i> My Consultations
-                </h4>
-                <div class="divider" style="margin-bottom: 30px;"></div>
-            </div>
+        <div class="page-header">
+            <h4 class="page-title"><i class="material-icons">event_note</i> My Consultations</h4>
+            <p class="page-subtitle">View and manage your booked appointments.</p>
         </div>
-        
+
         {% if consultations %}
-            <div class="row">
-                <div class="col s12">
-                    <table class="striped highlight responsive-table">
-                        <thead>
-                            <tr>
-                                <th>Booking ID</th>
-                                <th>Type</th>
-                                <th>Date</th>
-                                <th>Time</th>
-                                <th>Status</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {% for consultation in consultations %}
-                                <tr>
-                                    <td><strong>{{ consultation.booking_id }}</strong></td>
-                                    <td>{{ consultation.consultation_type.name }}</td>
-                                    <td>{{ consultation.date|date:"M d, Y" }}</td>
-                                    <td>{{ consultation.time|time:"g:i A" }}</td>
-                                    <td>
-                                        <span class="chip 
-                                            {% if consultation.status == 'pending' %}orange white-text
-                                            {% elif consultation.status == 'confirmed' %}green white-text
-                                            {% elif consultation.status == 'completed' %}blue white-text
-                                            {% elif consultation.status == 'cancelled' %}red white-text
-                                            {% endif %}">
-                                            {{ consultation.get_status_display }}
-                                        </span>
-                                    </td>
-                                    <td>
-                                        {% if consultation.status in 'pending,confirmed' %}
-                                            <a href="{% url 'consultations:cancel_consultation' consultation.booking_id %}" 
-                                               class="btn-small waves-effect waves-light red"
-                                               onclick="return confirm('Are you sure you want to cancel this consultation?');">
-                                                <i class="material-icons">cancel</i>
-                                            </a>
-                                        {% else %}
-                                            <span class="grey-text">-</span>
-                                        {% endif %}
-                                    </td>
-                                </tr>
-                            {% endfor %}
-                        </tbody>
-                    </table>
-                </div>
+            <div class="consult-table-wrap">
+                <table class="consult-table">
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Type</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for consultation in consultations %}
+                        <tr>
+                            <td><strong>{{ consultation.booking_id }}</strong></td>
+                            <td>{{ consultation.consultation_type.name }}</td>
+                            <td>{{ consultation.date|date:"M d, Y" }}</td>
+                            <td>{{ consultation.time|time:"g:i A" }}</td>
+                            <td>
+                                <span class="status-chip {% if consultation.status == 'pending' %}pending{% elif consultation.status == 'confirmed' %}confirmed{% elif consultation.status == 'completed' %}completed{% elif consultation.status == 'cancelled' %}cancelled{% endif %}">
+                                    {{ consultation.get_status_display }}
+                                </span>
+                            </td>
+                            <td>
+                                {% if consultation.status in 'pending,confirmed' %}
+                                <form method="post" action="{% url 'consultations:cancel_consultation' consultation.booking_id %}" style="display:inline;">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn-small waves-effect waves-light consult-btn-danger"
+                                       onclick="return confirm('Are you sure you want to cancel this consultation?');">
+                                        <i class="material-icons">cancel</i>
+                                    </button>
+                                </form>
+                                {% else %}
+                                    <span class="muted-text">—</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
             </div>
         {% else %}
-            <div class="row">
-                <div class="col s12">
-                    <div class="card-panel center-align">
-                        <i class="material-icons large grey-text">event_busy</i>
-                        <p class="grey-text">You haven't booked any consultations yet.</p>
-                        <a href="{% url 'consultations:consultation_home' %}" class="btn waves-effect waves-light teal">
-                            <i class="material-icons left">add</i> Book a Consultation
-                        </a>
-                    </div>
-                </div>
+            <div class="empty-state">
+                <i class="material-icons">event_busy</i>
+                <p>You haven't booked any consultations yet.</p>
+                <a href="{% url 'consultations:consultation_home' %}" class="btn waves-effect waves-light consult-btn-primary" style="margin-top:12px;">
+                    <i class="material-icons left">add</i> Book a Consultation
+                </a>
             </div>
         {% endif %}
     </div>

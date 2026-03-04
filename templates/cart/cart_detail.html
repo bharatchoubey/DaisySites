@@ -3,139 +3,106 @@
 
 {% block title %}Shopping Cart - DaisySites{% endblock %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/cart_detail.css' %}">
+{% endblock %}
+
 {% block content %}
 <div class="container">
     <div class="section">
         <!-- Header -->
-        <div class="row">
-            <div class="col s12">
-                <h4 class="teal-text text-darken-2">
-                    <i class="material-icons">shopping_cart</i> Shopping Cart
-                </h4>
-                <p class="grey-text">Review your items before checkout</p>
-                <div class="divider" style="margin: 20px 0;"></div>
-            </div>
+        <div class="cart-page-header">
+            <h4 class="cart-page-title"><i class="material-icons">shopping_cart</i> Shopping Cart</h4>
+            <p class="cart-page-subtitle">Review your items before checkout</p>
         </div>
-        
+
         {% if cart and cart.items.exists %}
             <div class="row">
                 <!-- Cart Items -->
                 <div class="col s12 l8">
-                    <div class="cart-items-container">
-                        {% for item in cart.items.all %}
-                        <div class="card cart-item-card hoverable">
-                            <div class="card-content">
-                                <div class="row valign-wrapper" style="margin-bottom: 0;">
-                                    <!-- Product Image -->
-                                    <div class="col s3 m2">
-                                        <div class="cart-item-image">
-                                            {% if item.product.images.first %}
-                                                <img src="{{ item.product.images.first.image.url }}" alt="{{ item.product.name }}" class="responsive-img">
-                                            {% else %}
-                                                <div class="placeholder-img">
-                                                    <i class="material-icons grey-text">image</i>
-                                                </div>
-                                            {% endif %}
-                                        </div>
-                                    </div>
-                                    
-                                    <!-- Product Details -->
-                                    <div class="col s9 m5">
-                                        <h6 class="cart-item-name truncate">{{ item.product.name }}</h6>
-                                        <p class="grey-text text-darken-1" style="font-size: 0.9rem;">
-                                            <i class="material-icons tiny">label</i> {{ item.product.category.name }}
-                                        </p>
-                                        <p class="teal-text" style="font-weight: 600;">
-                                            {{ item.product.currency }}{{ item.product.get_price }} each
-                                        </p>
-                                    </div>
-                                    
-                                    <!-- Quantity Controls -->
-                                    <div class="col s6 m3 center-align">
-                                        <form method="post" action="{% url 'cart:update_cart' item.id %}" class="qty-form">
-                                            {% csrf_token %}
-                                            <div class="qty-controls">
-                                                <button type="submit" name="action" value="decrease" class="qty-btn">
-                                                    <i class="material-icons">remove</i>
-                                                </button>
-                                                <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="10" class="qty-input" readonly>
-                                                <button type="submit" name="action" value="increase" class="qty-btn">
-                                                    <i class="material-icons">add</i>
-                                                </button>
-                                            </div>
-                                        </form>
-                                    </div>
-                                    
-                                    <!-- Subtotal & Remove -->
-                                    <div class="col s6 m2 right-align">
-                                        <p class="cart-item-subtotal">{{ item.product.currency }}{{ item.subtotal }}</p>
-                                        <form method="post" action="{% url 'cart:remove_from_cart' item.id %}" style="display: inline;">
-                                            {% csrf_token %}
-                                            <button type="submit" class="btn-flat waves-effect remove-btn">
-                                                <i class="material-icons red-text">delete_outline</i>
-                                            </button>
-                                        </form>
-                                    </div>
-                                </div>
-                            </div>
+                    {% for item in cart.items.all %}
+                    <div class="cart-item">
+                        <!-- Image -->
+                        <div class="cart-item-img">
+                            {% if item.product.images.first %}
+                                <img src="{{ item.product.images.first.image.url }}" alt="{{ item.product.name }}">
+                            {% else %}
+                                <div class="cart-item-img-placeholder"><i class="material-icons">image</i></div>
+                            {% endif %}
                         </div>
-                        {% endfor %}
+
+                        <!-- Details -->
+                        <div class="cart-item-details">
+                            <h6 class="cart-item-name">{{ item.product.name }}</h6>
+                            <p class="cart-item-category"><i class="material-icons tiny">label</i> {{ item.product.category.name }}</p>
+                            <p class="cart-item-unit-price">{{ item.product.currency }}{{ item.product.get_price }} each</p>
+                        </div>
+
+                        <!-- Qty -->
+                        <div class="cart-item-qty">
+                            <form method="post" action="{% url 'cart:update_cart' item.id %}" class="qty-form">
+                                {% csrf_token %}
+                                <div class="cart-qty-controls">
+                                    <button type="submit" name="action" value="decrease" class="cart-qty-btn"><i class="material-icons">remove</i></button>
+                                    <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="10" class="cart-qty-input" readonly>
+                                    <button type="submit" name="action" value="increase" class="cart-qty-btn"><i class="material-icons">add</i></button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Subtotal + Remove -->
+                        <div class="cart-item-end">
+                            <p class="cart-item-subtotal">{{ item.product.currency }}{{ item.subtotal }}</p>
+                            <form method="post" action="{% url 'cart:remove_from_cart' item.id %}" style="display:inline;">
+                                {% csrf_token %}
+                                <button type="submit" class="cart-remove-btn" title="Remove item">
+                                    <i class="material-icons">delete_outline</i>
+                                </button>
+                            </form>
+                        </div>
                     </div>
-                    
-                    <!-- Continue Shopping -->
+                    {% endfor %}
+
                     <div style="margin-top: 20px;">
-                        <a href="{% url 'products:product_list' %}" class="btn-flat waves-effect teal-text">
+                        <a href="{% url 'products:product_list' %}" class="back-link">
                             <i class="material-icons left">arrow_back</i> Continue Shopping
                         </a>
                     </div>
                 </div>
-                
+
                 <!-- Order Summary -->
                 <div class="col s12 l4">
-                    <div class="card order-summary-card">
-                        <div class="card-content teal darken-1 white-text">
-                            <span class="card-title" style="margin-bottom: 0;">
-                                <i class="material-icons">receipt_long</i> Order Summary
-                            </span>
+                    <div class="summary-card">
+                        <div class="summary-card-header">
+                            <i class="material-icons">receipt_long</i> Order Summary
                         </div>
-                        <div class="card-content">
+                        <div class="summary-card-body">
                             <div class="summary-row">
-                                <span class="grey-text">Subtotal ({{ cart.total_items }} items)</span>
+                                <span>Subtotal ({{ cart.total_items }} items)</span>
                                 <span>{% if cart.items.first %}{{ cart.items.first.product.currency }}{% else %}₹{% endif %}{{ cart.total_price }}</span>
                             </div>
                             <div class="summary-row">
-                                <span class="grey-text">Shipping</span>
+                                <span>Shipping</span>
                                 <span>
                                     {% if cart.shipping_fee == 0 %}
-                                        <span class="green-text">FREE</span>
+                                        <span class="free-tag">FREE</span>
                                     {% else %}
                                         {% if cart.items.first %}{{ cart.items.first.product.currency }}{% else %}₹{% endif %}{{ cart.shipping_fee }}
                                     {% endif %}
                                 </span>
                             </div>
-                            <!-- <div class="summary-row">
-                                <span class="grey-text">Tax</span>
-                                <span>Calculated at checkout</span>
-                            </div> -->
-                            
-                            <!-- <div class="divider" style="margin: 20px 0;"></div> -->
-                            
                             <div class="summary-row total-row">
                                 <span>Estimated Total</span>
-                                <span class="teal-text text-darken-2">{% if cart.items.first %}{{ cart.items.first.product.currency }}{% else %}₹{% endif %}{{ cart.grand_total }}</span>
+                                <span>{% if cart.items.first %}{{ cart.items.first.product.currency }}{% else %}₹{% endif %}{{ cart.grand_total }}</span>
                             </div>
-                            
-                            <a href="{% url 'orders:create_order' %}" class="btn waves-effect waves-light teal darken-1 checkout-btn">
+
+                            <a href="{% url 'orders:create_order' %}" class="btn-large waves-effect waves-light checkout-btn">
                                 <i class="material-icons left">lock</i> Secure Checkout
                             </a>
-                            
-                            <div class="trust-badges center-align" style="margin-top: 20px;">
-                                <p class="grey-text" style="font-size: 0.85rem; margin-bottom: 10px;">
-                                    <i class="material-icons tiny">verified_user</i> Secure Payment
-                                </p>
-                                <p class="grey-text" style="font-size: 0.85rem;">
-                                    <i class="material-icons tiny">local_shipping</i> Fast Delivery
-                                </p>
+
+                            <div class="trust-badges">
+                                <span><i class="material-icons tiny">verified_user</i> Secure Payment</span>
+                                <span><i class="material-icons tiny">local_shipping</i> Fast Delivery</span>
                             </div>
                         </div>
                     </div>
@@ -145,13 +112,11 @@
             <!-- Empty Cart -->
             <div class="row">
                 <div class="col s12 m8 offset-m2 l6 offset-l3">
-                    <div class="card-panel center-align empty-cart-panel">
-                        <div class="empty-cart-icon">
-                            <i class="material-icons">remove_shopping_cart</i>
-                        </div>
-                        <h5 class="grey-text text-darken-2">Your cart is empty</h5>
-                        <p class="grey-text">Looks like you haven't added anything to your cart yet.</p>
-                        <a href="{% url 'products:product_list' %}" class="btn-large waves-effect waves-light teal" style="margin-top: 20px;">
+                    <div class="empty-cart">
+                        <div class="empty-cart-icon"><i class="material-icons">remove_shopping_cart</i></div>
+                        <h5>Your cart is empty</h5>
+                        <p>Looks like you haven't added anything yet.</p>
+                        <a href="{% url 'products:product_list' %}" class="btn-large waves-effect waves-light checkout-btn" style="margin-top:20px;">
                             <i class="material-icons left">store</i> Start Shopping
                         </a>
                     </div>
@@ -160,8 +125,4 @@
         {% endif %}
     </div>
 </div>
-{% endblock %}
-
-{% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/cart_detail.css' %}">
 {% endblock %}

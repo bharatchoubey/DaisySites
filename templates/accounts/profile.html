@@ -1,32 +1,37 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Profile - DaisySites{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
+{% endblock %}
 
 {% block content %}
 <div class="container">
     <div class="section">
-        <div class="row">
-            <div class="col s12">
-                <h4 class="teal-text text-darken-2">
-                    <i class="material-icons">person</i> My Profile
-                </h4>
-                <div class="divider" style="margin-bottom: 30px;"></div>
+        <!-- Page Header -->
+        <div class="profile-header">
+            <div class="profile-avatar">
+                <span>{{ user.first_name|make_list|first|default:user.username|make_list|first }}</span>
+            </div>
+            <div>
+                <h4 class="profile-name">{{ user.get_full_name|default:user.username }}</h4>
+                <p class="profile-email">{{ user.email }}</p>
             </div>
         </div>
-        
+
         <div class="row">
             <!-- Profile Form -->
             <div class="col s12 m8">
-                <div class="card">
-                    <div class="card-content">
-                        <span class="card-title">
-                            <i class="material-icons teal-text">edit</i> Account Information
-                        </span>
-                        
+                <div class="auth-card profile-form-card">
+                    <div class="auth-form">
+                        <h6 class="form-section-title"><i class="material-icons tiny">edit</i> Account Information</h6>
+
                         <form method="post">
                             {% csrf_token %}
-                            
-                            <div class="row">
+
+                            <div class="row" style="margin-bottom:0;">
                                 <div class="input-field col s12 m6">
                                     <i class="material-icons prefix">person_outline</i>
                                     <input type="text" name="first_name" id="first_name" value="{{ user.first_name }}">
@@ -37,96 +42,67 @@
                                     <label for="last_name" class="{% if user.last_name %}active{% endif %}">Last Name</label>
                                 </div>
                             </div>
-                            
+
                             <div class="input-field">
                                 <i class="material-icons prefix">email</i>
                                 <input type="email" name="email" id="email" value="{{ user.email }}" class="validate">
                                 <label for="email" class="{% if user.email %}active{% endif %}">Email</label>
                             </div>
-                            
+
                             <div class="input-field">
                                 <i class="material-icons prefix">phone</i>
                                 <input type="tel" name="phone_number" id="phone_number" value="{{ user.phone_number|default:'' }}">
                                 <label for="phone_number" class="{% if user.phone_number %}active{% endif %}">Phone</label>
                             </div>
-                            
-                            <button type="submit" class="btn waves-effect waves-light teal">
+
+                            <button type="submit" class="btn-large waves-effect waves-light auth-submit-btn">
                                 <i class="material-icons left">save</i> Update Profile
                             </button>
                         </form>
                     </div>
                 </div>
             </div>
-            
+
             <!-- Quick Links -->
             <div class="col s12 m4">
-                <h6 class="grey-text text-darken-1" style="margin-bottom: 20px;">
-                    <i class="material-icons tiny">dashboard</i> Quick Access
-                </h6>
-                
-                <!-- Orders Card -->
-                <a href="{% url 'orders:order_list' %}" class="quick-link-card">
-                    <div class="card-panel hoverable quick-link-item" style="margin-bottom: 15px; border-left: 4px solid #00796b;">
-                        <div class="valign-wrapper">
-                            <div class="quick-link-icon teal lighten-5" style="width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
-                                <i class="material-icons teal-text">shopping_bag</i>
-                            </div>
-                            <div>
-                                <span style="font-weight: 600; display: block; color: #333;">Orders</span>
-                                <span class="grey-text" style="font-size: 0.85rem;">View placed orders</span>
-                            </div>
-                            <i class="material-icons grey-text" style="margin-left: auto;">chevron_right</i>
-                        </div>
+                <h6 class="quick-links-heading">Quick Access</h6>
+
+                <a href="{% url 'orders:order_list' %}" class="quick-link">
+                    <div class="quick-link-icon"><i class="material-icons">shopping_bag</i></div>
+                    <div class="quick-link-text">
+                        <span>Orders</span>
+                        <small>View placed orders</small>
                     </div>
+                    <i class="material-icons quick-link-arrow">chevron_right</i>
                 </a>
-                
-                <!-- Appointments Card -->
-                <a href="{% url 'consultations:my_consultations' %}" class="quick-link-card">
-                    <div class="card-panel hoverable quick-link-item" style="margin-bottom: 15px; border-left: 4px solid #43a047;">
-                        <div class="valign-wrapper">
-                            <div class="quick-link-icon green lighten-5" style="width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
-                                <i class="material-icons green-text">event_available</i>
-                            </div>
-                            <div>
-                                <span style="font-weight: 600; display: block; color: #333;">Appointments</span>
-                                <span class="grey-text" style="font-size: 0.85rem;">Manage bookings</span>
-                            </div>
-                            <i class="material-icons grey-text" style="margin-left: auto;">chevron_right</i>
-                        </div>
+
+                <a href="{% url 'consultations:my_consultations' %}" class="quick-link">
+                    <div class="quick-link-icon green"><i class="material-icons">event_available</i></div>
+                    <div class="quick-link-text">
+                        <span>Appointments</span>
+                        <small>Manage bookings</small>
                     </div>
+                    <i class="material-icons quick-link-arrow">chevron_right</i>
                 </a>
-                
-                <!-- Cart Card -->
-                <a href="{% url 'cart:cart_detail' %}" class="quick-link-card">
-                    <div class="card-panel hoverable quick-link-item" style="margin-bottom: 15px; border-left: 4px solid #1e88e5;">
-                        <div class="valign-wrapper">
-                            <div class="quick-link-icon blue lighten-5" style="width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
-                                <i class="material-icons blue-text">shopping_cart</i>
-                            </div>
-                            <div>
-                                <span style="font-weight: 600; display: block; color: #333;">Cart</span>
-                                <span class="grey-text" style="font-size: 0.85rem;">Items in cart</span>
-                            </div>
-                            <i class="material-icons grey-text" style="margin-left: auto;">chevron_right</i>
-                        </div>
+
+                <a href="{% url 'cart:cart_detail' %}" class="quick-link">
+                    <div class="quick-link-icon blue"><i class="material-icons">shopping_cart</i></div>
+                    <div class="quick-link-text">
+                        <span>Cart</span>
+                        <small>Items in cart</small>
                     </div>
+                    <i class="material-icons quick-link-arrow">chevron_right</i>
                 </a>
-                
-                <!-- Logout Card -->
-                <a href="{% url 'accounts:logout' %}" class="quick-link-card">
-                    <div class="card-panel hoverable quick-link-item" style="margin-bottom: 15px; border-left: 4px solid #e53935;">
-                        <div class="valign-wrapper">
-                            <div class="quick-link-icon red lighten-5" style="width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
-                                <i class="material-icons red-text">exit_to_app</i>
-                            </div>
-                            <div>
-                                <span style="font-weight: 600; display: block; color: #333;">Logout</span>
-                                <span class="grey-text" style="font-size: 0.85rem;">Sign out</span>
-                            </div>
-                            <i class="material-icons grey-text" style="margin-left: auto;">chevron_right</i>
-                        </div>
+
+                <a href="#" onclick="document.getElementById('profile-logout-form').submit(); return false;" class="quick-link danger">
+                    <div class="quick-link-icon red"><i class="material-icons">exit_to_app</i></div>
+                    <div class="quick-link-text">
+                        <span>Logout</span>
+                        <small>Sign out</small>
                     </div>
+                    <i class="material-icons quick-link-arrow">chevron_right</i>
                 </a>
+                <form id="profile-logout-form" method="post" action="{% url 'accounts:logout' %}" style="display:none;">{% csrf_token %}</form>
             </div>
         </div>
     </div>

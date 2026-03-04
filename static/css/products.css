@@ -1,0 +1,377 @@
+/* ========================================
+   PRODUCT PAGES — DaisySites
+   Palette:  #1a1a2e (navy)  #2563eb (blue)  #0f172a (dark)  #f8fafc (light)
+   ======================================== */
+
+/* ========================================
+   PAGE HEADER
+   ======================================== */
+.page-header {
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.page-title {
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.page-title i {
+    font-size: 1.7rem;
+    vertical-align: middle;
+}
+
+.page-subtitle {
+    font-size: 0.95rem;
+    color: #64748b;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* ========================================
+   PRODUCT CARDS (List + Category)
+   ======================================== */
+.product-card.card {
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    overflow: hidden;
+}
+
+.product-card.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+
+.product-card .card-image {
+    position: relative;
+    overflow: hidden;
+    height: 200px;
+    background: #f8fafc;
+}
+
+.product-card .product-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-img {
+    transform: scale(1.05);
+}
+
+.product-img-placeholder {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f5f9;
+}
+
+.product-img-placeholder i {
+    font-size: 3rem;
+    color: #cbd5e1;
+}
+
+.product-img-placeholder.large {
+    height: auto;
+    padding: 80px 0;
+}
+
+.product-img-placeholder.large i {
+    font-size: 5rem;
+}
+
+.product-card .card-content {
+    padding: 16px;
+}
+
+.product-card .card-title {
+    font-size: 0.95rem !important;
+    font-weight: 600 !important;
+    color: #1e293b !important;
+    margin-bottom: 4px;
+}
+
+.product-category {
+    font-size: 0.8rem;
+    color: #94a3b8 !important;
+    margin-bottom: 8px !important;
+    font-weight: 500;
+}
+
+.product-category i {
+    color: #94a3b8;
+    vertical-align: middle;
+    margin-right: 2px;
+}
+
+.product-price {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0f172a !important;
+    margin-top: 8px !important;
+}
+
+/* ========================================
+   PRODUCT DETAIL PAGE
+   ======================================== */
+
+/* Breadcrumb */
+.breadcrumb-nav {
+    background: #f1f5f9 !important;
+    border-radius: 8px;
+    box-shadow: none !important;
+    height: auto;
+    line-height: normal;
+    padding: 12px 20px;
+}
+
+.breadcrumb-nav .nav-wrapper {
+    background: transparent !important;
+}
+
+.breadcrumb-nav .breadcrumb {
+    color: #64748b !important;
+    font-size: 0.88rem;
+    font-weight: 500;
+}
+
+.breadcrumb-nav .breadcrumb:last-child {
+    color: #0f172a !important;
+}
+
+.breadcrumb-nav .breadcrumb::before {
+    color: #94a3b8;
+}
+
+/* Product Image Card */
+.product-image-card {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+}
+
+.product-image-card .card-image img {
+    border-radius: 12px;
+}
+
+/* Product Info */
+.product-info {
+    padding: 8px 0;
+}
+
+.product-detail-name {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 12px;
+    line-height: 1.25;
+}
+
+.product-chip {
+    background: #eff6ff !important;
+    color: #2563eb !important;
+    font-weight: 600;
+    font-size: 0.82rem;
+    border-radius: 6px;
+    height: 28px;
+    line-height: 28px;
+}
+
+.product-chip i {
+    color: #2563eb;
+    margin-right: 4px;
+    vertical-align: middle;
+}
+
+.product-detail-price {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #0f172a !important;
+    margin: 20px 0 10px;
+}
+
+.stock-status {
+    font-size: 0.9rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.stock-status.in-stock {
+    color: #16a34a !important;
+}
+
+.stock-status.out-of-stock {
+    color: #dc2626 !important;
+}
+
+.product-description {
+    font-size: 1rem;
+    color: #475569;
+    line-height: 1.7;
+}
+
+.product-action-area {
+    margin-top: 28px;
+}
+
+/* Detail page qty counter — larger version */
+.detail-qty.qty-counter {
+    height: 44px;
+    border-radius: 8px;
+}
+
+.detail-qty .qty-btn {
+    width: 44px;
+    height: 44px;
+}
+
+.detail-qty .qty-btn i {
+    font-size: 20px;
+}
+
+.detail-qty .qty-value {
+    height: 44px;
+    line-height: 44px;
+    min-width: 32px;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+/* Login prompt */
+.login-prompt {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-top: 28px;
+    font-size: 0.92rem;
+    color: #92400e;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.login-prompt i {
+    color: #f59e0b;
+}
+
+.login-prompt a {
+    color: #2563eb;
+    font-weight: 600;
+}
+
+/* ========================================
+   EMPTY STATE
+   ======================================== */
+.empty-state {
+    padding: 48px 24px;
+    text-align: center;
+}
+
+.empty-state i {
+    font-size: 4rem;
+    color: #cbd5e1;
+    margin-bottom: 12px;
+}
+
+.empty-state p {
+    color: #94a3b8;
+    font-size: 0.95rem;
+}
+
+/* Back link */
+.back-link {
+    color: #475569 !important;
+    font-weight: 500;
+    font-size: 0.92rem;
+}
+
+.back-link:hover {
+    color: #2563eb !important;
+}
+
+.back-link i {
+    color: inherit;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media only screen and (max-width: 992px) {
+    .page-title {
+        font-size: 1.4rem;
+    }
+
+    .product-detail-name {
+        font-size: 1.35rem;
+    }
+
+    .product-detail-price {
+        font-size: 1.5rem;
+    }
+}
+
+@media only screen and (max-width: 600px) {
+    .page-header {
+        margin-bottom: 24px;
+        padding-bottom: 16px;
+    }
+
+    .page-title {
+        font-size: 1.25rem;
+    }
+
+    .page-title i {
+        font-size: 1.25rem;
+    }
+
+    .page-subtitle {
+        font-size: 0.88rem;
+    }
+
+    .product-card .card-image,
+    .product-card .product-img,
+    .product-img-placeholder {
+        height: 160px;
+    }
+
+    .product-card .card-title {
+        font-size: 0.88rem !important;
+    }
+
+    .product-price {
+        font-size: 0.95rem;
+    }
+
+    .product-detail-name {
+        font-size: 1.2rem;
+    }
+
+    .product-detail-price {
+        font-size: 1.3rem;
+    }
+
+    .breadcrumb-nav {
+        padding: 10px 14px;
+    }
+
+    .breadcrumb-nav .breadcrumb {
+        font-size: 0.8rem;
+    }
+
+    .product-description {
+        font-size: 0.92rem;
+    }
+}

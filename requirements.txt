@@ -16,3 +16,6 @@ django-debug-toolbar>=4.2.0
 
 # Production server
 gunicorn>=21.2.0
+
+# Static file serving (production)
+whitenoise>=6.5.0

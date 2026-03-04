@@ -1,5 +1,6 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
+from django.views.decorators.http import require_POST
 from django.contrib import messages
 from datetime import datetime, timedelta, date
 from .models import ConsultationType, TimeSlot, Consultation
@@ -96,9 +97,10 @@ def book_consultation(request, type_id=None):
     return render(request, 'consultations/book_consultation.html', context)
 
 
+@login_required
 def booking_confirmation(request, booking_id):
-    """Show booking confirmation"""
-    consultation = get_object_or_404(Consultation, booking_id=booking_id)
+    """Show booking confirmation - only the booking owner can view"""
+    consultation = get_object_or_404(Consultation, booking_id=booking_id, user=request.user)
     
     context = {
         'consultation': consultation,
@@ -118,8 +120,9 @@ def my_consultations(request):
 
 
 @login_required
+@require_POST
 def cancel_consultation(request, booking_id):
-    """Cancel a consultation"""
+    """Cancel a consultation - POST only to prevent CSRF attacks"""
     consultation = get_object_or_404(Consultation, booking_id=booking_id, user=request.user)
     
     if consultation.status in ['pending', 'confirmed']:

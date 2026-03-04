@@ -1,6 +1,7 @@
 from django.db import models
 from django.conf import settings
 from django.utils.text import slugify
+from .validators import validate_image_file
 
 
 class Category(models.Model):
@@ -8,7 +9,13 @@ class Category(models.Model):
     name = models.CharField(max_length=200, unique=True)
     slug = models.SlugField(max_length=200, unique=True)
     description = models.TextField(blank=True)
-    image = models.ImageField(upload_to='categories/', blank=True, null=True)
+    image = models.ImageField(
+        upload_to='categories/',
+        blank=True,
+        null=True,
+        validators=[validate_image_file],
+        help_text="Category image (max 5MB, JPG/PNG/WEBP/GIF only)"
+    )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     
@@ -62,7 +69,11 @@ class Product(models.Model):
 class ProductImage(models.Model):
     """Product images model"""
     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='images')
-    image = models.ImageField(upload_to='products/')
+    image = models.ImageField(
+        upload_to='products/',
+        validators=[validate_image_file],
+        help_text="Product image (max 5MB, JPG/PNG/WEBP/GIF only)"
+    )
     is_primary = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
     

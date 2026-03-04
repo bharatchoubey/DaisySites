@@ -1,72 +1,56 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Booking Confirmed - DaisySites{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/consultations.css' %}">
+{% endblock %}
 
 {% block content %}
 <div class="container">
     <div class="section">
         <div class="row">
             <div class="col s12 m10 offset-m1 l8 offset-l2">
-                <div class="card">
-                    <div class="card-content center-align">
-                        <div style="margin-bottom: 30px;">
-                            <i class="material-icons large green-text">check_circle</i>
+                <div class="consult-card">
+                    <div class="consult-card-body center-align">
+                        <!-- Success Icon -->
+                        <div class="success-icon">
+                            <i class="material-icons">check</i>
                         </div>
-                        <h4 class="green-text">Booking Confirmed!</h4>
-                        <p class="grey-text flow-text">
-                            Your consultation has been successfully booked.
-                        </p>
-                        
-                        <div class="card-panel grey lighten-4 left-align" style="margin-top: 30px;">
-                            <h5 class="teal-text">
-                                <i class="material-icons tiny">description</i> Booking Details
-                            </h5>
-                            <div class="divider" style="margin: 15px 0;"></div>
-                            <table class="striped">
+                        <h4 class="success-title">Booking Confirmed!</h4>
+                        <p class="muted-text">Your consultation has been successfully booked.</p>
+
+                        <!-- Details Table -->
+                        <div class="confirm-details">
+                            <table>
                                 <tbody>
+                                    <tr><td class="detail-label">Booking ID</td><td><strong>{{ consultation.booking_id }}</strong></td></tr>
+                                    <tr><td class="detail-label">Consultation Type</td><td>{{ consultation.consultation_type.name }}</td></tr>
+                                    <tr><td class="detail-label">Date</td><td>{{ consultation.date|date:"l, F d, Y" }}</td></tr>
+                                    <tr><td class="detail-label">Time</td><td>{{ consultation.time|time:"g:i A" }}</td></tr>
+                                    <tr><td class="detail-label">Duration</td><td>{{ consultation.consultation_type.duration_minutes }} minutes</td></tr>
                                     <tr>
-                                        <td class="grey-text">Booking ID:</td>
-                                        <td><strong>{{ consultation.booking_id }}</strong></td>
-                                    </tr>
-                                    <tr>
-                                        <td class="grey-text">Consultation Type:</td>
-                                        <td>{{ consultation.consultation_type.name }}</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="grey-text">Date:</td>
-                                        <td>{{ consultation.date|date:"l, F d, Y" }}</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="grey-text">Time:</td>
-                                        <td>{{ consultation.time|time:"g:i A" }}</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="grey-text">Duration:</td>
-                                        <td>{{ consultation.consultation_type.duration_minutes }} minutes</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="grey-text">Status:</td>
-                                        <td>
-                                            <span class="chip orange white-text">{{ consultation.get_status_display }}</span>
-                                        </td>
+                                        <td class="detail-label">Status</td>
+                                        <td><span class="status-chip pending">{{ consultation.get_status_display }}</span></td>
                                     </tr>
                                 </tbody>
                             </table>
                         </div>
-                        
-                        <p class="grey-text">
+
+                        <p class="form-note" style="margin-top:20px;">
                             <i class="material-icons tiny">email</i>
                             A confirmation email has been sent to <strong>{{ consultation.email }}</strong>
                         </p>
-                        
-                        <div style="margin-top: 30px;">
-                            <a href="{% url 'products:home' %}" class="btn waves-effect waves-light teal">
+
+                        <div class="consult-actions" style="justify-content:center; margin-top:24px;">
+                            <a href="{% url 'products:home' %}" class="btn waves-effect waves-light consult-btn-primary">
                                 <i class="material-icons left">home</i> Back to Home
                             </a>
                             {% if user.is_authenticated %}
-                                <a href="{% url 'consultations:my_consultations' %}" class="btn waves-effect waves-light teal lighten-2">
-                                    <i class="material-icons left">list</i> View My Consultations
-                                </a>
+                            <a href="{% url 'consultations:my_consultations' %}" class="btn waves-effect waves-light consult-btn-outline">
+                                <i class="material-icons left">list</i> My Consultations
+                            </a>
                             {% endif %}
                         </div>
                     </div>

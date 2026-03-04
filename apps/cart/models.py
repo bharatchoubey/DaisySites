@@ -3,6 +3,46 @@ from django.conf import settings
 from django.core.validators import MinValueValidator
 from decimal import Decimal
 from apps.products.models import Product
+from apps.products.validators import validate_image_file
+
+
+class SiteLogo(models.Model):
+    """Uploadable site logo — admin can upload multiple and mark one as active."""
+    name = models.CharField(
+        max_length=100,
+        help_text="Label for this logo (e.g. 'Main Logo', 'Holiday Logo')"
+    )
+    image = models.ImageField(
+        upload_to='logos/',
+        validators=[validate_image_file],
+        help_text="Recommended: transparent PNG, max height ~40px for navbar"
+    )
+    is_active = models.BooleanField(
+        default=False,
+        help_text="Only one logo can be active at a time. Activating this will deactivate others."
+    )
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = 'site_logos'
+        verbose_name = 'Site Logo'
+        verbose_name_plural = 'Site Logos'
+        ordering = ['-uploaded_at']
+
+    def __str__(self):
+        status = ' (Active)' if self.is_active else ''
+        return f'{self.name}{status}'
+
+    def save(self, *args, **kwargs):
+        # Ensure only one logo is active at a time
+        if self.is_active:
+            SiteLogo.objects.filter(is_active=True).exclude(pk=self.pk).update(is_active=False)
+        super().save(*args, **kwargs)
+
+    @classmethod
+    def get_active(cls):
+        """Return the currently active logo, or None."""
+        return cls.objects.filter(is_active=True).first()
 
 
 class SiteSettings(models.Model):
@@ -10,21 +50,21 @@ class SiteSettings(models.Model):
     shipping_fee = models.DecimalField(
         max_digits=10, 
         decimal_places=2, 
-        default=0.00,
+        default=Decimal('0.00'),
         validators=[MinValueValidator(Decimal('0.00'))],
         help_text="Standard shipping fee amount (set to 0 for free shipping)"
     )
     free_shipping_threshold = models.DecimalField(
         max_digits=10,
         decimal_places=2,
-        default=900.00,
+        default=Decimal('900.00'),
         validators=[MinValueValidator(Decimal('0.00'))],
         help_text="Order amount above which shipping is free (in ₹)"
     )
     express_delivery_fee = models.DecimalField(
         max_digits=10,
         decimal_places=2,
-        default=100.00,
+        default=Decimal('100.00'),
         validators=[MinValueValidator(Decimal('0.00'))],
         help_text="Express delivery fee amount (set to 0 for free express delivery)"
     )
@@ -62,7 +102,7 @@ class Cart(models.Model):
     @property
     def total_price(self):
         """Calculate total cart price"""
-        return sum(item.subtotal for item in self.items.all())
+        return sum((item.subtotal for item in self.items.all()), Decimal('0.00'))
     
     @property
     def total_items(self):

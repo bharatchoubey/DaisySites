@@ -3,88 +3,86 @@
 
 {% block title %}{{ product.name }} - DaisySites{% endblock %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/products.css' %}">
+{% endblock %}
+
 {% block content %}
 <div class="container">
     <div class="section">
         <!-- Breadcrumb -->
-        <nav class="teal lighten-5" style="border-radius: 4px; padding: 0 15px;">
+        <nav class="breadcrumb-nav">
             <div class="nav-wrapper">
                 <div class="col s12">
-                    <a href="{% url 'products:home' %}" class="breadcrumb teal-text">Home</a>
-                    <a href="{% url 'products:product_list' %}" class="breadcrumb teal-text">Products</a>
-                    <span class="breadcrumb teal-text text-darken-2">{{ product.name }}</span>
+                    <a href="{% url 'products:home' %}" class="breadcrumb">Home</a>
+                    <a href="{% url 'products:product_list' %}" class="breadcrumb">Products</a>
+                    <span class="breadcrumb">{{ product.name }}</span>
                 </div>
             </div>
         </nav>
-        
-        <div class="row" style="margin-top: 30px;">
+
+        <div class="row" style="margin-top: 32px;">
             <!-- Product Image -->
             <div class="col s12 m6">
-                <div class="card">
+                <div class="card product-image-card">
                     {% if product.images.first %}
                         <div class="card-image">
                             <img src="{{ product.images.first.image.url }}" alt="{{ product.name }}" class="materialboxed responsive-img">
                         </div>
                     {% else %}
-                        <div class="card-content center-align grey lighten-3" style="padding: 80px 0;">
-                            <i class="material-icons" style="font-size: 100px; color: #9e9e9e;">image</i>
+                        <div class="product-img-placeholder large">
+                            <i class="material-icons">image</i>
                         </div>
                     {% endif %}
                 </div>
             </div>
-            
+
             <!-- Product Details -->
             <div class="col s12 m6">
-                <h4>{{ product.name }}</h4>
-                <div class="chip teal white-text">
-                    <i class="material-icons tiny">label</i> {{ product.category.name }}
-                </div>
-                
-                <h4 class="teal-text text-darken-2" style="margin-top: 20px;">
-                    {{ product.currency }}{{ product.get_price }}
-                </h4>
-                
-                {% if product.stock > 0 %}
-                    <p class="green-text">
-                        <i class="material-icons tiny">check_circle</i>
-                        In Stock ({{ product.stock }} available)
-                    </p>
-                {% else %}
-                    <p class="red-text">
-                        <i class="material-icons tiny">cancel</i>
-                        Out of Stock
-                    </p>
-                {% endif %}
-                
-                <div class="divider" style="margin: 20px 0;"></div>
-                
-                <p class="flow-text" style="font-size: 1.1rem;">{{ product.description }}</p>
-                
-                {% if user.is_authenticated and product.stock > 0 %}
-                    <div style="margin-top: 30px;">
-                        <div class="cart-control" data-product-id="{{ product.id }}">
-                            <button type="button" class="btn-large waves-effect waves-light teal add-to-cart-btn">
-                                <i class="material-icons left">add_shopping_cart</i>Add to Cart
-                            </button>
-                            <div class="qty-counter">
-                                <button type="button" class="qty-btn qty-decrease">
-                                    <i class="material-icons">remove</i>
+                <div class="product-info">
+                    <h4 class="product-detail-name">{{ product.name }}</h4>
+                    <div class="chip product-chip">
+                        <i class="material-icons tiny">label</i> {{ product.category.name }}
+                    </div>
+
+                    <p class="product-detail-price">{{ product.currency }}{{ product.get_price }}</p>
+
+                    {% if product.stock > 0 %}
+                        <p class="stock-status in-stock">
+                            <i class="material-icons tiny">check_circle</i>
+                            In Stock ({{ product.stock }} available)
+                        </p>
+                    {% else %}
+                        <p class="stock-status out-of-stock">
+                            <i class="material-icons tiny">cancel</i>
+                            Out of Stock
+                        </p>
+                    {% endif %}
+
+                    <div class="divider" style="margin: 20px 0;"></div>
+
+                    <p class="product-description">{{ product.description }}</p>
+
+                    {% if user.is_authenticated and product.stock > 0 %}
+                        <div class="product-action-area">
+                            <div class="cart-control" data-product-id="{{ product.id }}">
+                                <button type="button" class="btn-large waves-effect waves-light teal add-to-cart-btn">
+                                    <i class="material-icons left">add_shopping_cart</i>Add to Cart
                                 </button>
-                                <span class="qty-value">1</span>
-                                <button type="button" class="qty-btn qty-increase">
-                                    <i class="material-icons">add</i>
-                                </button>
+                                <div class="qty-counter detail-qty">
+                                    <button type="button" class="qty-btn qty-decrease"><i class="material-icons">remove</i></button>
+                                    <span class="qty-value">1</span>
+                                    <button type="button" class="qty-btn qty-increase"><i class="material-icons">add</i></button>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                {% elif not user.is_authenticated %}
-                    <div class="card-panel amber lighten-4" style="margin-top: 30px;">
-                        <p>
+                    {% elif not user.is_authenticated %}
+                        <div class="login-prompt">
                             <i class="material-icons tiny">info</i>
-                            <a href="{% url 'accounts:login' %}" class="teal-text">Login</a> to add this item to your cart.
-                        </p>
-                    </div>
-                {% endif %}
+                            <a href="{% url 'accounts:login' %}">Login</a> to add this item to your cart.
+                        </div>
+                    {% endif %}
+                </div>
             </div>
         </div>
     </div>
@@ -100,4 +98,3 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 {% endblock %}
-

@@ -1,0 +1,178 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>500 Server Error - DaisySites</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1a1a2e 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .error-container {
+            text-align: center;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 48px 32px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        .error-icon {
+            font-size: 5rem;
+            color: #ef4444;
+            margin-bottom: 20px;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+        .error-code {
+            font-size: 1rem;
+            color: #94a3b8;
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 1rem;
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        .cache-warning {
+            background: rgba(251, 191, 36, 0.15);
+            border: 2px solid #fbbf24;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 24px 0;
+        }
+        .cache-warning .material-icons {
+            vertical-align: middle;
+            margin-right: 8px;
+            color: #fbbf24;
+        }
+        .cache-warning-title {
+            font-weight: 600;
+            color: #fbbf24;
+            margin-bottom: 8px;
+        }
+        .cache-warning p {
+            font-size: 0.9rem;
+            color: #fef3c7;
+            margin-bottom: 8px;
+        }
+        .recovery-steps {
+            text-align: left;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 16px;
+            margin-top: 12px;
+        }
+        .recovery-steps li {
+            margin-bottom: 8px;
+            color: #e2e8f0;
+            font-size: 0.88rem;
+        }
+        .recovery-steps code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: #fbbf24;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 32px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .btn-primary {
+            background: #2563eb;
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <i class="material-icons error-icon">error_outline</i>
+        <h1>Oops! Something went wrong</h1>
+        <p class="error-code">Error Code: 500 - Internal Server Error</p>
+        <p>We're experiencing technical difficulties. Our team has been notified and is working to fix the issue.</p>
+
+        {% if cache_issue %}
+        <div class="cache-warning">
+            <div class="cache-warning-title">
+                <i class="material-icons">warning</i>
+                Cache Issue Detected
+            </div>
+            <p><strong>{{ cache_message }}</strong></p>
+            
+            {% if cache_cleared %}
+                <p>✓ Cache has been automatically cleared. Please try refreshing the page.</p>
+            {% else %}
+                <p>The cache could not be automatically cleared. Manual intervention required.</p>
+                
+                <div class="recovery-steps">
+                    <strong>Recovery Steps:</strong>
+                    <ol>
+                        <li>SSH into server and run: <code>python manage.py check_cache --clear</code></li>
+                        <li>Restart Gunicorn: <code>pkill -f gunicorn && gunicorn config.wsgi:application</code></li>
+                        <li>Clear browser cache: <code>Ctrl+Shift+R</code></li>
+                    </ol>
+                </div>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <div class="action-buttons">
+            <a href="javascript:location.reload()" class="btn btn-primary">
+                <i class="material-icons">refresh</i>
+                Try Again
+            </a>
+            <a href="/" class="btn btn-secondary">
+                <i class="material-icons">home</i>
+                Go Home
+            </a>
+        </div>
+
+        <p style="margin-top: 32px; font-size: 0.85rem; color: #64748b;">
+            If this problem persists, please contact our support team.
+        </p>
+    </div>
+</body>
+</html>

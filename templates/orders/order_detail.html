@@ -1,31 +1,31 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Order {{ order.order_number }} - DaisySites{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/orders.css' %}">
+{% endblock %}
 
 {% block content %}
 <div class="container">
     <div class="section">
         <!-- Breadcrumb -->
-        <nav class="teal lighten-5" style="border-radius: 4px; padding: 0 15px;">
-            <div class="nav-wrapper">
-                <div class="col s12">
-                    <a href="{% url 'orders:order_list' %}" class="breadcrumb teal-text">My Orders</a>
-                    <span class="breadcrumb teal-text text-darken-2">{{ order.order_number }}</span>
-                </div>
-            </div>
-        </nav>
-        
-        <div class="row" style="margin-top: 30px;">
+        <div class="order-breadcrumb">
+            <a href="{% url 'orders:order_list' %}">My Orders</a>
+            <span class="separator">/</span>
+            <span class="current">{{ order.order_number }}</span>
+        </div>
+
+        <div class="row">
             <div class="col s12 l8">
                 <!-- Order Items -->
-                <div class="card">
-                    <div class="card-content teal white-text">
-                        <span class="card-title">
-                            <i class="material-icons">list</i> Order Items
-                        </span>
+                <div class="detail-card">
+                    <div class="detail-card-header">
+                        <i class="material-icons">list</i> Order Items
                     </div>
-                    <div class="card-content">
-                        <table class="striped">
+                    <div class="detail-card-body">
+                        <table class="detail-items-table">
                             <thead>
                                 <tr>
                                     <th>Product</th>
@@ -36,89 +36,91 @@
                             </thead>
                             <tbody>
                                 {% for item in order.items.all %}
-                                    <tr>
-                                        <td>{{ item.product.name }}</td>
-                                        <td>{% if item.product %}{{ item.product.currency }}{% else %}₹{% endif %}{{ item.price }}</td>
-                                        <td>{{ item.quantity }}</td>
-                                        <td class="teal-text">{% if item.product %}{{ item.product.currency }}{% else %}₹{% endif %}{{ item.subtotal }}</td>
-                                    </tr>
+                                <tr>
+                                    <td>{{ item.product.name }}</td>
+                                    <td>₹{{ item.price }}</td>
+                                    <td>{{ item.quantity }}</td>
+                                    <td>₹{{ item.subtotal }}</td>
+                                </tr>
                                 {% endfor %}
                             </tbody>
                         </table>
                     </div>
                 </div>
-                
+
                 <!-- Shipping Address -->
-                <div class="card">
-                    <div class="card-content teal white-text">
-                        <span class="card-title">
-                            <i class="material-icons">local_shipping</i> Shipping Address
-                        </span>
+                <div class="detail-card">
+                    <div class="detail-card-header">
+                        <i class="material-icons">local_shipping</i> Shipping Address
                     </div>
-                    <div class="card-content">
-                        <p>
+                    <div class="detail-card-body">
+                        <div class="shipping-address">
                             <strong>{{ order.full_name }}</strong><br>
                             {{ order.address }}<br>
                             {{ order.city }}, {{ order.state }} {{ order.postal_code }}<br>
-                            {{ order.country }}<br>
-                            <i class="material-icons tiny">phone</i> {{ order.phone }}
-                        </p>
+                            {{ order.country }}
+                            <div class="phone-line">
+                                <i class="material-icons">phone</i> {{ order.phone }}
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-            
+
             <div class="col s12 l4">
                 <!-- Order Summary -->
-                <div class="card">
-                    <div class="card-content teal white-text">
-                        <span class="card-title">
-                            <i class="material-icons">receipt</i> Order Summary
-                        </span>
+                <div class="detail-card">
+                    <div class="detail-card-header">
+                        <i class="material-icons">receipt</i> Order Summary
                     </div>
-                    <div class="card-content">
-                        <p class="valign-wrapper" style="justify-content: space-between;">
-                            <span class="grey-text">Order #</span>
+                    <div class="detail-card-body">
+                        <div class="detail-summary-row">
+                            <span class="label">Order #</span>
                             <span><strong>{{ order.order_number }}</strong></span>
-                        </p>
-                        <p class="valign-wrapper" style="justify-content: space-between;">
-                            <span class="grey-text">Date</span>
-                            <span>{{ order.created_at|date:"M d, Y" }}</span>
-                        </p>
-                        <p class="valign-wrapper" style="justify-content: space-between;">
-                            <span class="grey-text">Status</span>
-                            <span class="chip 
-                                {% if order.status == 'pending' %}orange white-text
-                                {% elif order.status == 'processing' %}blue white-text
-                                {% elif order.status == 'shipped' %}purple white-text
-                                {% elif order.status == 'delivered' %}green white-text
-                                {% elif order.status == 'cancelled' %}red white-text
-                                {% else %}grey white-text{% endif %}">
-                                {{ order.get_status_display }}
-                            </span>
-                        </p>
-                        <div class="divider" style="margin: 20px 0;"></div>
-                        <div class="summary-breakdown">
-                            <p class="valign-wrapper" style="justify-content: space-between;">
-                                <span class="grey-text">Subtotal</span>
-                                <span>{% if order.items.first.product %}{{ order.items.first.product.currency }}{% else %}₹{% endif %}{{ order.calculated_subtotal }}</span>
-                            </p>
-                            <p class="valign-wrapper" style="justify-content: space-between;">
-                                <span class="grey-text">Delivery Charges</span>
-                                <span>
-                                    {% if order.shipping_fee == 0 %}
-                                        <span class="green-text">FREE</span>
-                                    {% else %}
-                                        {% if order.items.first.product %}{{ order.items.first.product.currency }}{% else %}₹{% endif %}{{ order.shipping_fee }}
-                                        <small class="grey-text">({{ order.get_delivery_type_display }})</small>
-                                    {% endif %}
-                                </span>
-                            </p>
                         </div>
-                        <div class="divider" style="margin: 20px 0;"></div>
-                        <p class="valign-wrapper" style="justify-content: space-between; font-weight: bold; font-size: 1.3rem;">
+                        <div class="detail-summary-row">
+                            <span class="label">Date</span>
+                            <span>{{ order.created_at|date:"M d, Y" }}</span>
+                        </div>
+                        <div class="detail-summary-row">
+                            <span class="label">Status</span>
+                            <span class="status-chip {{ order.status }}">{{ order.get_status_display }}</span>
+                        </div>
+
+                        <div class="detail-divider" style="margin: 12px 0;"></div>
+
+                        <div class="detail-summary-row">
+                            <span class="label">Subtotal</span>
+                            <span>₹{{ order.calculated_subtotal }}</span>
+                        </div>
+                        <div class="detail-summary-row">
+                            <span class="label">Delivery</span>
+                            <span>
+                                {% if order.shipping_fee == 0 %}
+                                    <span class="free-tag">FREE</span>
+                                {% else %}
+                                    ₹{{ order.shipping_fee }}
+                                    <small style="color:#94a3b8;">({{ order.get_delivery_type_display }})</small>
+                                {% endif %}
+                            </span>
+                        </div>
+
+                        <div class="detail-divider" style="margin: 12px 0;"></div>
+
+                        <div class="detail-summary-row total-row">
                             <span>Total</span>
-                            <span class="teal-text">{% if order.items.first.product %}{{ order.items.first.product.currency }}{% else %}₹{% endif %}{{ order.total_amount }}</span>
-                        </p>
+                            <span>₹{{ order.total_amount }}</span>
+                        </div>
+
+                        {% if order.status == 'pending' %}
+                        <form method="post" action="{% url 'orders:cancel_order' order.order_number %}">
+                            {% csrf_token %}
+                            <button type="submit" class="cancel-order-btn"
+                                onclick="return confirm('Are you sure you want to cancel this order? This action cannot be undone.');">
+                                <i class="material-icons">cancel</i> Cancel Order
+                            </button>
+                        </form>
+                        {% endif %}
                     </div>
                 </div>
             </div>
