@@ -34,6 +34,12 @@ if [ ! -f .env ]; then
     echo ""
 fi
 
+echo "🗄  This Docker setup uses an EXISTING PostgreSQL server."
+echo "    It will NOT start a database container."
+echo "    Make sure DB_HOST, DB_PORT, DB_NAME, DB_USER, and DB_PASSWORD"
+echo "    in your .env file point to a reachable Postgres instance."
+echo ""
+
 # Stop any running containers
 echo "🛑 Stopping any running containers..."
 docker-compose down 2>/dev/null || true
