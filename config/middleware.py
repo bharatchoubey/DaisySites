@@ -125,3 +125,4 @@ class ContentSecurityPolicyMiddleware:
             response['Content-Security-Policy'] = csp_value
         
         return response
+
